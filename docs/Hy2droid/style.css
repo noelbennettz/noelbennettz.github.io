@@ -52,7 +52,6 @@
 
   --warn: #a35b00;
 }
-:root[data-theme="light"] .phone { box-shadow: 0 26px 60px rgba(23, 21, 15, 0.18); }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -231,34 +230,98 @@ h1 .grad {
   color: var(--line-2);
 }
 
-/* Phones */
+/* Hero diagram */
+
+/* The hero explains the route instead of repeating the two screenshots the
+   Screens section already shows. Nodes and the rail borrow the instrument
+   voice: 1px hairlines, square markers, mono captions. */
 
 .hero-art {
+  display: flex;
+  align-items: center;
+}
+
+.route {
+  width: 100%;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--md-sys-shape-lg);
+  background: var(--panel);
+  padding: 20px 22px 22px;
+}
+.route figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 14px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 13px;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.route ol {
+  margin: 0;
+  padding: 20px 0 0;
+  list-style: none;
+}
+.route li {
   position: relative;
-  height: 610px;
+  display: grid;
+  padding: 0 0 20px 26px;
 }
-.phone {
+.route li:last-child { padding-bottom: 0; }
+/* Node marker. The opaque fill hides the rail where the two meet. */
+.route li::before {
+  content: "";
   position: absolute;
-  width: 258px;
-  padding: 8px;
-  border: 1px solid var(--line-2);
-  border-radius: 34px;
-  background: #0a0e0a;
-  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55);
+  left: 0;
+  top: 7px;
+  width: 9px;
+  height: 9px;
+  background: var(--panel);
+  border: 1px solid var(--lime);
 }
-.phone img { border-radius: 27px; width: 100%; height: auto; }
-.phone.front {
-  left: 6%;
-  top: 18px;
-  z-index: 2;
-  transform: rotate(-4deg);
+.route li:last-child::before { background: var(--lime); }
+/* Rail down to the next node. */
+.route li::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 16px;
+  bottom: -10px;
+  width: 1px;
+  background: var(--line-2);
 }
-.phone.back {
-  right: 0;
-  top: 0;
-  transform: rotate(5deg);
-  opacity: 0.8;
-  border-color: var(--line);
+.route li:last-child::after { display: none; }
+
+.route strong {
+  font-size: 0.98rem;
+  letter-spacing: -0.01em;
+}
+.route li > span {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+.route code {
+  color: var(--text);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.route-foot {
+  margin: 18px 0 0;
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
 }
 
 @media (max-width: 920px) {
@@ -267,9 +330,6 @@ h1 .grad {
     gap: 44px;
     padding: 54px 0 36px;
   }
-  .hero-art { height: auto; display: flex; justify-content: center; }
-  .phone { position: static; width: min(250px, 66vw); transform: rotate(-2deg); }
-  .phone.back { display: none; }
   h1 { font-size: clamp(2.9rem, 12vw, 4.4rem); }
 }
 

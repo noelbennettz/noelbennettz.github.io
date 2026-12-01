@@ -71,12 +71,27 @@
       </div>
     </div>
     <div class="hero-art">
-      <div class="phone back">
-        <img src="assets/screenshot-settings.png" width="1080" height="2400" loading="lazy" alt="設定畫面：網路選項">
-      </div>
-      <div class="phone front">
-        <img src="assets/screenshot-home.png" width="1080" height="2400" alt="主畫面：已連線的通道與節點列表">
-      </div>
+      <figure class="route">
+        <figcaption>
+          <span>流量路徑</span>
+          <span>連結進來，流量出去</span>
+        </figcaption>
+        <ol>
+          <li>
+            <strong>你的 App</strong>
+            <span>沒有被排除的 App，把流量交給手機的 VPN 服務。</span>
+          </li>
+          <li>
+            <strong>Hy2droid</strong>
+            <span>以 Hysteria 2 送往伺服器，IPv4 與 IPv6 都走。</span>
+          </li>
+          <li>
+            <strong>你的伺服器</strong>
+            <span>位址以 <code>hysteria2://…@203.0.113.7:443</code> 的形式給你——是連結或 QR 碼，不是設定檔。</span>
+          </li>
+        </ol>
+        <p class="route-foot">網站看到的是那台伺服器的位址，不是手機的。</p>
+      </figure>
     </div>
   </div>
 </section>
