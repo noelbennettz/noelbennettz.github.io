@@ -58,6 +58,10 @@ Hy2droid's hairline readouts, the AmneziaWG browser frame, Flow Notes’ editor 
 `check-contrast.py`, which reads the seeds straight out of each `style.css` and
 fails on a pair below 4.5:1 for text or 3:1 for a control edge.
 
+An ↗ in the label of a link is a promise that it opens in a new tab, so every
+anchor whose text carries one also carries `target="_blank" rel="noopener"`.
+Links without the arrow stay in the tab they are in.
+
 `docs/theme.js` boots `data-theme` before the first paint and drives every
 `.theme-toggle`; the `theme` key in localStorage is shared by all four sites,
 so switching on one page switches the rest.
