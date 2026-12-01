@@ -35,6 +35,7 @@
   <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 4l-4 16"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></symbol>
   <symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></symbol>
 </svg>
 
@@ -91,7 +92,7 @@
         <span></span><span></span><span></span>
         <div class="browser-url">http://your-server:54845/</div>
       </div>
-      <img src="assets/dashboard.png" width="1380" height="851" alt="AmneziaWG Web UI 儀表板：流量、CPU、RAM、儲存圖表，以及含 IPv4/IPv6 子網欄位的建立伺服器表單">
+      <img src="assets/dashboard.png" width="1380" height="874" alt="AmneziaWG Web UI：流量卡、建立伺服器表單、伺服器與其用戶端清單（有一個接近流量上限、一個即將到期），以及 app bar 上的連線燈、設定齒輪與登出">
     </div>
   </div>
 </section>
@@ -121,13 +122,13 @@
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-users"/></svg></div>
-        <h3>一份設定，三種拿法</h3>
-        <p>新增、編輯、暫停或排程用戶端。每個用戶端都能匯出成 <code>.conf</code>、給手機掃的 QR，或給 AmneziaVPN App 用的 <code>vpn://</code> 連結。</p>
+        <h3>可限量的用戶端</h3>
+        <p>新增、編輯、暫停或排程用戶端，並替每個用戶端設流量上限、到期時間，或兩者都設——任一項到了，面板就在下一分鐘暫停它。列上直接顯示還剩多少；三十個用戶端也還讀得下去：可篩選、可排序，需要處理的釘在最上面。</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-chart"/></svg></div>
         <h3>即時流量</h3>
-        <p>流量與 handshake 圖表、每個用戶端最後的 endpoint、伺服器狀態，面板開著時自動更新。</p>
+        <p>流量與 handshake 圖表、每個用戶端對上限的用量、最後的 endpoint、伺服器狀態，面板開著時自動更新。</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></div>
@@ -143,6 +144,11 @@
         <div class="icon"><svg aria-hidden="true"><use href="#i-globe"/></svg></div>
         <h3>IPv4 與 IPv6</h3>
         <p>面板同時聽兩種位址族，每個伺服器另外配一段 IPv6 位址。用戶端的 endpoint 與 DNS 清單都接受任一雙棧位址。</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-gear"/></svg></div>
+        <h3>齒輪裡還有更多</h3>
+        <p>一支 webhook，在用戶端到期、流量用盡、伺服器自己停掉時通知你。一顆能還原的加密備份、一包發給用戶端的 <code>.zip</code>，還有一頁會檢查隧道、防火牆與偵測到的位址，並說明每一項該怎麼處理。</p>
       </article>
     </div>
   </div>

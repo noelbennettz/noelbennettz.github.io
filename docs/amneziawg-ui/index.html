@@ -35,6 +35,7 @@
   <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 4l-4 16"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></symbol>
   <symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></symbol>
 </svg>
 
@@ -93,7 +94,7 @@
         <span></span><span></span><span></span>
         <div class="browser-url">http://your-server:54845/</div>
       </div>
-      <img src="assets/dashboard.png" width="1380" height="851" alt="AmneziaWG Web UI dashboard: traffic, CPU, RAM and storage charts, and the create-server form with IPv4 and IPv6 subnets">
+      <img src="assets/dashboard.png" width="1380" height="874" alt="AmneziaWG Web UI: the traffic card, the create-server form, a server whose client list is pinned with a client near its traffic limit and one about to expire, and the app bar with the connection light, the settings gear and log out">
     </div>
   </div>
 </section>
@@ -123,13 +124,13 @@
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-users"/></svg></div>
-        <h3>One config, three formats</h3>
-        <p>Add, edit, suspend or schedule clients. Each client can be exported as a <code>.conf</code> file, a QR code for mobile apps, or a <code>vpn://</code> link for the AmneziaVPN app.</p>
+        <h3>Clients with a limit</h3>
+        <p>Add, edit, suspend or schedule clients, and give each one a traffic allowance, an expiry, or both — the panel suspends it the minute either runs out. A row shows what is left, and the list stays readable at thirty clients: filter, order, and the ones that need attention pinned to the top.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-chart"/></svg></div>
         <h3>Live traffic</h3>
-        <p>Traffic and handshake charts, the last endpoint of every client and the server status, refreshed automatically while the panel is open.</p>
+        <p>Traffic and handshake charts, each client's usage against its allowance, the last endpoint of every client and the server status, refreshed automatically while the panel is open.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></div>
@@ -145,6 +146,11 @@
         <div class="icon"><svg aria-hidden="true"><use href="#i-globe"/></svg></div>
         <h3>IPv4 and IPv6</h3>
         <p>The panel listens on both stacks, and every server also gets an IPv6 range. A client endpoint and its DNS list accept either family.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-gear"/></svg></div>
+        <h3>More behind the gear</h3>
+        <p>One webhook, told when a client expires, runs out of traffic or a server stops by itself. An encrypted backup you can restore from, a <code>.zip</code> of every client to hand out, and a page that checks the tunnel, the firewall and the detected address — and says what to do about each.</p>
       </article>
     </div>
   </div>
