@@ -72,12 +72,27 @@
       </div>
     </div>
     <div class="hero-art">
-      <div class="phone back">
-        <img src="assets/screenshot-settings.png" width="1080" height="2400" loading="lazy" alt="Settings screen with network controls">
-      </div>
-      <div class="phone front">
-        <img src="assets/screenshot-home.png" width="1080" height="2400" alt="Home screen showing a connected tunnel and saved profiles">
-      </div>
+      <figure class="route">
+        <figcaption>
+          <span>Traffic path</span>
+          <span>a link in, the traffic out</span>
+        </figcaption>
+        <ol>
+          <li>
+            <strong>Your apps</strong>
+            <span>Every app you have not excluded hands its traffic to the phone's VPN service.</span>
+          </li>
+          <li>
+            <strong>Hy2droid</strong>
+            <span>Carries it to the server over Hysteria 2, IPv4 and IPv6 both.</span>
+          </li>
+          <li>
+            <strong>Your server</strong>
+            <span>The address comes as <code>hysteria2://…@203.0.113.7:443</code> — a link or a QR code, never a configuration file.</span>
+          </li>
+        </ol>
+        <p class="route-foot">Sites see the server's address, not the phone's.</p>
+      </figure>
     </div>
   </div>
 </section>
