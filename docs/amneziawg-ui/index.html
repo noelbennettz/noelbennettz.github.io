@@ -120,7 +120,7 @@
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-server"/></svg></div>
         <h3>Several servers per host</h3>
-        <p>Each server has its own port, address range, MTU, DNS and obfuscation settings. Edit them in the panel; they come back after a restart.</p>
+        <p>Each server has its own port, address range, MTU, DNS and obfuscation settings. Edit them in the panel; they come back after a restart. By default the clients use the server itself as DNS, so no public resolver has to be reachable from every network.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-users"/></svg></div>
@@ -145,7 +145,7 @@
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-globe"/></svg></div>
         <h3>IPv4 and IPv6</h3>
-        <p>The panel listens on both stacks, and every server also gets an IPv6 range. A client endpoint and its DNS list accept either family.</p>
+        <p>The panel listens on both stacks, and every server also gets an IPv6 range. A client endpoint and its DNS list accept either family, and the built-in DNS proxy answers on both tunnel addresses.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-gear"/></svg></div>
@@ -370,6 +370,7 @@ sysctl -w net.ipv4.ip_forward=1 \
       <div><dt>Backend</dt><dd>Go 1.26, Fiber</dd></div>
       <div><dt>Front end</dt><dd>Fyne v2.8, compiled to WebAssembly</dd></div>
       <div><dt>Ports</dt><dd><code>54845/tcp</code> panel, <code>54844/udp</code> default VPN server</dd></div>
+      <div><dt>DNS</dt><dd>Clients use the server's tunnel address by default; queries go to the resolver in <code>/etc/resolv.conf</code></dd></div>
       <div><dt>State</dt><dd><code>/etc/amnezia</code> volume</dd></div>
       <div><dt>Host needs</dt><dd>Docker + Compose, <code>/dev/net/tun</code>, <code>NET_ADMIN</code></dd></div>
       <div><dt>Languages</dt><dd>6 — English, Spanish, French, Russian, Simplified Chinese and Traditional Chinese</dd></div>
@@ -406,6 +407,10 @@ sysctl -w net.ipv4.ip_forward=1 \
       <details>
         <summary>Why do clients have IPv6 but no IPv6 internet?</summary>
         <p>By default a Docker bridge gives the container only a unique local address, so NAT6 can only translate to a ULA. Two fixes: put a global prefix on the compose network — <code>enable_ipv6: true</code> plus an <code>ipam</code> subnet from a prefix your provider routes to the host, with <code>"ipv6": true</code> and <code>"ip6tables": true</code> in the Docker daemon config — or run with <code>docker-compose.host.yml</code>. <code>nat6.state</code> in the API tells you which case you are in.</p>
+      </details>
+      <details>
+        <summary>Do clients need a public DNS server?</summary>
+        <p>No. A new server is its clients' resolver by default: their configs carry the server's tunnel address, and the panel forwards the queries to the resolver the container itself uses (<code>/etc/resolv.conf</code> — the host's resolvers on Docker's default bridge, Docker's embedded resolver on a user-defined network, or the host's resolver with host networking). Clear the create form's DNS switch to store and hand out a custom list instead. A config already imported by a client has to be downloaded again after changing it.</p>
       </details>
       <details>
         <summary>How do I update or move it?</summary>

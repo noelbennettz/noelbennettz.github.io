@@ -118,7 +118,7 @@
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-server"/></svg></div>
         <h3>一台主機多個伺服器</h3>
-        <p>每個伺服器有自己的 port、位址範圍、MTU、DNS 與混淆設定。在面板改，容器重啟後會自動帶回來。</p>
+        <p>每個伺服器有自己的 port、位址範圍、MTU、DNS 與混淆設定。在面板改，容器重啟後會自動帶回來。預設由伺服器自己當用戶端的 DNS，不必替每個環境找一個可用的公網解析器。</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-users"/></svg></div>
@@ -143,7 +143,7 @@
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-globe"/></svg></div>
         <h3>IPv4 與 IPv6</h3>
-        <p>面板同時聽兩種位址族，每個伺服器另外配一段 IPv6 位址。用戶端的 endpoint 與 DNS 清單都接受任一雙棧位址。</p>
+        <p>面板同時聽兩種位址族，每個伺服器另外配一段 IPv6 位址。用戶端的 endpoint 與 DNS 清單都接受任一雙棧位址，內建的 DNS 代理也會同時在兩種通道位址上回答。</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-gear"/></svg></div>
@@ -366,6 +366,7 @@ sysctl -w net.ipv4.ip_forward=1 \
       <div><dt>後端</dt><dd>Go 1.26、Fiber</dd></div>
       <div><dt>前端</dt><dd>Fyne v2.8 編譯成 WebAssembly</dd></div>
       <div><dt>連接埠</dt><dd><code>54845/tcp</code> 面板、<code>54844/udp</code> 預設 VPN 伺服器</dd></div>
+      <div><dt>DNS</dt><dd>用戶端預設使用伺服器的通道位址；查詢轉給 <code>/etc/resolv.conf</code> 的解析器</dd></div>
       <div><dt>狀態</dt><dd><code>/etc/amnezia</code> volume</dd></div>
       <div><dt>主機需求</dt><dd>Docker + Compose、<code>/dev/net/tun</code>、<code>NET_ADMIN</code></dd></div>
       <div><dt>語言</dt><dd>6 種 — 英文、西班牙文、法文、俄文、簡中、繁中</dd></div>
@@ -402,6 +403,10 @@ sysctl -w net.ipv4.ip_forward=1 \
       <details>
         <summary>為什麼用戶端有 IPv6 卻不能上 IPv6 網站？</summary>
         <p>一般 Docker bridge 預設只給容器一個 unique local 位址，NAT6 只能轉到 ULA。兩條路：替 compose 網路加上對外前綴（<code>enable_ipv6: true</code> 加 <code>ipam</code> 子網，前綴要由供應商路由到本機，daemon 需開 <code>"ipv6": true</code> 與 <code>"ip6tables": true</code>），或改用 <code>docker-compose.host.yml</code>。API 的 <code>nat6.state</code> 會告訴你是哪一種。</p>
+      </details>
+      <details>
+        <summary>用戶端一定要填公網 DNS 嗎？</summary>
+        <p>不用。新伺服器預設就是用戶端的解析器：設定裡帶的是伺服器的通道位址，面板把查詢轉給容器自己用的解析器（<code>/etc/resolv.conf</code>；Docker 預設 bridge 會帶入主機的解析器，自訂網路用 Docker 內建的 DNS，host network 則是主機的解析器）。建立表單的 DNS 開關關掉，才會改存並發出自訂清單。已經匯入用戶端的設定不會自動改寫，切換後要重新下載。</p>
       </details>
       <details>
         <summary>怎麼更新或搬家？</summary>
