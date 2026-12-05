@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>noelbennettz — open-source network software</title>
+<meta name="description" content="An index of open-source projects: a Hysteria 2 client for Android, a self-hosted AmneziaWG panel, a mail server for your own domains, a Markdown note server, a name-based wrapper for the headscale CLI and an OpenWrt x86/64 image built from official source.">
+<meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://noelbennettz.github.io/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="m3.css">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="noelbennettz — open-source network software">
+<meta property="og:description" content="An Android Hysteria 2 client, a self-hosted AmneziaWG panel, a mail server, a Markdown note server, a headscale CLI wrapper and an OpenWrt image builder.">
+<meta property="og:url" content="https://noelbennettz.github.io/">
+<meta property="og:image" content="https://noelbennettz.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="./">
+      <img src="assets/favicon.svg" alt="" width="24" height="24">
+      noelbennettz <span>Index</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="about.html">About</a>
+      <a href="https://github.com/noelbennettz" target="_blank" rel="noopener">GitHub ↗</a>
+      <button class="theme-toggle" type="button" aria-pressed="false">Dark</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="intro container">
+  <div>
+    <p class="kicker">Open source / <b>index</b></p>
+    <h1>Software for<br><em>your own network.</em></h1>
+  </div>
+  <p class="lede">
+    Every project below is open source and runs on hardware you control. Each
+    row says what it does and what it needs, and the link leads to the project's
+    own page — or, where it has none, to its repository. Start with the one that
+    matches what you are trying to do.
+  </p>
+</section>
+
+<section class="list container" aria-label="Projects">
+  <div class="list-head">
+    <span class="h-num">No.</span>
+    <span class="h-project">Project</span>
+    <span class="h-stack">Stack</span>
+    <span class="h-site">Site / repo</span>
+    <span></span>
+  </div>
+
+  <a class="entry hy2" href="https://noelbennettz.github.io/Hy2droid/" target="_blank" rel="noopener">
+    <span class="num">01</span>
+    <span class="copy">
+      <h2>Hy2droid</h2>
+      <p>An Android app that connects your phone to a Hysteria 2 server — one you run, or one whose share link you were given. Paste the link or scan a QR code, and the phone's traffic goes out through that server. Needs Android 11 or newer; no root and no Google account.</p>
+    </span>
+    <span class="stack">Android<br>Kotlin<br>AGPL-3.0</span>
+    <span class="shot portrait"><img class="pos-phone" src="assets/shot-hy2droid.png" alt="Hy2droid home screen" width="70" height="108" loading="lazy"></span>
+    <span class="arrow" aria-hidden="true">↗</span>
+  </a>
+
+  <a class="entry amnezia" href="https://noelbennettz.github.io/amneziawg-ui/" target="_blank" rel="noopener">
+    <span class="num">02</span>
+    <span class="copy">
+      <h2>AmneziaWG Web UI</h2>
+      <p>A web page for running your own AmneziaWG VPN server, shipped as one ~41 MB Docker image: create servers and clients, export .conf, QR or vpn:// links, and watch traffic. Needs a Linux host with Docker, Compose 2.24 or newer and a public IPv4 address.</p>
+    </span>
+    <span class="stack">Self-hosted<br>Docker · Go<br>AGPL-3.0</span>
+    <span class="shot"><img class="pos-dash" src="assets/shot-amneziawg.png" alt="AmneziaWG Web UI dashboard" width="180" height="108" loading="lazy"></span>
+    <span class="arrow" aria-hidden="true">↗</span>
+  </a>
+
+  <a class="entry imail" href="https://noelbennettz.github.io/imail/" target="_blank" rel="noopener">
+    <span class="num">03</span>
+    <span class="copy">
+      <h2>iMail</h2>
+      <p>A mail server for your own domains: SMTP, IMAPS and POP3S, a browser inbox, an admin console and per-domain certificates. Needs Docker, a domain you control, and port 25 open at your provider.</p>
+    </span>
+    <span class="stack">Mail<br>Go · Docker<br>AGPL-3.0</span>
+    <span class="shot"><img class="pos-login" src="assets/shot-imail.png" alt="iMail sign-in page" width="180" height="108" loading="lazy"></span>
+    <span class="arrow" aria-hidden="true">↗</span>
+  </a>
+
+  <a class="entry flownotes" href="https://noelbennettz.github.io/flownotes/" target="_blank" rel="noopener">
+    <span class="num">04</span>
+    <span class="copy">
+      <h2>Flow Notes</h2>
+      <p>A note server you run yourself: every note is a plain Markdown file, the folders on disk are the sidebar, and SQLite FTS5 is an index you can rebuild. The editor runs offline, with no CDN and no web fonts. Needs Docker, or Python 3.11 for a manual install.</p>
+    </span>
+    <span class="stack">Notes<br>Python · Docker<br>MIT</span>
+    <span class="shot"><img class="pos-note" src="assets/shot-flownotes.png" alt="Flow Notes editor" width="180" height="108" loading="lazy"></span>
+    <span class="arrow" aria-hidden="true">↗</span>
+  </a>
+
+  <a class="entry headscale noshot" href="https://github.com/noelbennettz/headscale-wrapper" target="_blank" rel="noopener">
+    <span class="num">05</span>
+    <span class="copy">
+      <h2>hs</h2>
+      <p>A wrapper around the headscale CLI that turns <code>--identifier &lt;id&gt;</code> into names you can type: <code>hs show laptop</code>, <code>hs expire phone</code>, <code>hs route add gw 10.0.0.0/8</code>. Bash and jq, no daemon, no config file, and no state of its own — every command reads what it needs from headscale and exits. Needs jq and the headscale binary on the same server.</p>
+    </span>
+    <span class="stack">headscale<br>Bash · jq<br>MIT</span>
+    <span class="repo">github.com/<wbr>noelbennettz/<wbr>headscale-wrapper</span>
+    <span class="arrow" aria-hidden="true">↗</span>
+  </a>
+
+  <a class="entry openwrt noshot" href="https://github.com/noelbennettz/actions-openwrt-x86" target="_blank" rel="noopener">
+    <span class="num">06</span>
+    <span class="copy">
+      <h2>OpenWrt x86</h2>
+      <p>An OpenWrt 25.12 image for x86/64 built from official sources on GitHub Actions, with the whole configuration in one <code>.diffconfig</code>: Passwall with sing-box and Hysteria 2, seven languages, 92 network drivers. A run publishes the images as an artefact and a release. Nothing to install locally — fork it, run the workflow, write the image to disk.</p>
+    </span>
+    <span class="stack">OpenWrt<br>Actions<br>MIT</span>
+    <span class="repo">github.com/<wbr>noelbennettz/<wbr>actions-openwrt-x86</span>
+    <span class="arrow" aria-hidden="true">↗</span>
+  </a>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      Static pages. The software is self-hosted or sideloaded, and the source,
+      issues and releases live on GitHub. Third-party licences are listed in
+      each project.
+    </p>
+  </div>
+</footer>
+</body>
+</html>
