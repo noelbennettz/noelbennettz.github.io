@@ -112,7 +112,7 @@
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-users"/></svg></div>
         <h3>A browser mailbox</h3>
-        <p>Folders, search, conversation view, reply, reply-all, forward, attachment download and light/dark themes. Seven interface languages — the six official UN languages plus Traditional Chinese — chosen from the browser.</p>
+        <p>Folders, search across the whole mailbox, conversations joined by message headers, reply, reply-all and forward, server-side drafts that continue on another device, a signature, stars, print and <code>.eml</code> export. A message can be taken back for ten seconds after sending, spam can be reported or released with one click, and a folder exports as mbox or takes <code>.eml</code> files back. Seven interface languages — the six official UN languages plus Traditional Chinese — chosen from the browser.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-db"/></svg></div>
@@ -127,7 +127,7 @@
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
         <h3>Deliverability</h3>
-        <p>DKIM signing, SPF checks, DMARC and PTR guidance, and a configurable spam filter. Outbound delivery verifies the remote server's certificate.</p>
+        <p>DKIM signing, SPF checks and a DMARC lookup on inbound mail: when a domain asks for <code>p=reject</code> and both checks fail, the message goes to Junk with the reason shown. A mailbox can block or allow a sender, and that choice outranks what the server measured. There is no content scoring and no antivirus — put rspamd in front if you need them. Outbound delivery verifies the remote server's certificate.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-mail"/></svg></div>
@@ -229,6 +229,8 @@ _dmarc             TXT     "v=DMARC1; p=quarantine; rua=mailto:postmaster@exampl
           <li><strong>Account names are unique across domains.</strong> <code>alice@one.example</code> and <code>alice@two.example</code> cannot coexist; create <code>alice</code> and <code>alice-sales</code> instead.</li>
           <li><strong>TLS needs the hostname clients use.</strong> SNI is checked strictly, so every name a client connects to must be in the certificate. Behind a reverse proxy, preserve SNI and the public hostname.</li>
           <li><strong>Not every certificate renews itself.</strong> HTTP-01 and Cloudflare DNS-01 do; manual DNS-01 records and uploaded certificates you replace by hand.</li>
+          <li><strong>Aliases live in the configuration file.</strong> One address can deliver to several mailboxes and a domain can have a catch-all, but both are edited as JSON rather than in the admin console; a mailbox can then send from its own alias.</li>
+          <li><strong>No scheduled send, labels or calendar.</strong> The send delay is an undo window of at most a minute, a message lives in exactly one folder, and there is no CalDAV or CardDAV.</li>
         </ul>
       </div>
       <div>
@@ -252,7 +254,7 @@ _dmarc             TXT     "v=DMARC1; p=quarantine; rua=mailto:postmaster@exampl
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></div>
         <h3>Passwords and sessions</h3>
-        <p>Passwords are stored as salted PBKDF2 hashes and must be at least eight characters. Changing one signs out every existing session.</p>
+        <p>Passwords are stored as salted PBKDF2 hashes and must be at least eight characters. Changing one signs out every existing session, and a mailbox can sign out every other device without changing the password. There is no two-factor login yet.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
