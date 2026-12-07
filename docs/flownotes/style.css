@@ -256,6 +256,10 @@ section.alt {
   padding: 24px;
   background: var(--md-sys-color-surface);
 }
+/* Six feature cards: three per row above this width, so the grid never shows an empty cell. */
+@media (min-width: 1100px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
 .card h3 {
   margin: 0 0 6px;
   font-size: 1rem;
@@ -283,6 +287,9 @@ section.alt {
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   gap: 20px;
 }
+/* The phone shot keeps its own width so the two 16:10 desktop shots set the row height. */
+.shots { align-items: start; }
+.shots .shot:last-child { max-width: 15rem; }
 .shot { margin: 0; }
 .shot img {
   width: 100%;
@@ -398,6 +405,14 @@ section.alt {
 }
 .specs dd { margin: 4px 0 0; font-size: 0.94rem; }
 .specs dd.mono { font-family: var(--mono); font-size: 0.84rem; }
+/* Eight spec rows, four per line at this width: no empty cell in the grid. */
+@media (min-width: 1100px) {
+  .specs { grid-template-columns: repeat(4, 1fr); }
+}
+/* Long explanations read as a list, not as a table. */
+.specs--list { grid-template-columns: 1fr; }
+.specs--list > div { padding: 18px 22px; }
+.specs--list dt { margin-bottom: 2px; }
 
 /* FAQ */
 

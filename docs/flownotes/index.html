@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flow Notes — self-hosted Markdown notes with full-text search</title>
-<meta name="description" content="Flow Notes is a self-hosted note server: every note is a plain Markdown file, folders are the sidebar, SQLite FTS5 is a rebuildable index, and the browser client makes no external requests at all.">
+<title>Flow Notes — self-hosted notes that stay plain Markdown files</title>
+<meta name="description" content="Flow Notes is a note-taking app you run yourself: every note is a plain Markdown file on your disk, the folders are the sidebar, and the browser loads nothing from the internet.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="style.css">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Flow Notes — notes that stay on your disk">
-<meta property="og:description" content="Plain Markdown files, a rebuildable FTS5 index and an editor that makes no external requests. One container, one volume, no CDN.">
+<meta property="og:description" content="Plain Markdown files on your own disk, a search index that can be rebuilt from them, and a browser client that fetches nothing from the internet. One container, one directory.">
 <meta property="og:url" content="https://noelbennettz.github.io/flownotes/">
 <meta property="og:image" content="https://noelbennettz.github.io/flownotes/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -48,7 +48,8 @@
     <nav class="nav" aria-label="Main">
       <a class="hide-sm" href="#features">Features</a>
       <a class="hide-sm" href="#screens">Screenshots</a>
-      <a class="hide-sm" href="#deploy">Deploy</a>
+      <a class="hide-sm" href="#deploy">Run it</a>
+      <a class="hide-sm" href="#operators">Operators</a>
       <a class="hide-sm" href="https://github.com/noelbennettz/flownotes">GitHub</a>
       <button class="theme-toggle" type="button" aria-pressed="false">Dark</button>
     </nav>
@@ -63,16 +64,15 @@
       <p class="eyebrow">Self-hosted · Docker · MIT</p>
       <h1>Notes, on<br><em>your own disk.</em></h1>
       <p class="lede">
-        Flow Notes is a note server you run yourself. Every note is a plain
-        Markdown file under <code>data/notes/&lt;account&gt;/</code>, the folders
-        on disk are the sidebar, and SQLite holds only the accounts and a search
-        index that is rebuilt from those files. The browser client fetches nothing
-        from the network — no CDN, no web fonts, no remote icons.
+        Flow Notes is a note-taking app you run on your own machine or server. Every note is an
+        ordinary Markdown file in a folder you can open, copy or back up like any other file, and
+        you write them in a browser from anywhere on your network. Nothing is loaded from the
+        internet: no CDN, no web fonts, no remote icons.
       </p>
       <div class="actions">
         <a class="btn btn-primary" href="#deploy">
           <svg aria-hidden="true"><use href="#i-terminal"/></svg>
-          Deploy with Compose
+          Run it with Compose
         </a>
         <a class="btn" href="https://github.com/noelbennettz/flownotes">
           <svg aria-hidden="true"><use href="#i-code"/></svg>
@@ -81,11 +81,10 @@
       </div>
       <ul class="pills">
         <li>MIT</li>
-        <li>7 UI languages</li>
-        <li>SQLite FTS5</li>
+        <li>Seven languages</li>
+        <li>Search built in</li>
         <li>Multi-user</li>
-        <li>~52 MB compressed image</li>
-        <li>Zero external requests</li>
+        <li>No internet needed</li>
       </ul>
     </div>
     <div class="sheet">
@@ -104,48 +103,38 @@
   <div class="container">
     <div class="section-head">
       <h2>What it does</h2>
-      <p>Storage, search, editing and accounts — and what each of them refuses to do.</p>
+      <p>Six things it does, all on your own hardware.</p>
     </div>
     <div class="grid">
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-file"/></svg></div>
-        <h3>Files first</h3>
-        <p>One Markdown file per note, one folder per sidebar folder, no hidden format. Edit them over SSH; the tree and the index catch up within two seconds.</p>
+        <h3>Your notes stay files</h3>
+        <p>One Markdown file per note, one folder per folder. Open them in any editor, sync them with any tool, copy them anywhere. A file changed outside the app shows up in the browser within seconds.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-search"/></svg></div>
-        <h3>Search you can rebuild</h3>
-        <p>SQLite FTS5 with <code>snippet()</code> excerpts and highlighted hits, plus a substring fallback so Chinese, Japanese and Korean words still match. The search index is derived data: <code>POST /api/resync</code> rebuilds it from the files.</p>
+        <h3>Find anything again</h3>
+        <p>Search titles and text, with matching words highlighted in the result. Chinese, Japanese and Korean text is matched by substring, so a short fragment is enough.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-command"/></svg></div>
-        <h3>An editor that speaks Markdown</h3>
-        <p>Tiptap with a Markdown round trip. <code>/</code> opens 19 commands; <code># </code>, <code>- </code>, <code>1. </code>, <code>&gt; </code>, <code>---</code> and a fence convert as you type; pasted screenshots are uploaded and inserted.</p>
+        <h3>Write without fuss</h3>
+        <p>Headings, lists, tables, quotes and code blocks, with Markdown underneath the whole time. Type <code>/</code> for the command menu, or paste a screenshot and it is uploaded and inserted. Every edit saves by itself.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-users"/></svg></div>
-        <h3>Accounts with their own space</h3>
-        <p>Each account owns <code>notes/&lt;name&gt;/</code> and <code>uploads/&lt;name&gt;/</code>, and the index is filtered by owner. Administrators add, disable and delete accounts; deleting moves the files to <code>data/trash/</code>.</p>
-      </article>
-      <article class="card">
-        <div class="icon"><svg aria-hidden="true"><use href="#i-offline"/></svg></div>
-        <h3>No external requests</h3>
-        <p>Everything the browser needs comes from your server: the editor bundle is built locally with esbuild, every icon is an inline SVG, and the Content-Security-Policy only allows this origin. A browser that can reach your LAN but not the internet still gets the whole interface.</p>
-      </article>
-      <article class="card">
-        <div class="icon"><svg aria-hidden="true"><use href="#i-globe"/></svg></div>
-        <h3>Seven languages, RTL included</h3>
-        <p>English, Arabic, Spanish, French, Russian and both Chinese scripts, with a full right-to-left layout for Arabic. Light, dark or follow the system, and six accent tones.</p>
+        <h3>Room for more than one person</h3>
+        <p>Each account has its own notes and images and sees nothing of the others. An administrator creates accounts and can reset a password, limit storage or end a session, without reading anyone's notes.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-save"/></svg></div>
-        <h3>Autosave that survives a closed tab</h3>
-        <p>Edits save 600 ms after the last keystroke; a pending change is flushed with <code>keepalive</code> when the page is hidden. Every note can also leave as a ZIP of Markdown.</p>
+        <h3>Deleting is not final</h3>
+        <p>A deleted note goes to the trash for a set number of days, and the notification offers an undo. The account's own notes can leave at any time as a ZIP of Markdown files.</p>
       </article>
       <article class="card">
-        <div class="icon"><svg aria-hidden="true"><use href="#i-box"/></svg></div>
-        <h3>One container, one volume</h3>
-        <p>Multi-architecture image on <code>linux/amd64</code> and <code>linux/arm64</code>. Mount <code>./data</code> and that is the entire state: notes, images, accounts, index.</p>
+        <div class="icon"><svg aria-hidden="true"><use href="#i-globe"/></svg></div>
+        <h3>Works on a network without internet</h3>
+        <p>The page, the editor, the icons and the fonts all come from your server. Seven interface languages, including Arabic with a full right-to-left layout, plus light, dark and system themes and six accent colours.</p>
       </article>
     </div>
   </div>
@@ -155,7 +144,7 @@
   <div class="container">
     <div class="section-head">
       <h2>Screenshots</h2>
-      <p>Taken from a running instance with a demo account — the same build you can pull.</p>
+      <p>Taken from a running instance with a demo account.</p>
     </div>
     <div class="shots">
       <figure class="shot">
@@ -178,29 +167,30 @@
 <section id="deploy" class="alt">
   <div class="container">
     <div class="section-head">
-      <h2>Deploy</h2>
-      <p>Docker with Compose, one port and one directory. No external database, no mail server, no TLS termination.</p>
+      <h2>Run it</h2>
+      <p>Docker with Compose, one port and one directory. No external database, no mail server, no certificate to install.</p>
     </div>
     <div class="steps">
       <div class="step">
         <div class="step__num">01</div>
         <div>
-          <h3>Clone and start</h3>
-          <p>The image builds locally from source. <code>./data</code> is created on first start; mount it and that is the whole state.</p>
+          <h3>Start the container</h3>
+          <p>Build from source, or pull the published image in step 2. Docker creates <code>./data</code> on first start and the entrypoint hands it to your user id, so the Markdown files stay yours to edit.</p>
           <div class="copy-wrap">
             <button class="copy" type="button" data-copy>Copy</button>
             <pre><code>git clone https://github.com/noelbennettz/flownotes.git
 cd flownotes
 mkdir -p data
-docker compose up -d --build</code></pre>
+docker compose up -d --build
+docker compose ps</code></pre>
           </div>
         </div>
       </div>
       <div class="step">
         <div class="step__num">02</div>
         <div>
-          <h3>Or run the published image</h3>
-          <p><code>ghcr.io/noelbennettz/flownotes:latest</code> is public and multi-architecture, so <code>docker pull</code> needs no login. The Compose file that comes with the repository keeps <code>./data</code> and the same port.</p>
+          <h3>Or pull the published image</h3>
+          <p>The package is public, so <code>docker pull</code> needs no login, and the repository's Compose file keeps the same volume and port.</p>
           <div class="copy-wrap">
             <button class="copy" type="button" data-copy>Copy</button>
             <pre><code>docker compose -f docker-compose.ghcr.yml up -d
@@ -211,68 +201,76 @@ docker compose -f docker-compose.ghcr.yml logs -f flownotes</code></pre>
       <div class="step">
         <div class="step__num">03</div>
         <div>
-          <h3>Finish the setup wizard</h3>
-          <p>Open <code>http://your-server:8000/</code>; with no accounts the service sends you to <code>/setup</code>. Create the administrator, and the instance becomes yours. Set <code>FLOWNOTES_SETUP_TOKEN</code> before the first start if the port may be reachable by others: the wizard then asks for it and refuses everything else.</p>
+          <h3>Create the administrator</h3>
+          <p>Open <code>http://your-server:8000/</code>. With no accounts yet, the service sends you to <code>/setup</code>; the account you create there is the first administrator, and everyone else is added from Settings. <code>docker compose ps</code> should read <code>healthy</code> within seconds, and <code>/healthz</code> answers <code>{"ok": true}</code> without a login.</p>
         </div>
       </div>
     </div>
     <p class="note">
-      <strong>Rootless Docker:</strong> the container user is 1000, which maps to a sub-uid and
-      cannot write a <code>./data</code> owned by you. Put <code>FLOWNOTES_UID=0</code> and
-      <code>FLOWNOTES_GID=0</code> in <code>.env</code> so the container writes files as your own
+      <strong>Rootless Docker:</strong> the container user is 1000 by default, which maps to a
+      sub-uid and cannot write a <code>./data</code> owned by you. Put <code>FLOWNOTES_UID=0</code>
+      and <code>FLOWNOTES_GID=0</code> in <code>.env</code> so the container writes files as your own
       user; on a normal rootful install, leave the defaults.
     </p>
   </div>
 </section>
 
-<section id="limits">
+<section id="operators">
+  <div class="container">
+    <div class="section-head">
+      <h2>For operators</h2>
+      <p>What runs, where the data is, and what to read before you point a proxy at it.</p>
+    </div>
+    <dl class="specs specs--list">
+      <div><dt>Process</dt><dd>One Python process on port 8000, serving the API and the static client. The login throttle, tree cache and file watcher live in memory, so a second process refuses to start unless <code>FLOWNOTES_ALLOW_MULTI=1</code> is set.</dd></div>
+      <div><dt>Data</dt><dd><code>data/notes/&lt;account&gt;/</code> in Markdown, <code>data/uploads/&lt;account&gt;/</code> for images, <code>index.db</code> for accounts and the search index, <code>settings.json</code> for server settings, <code>.session-secret</code> for the cookie key, and the trash. Everything is under the one bind mount.</dd></div>
+      <div><dt>Backups</dt><dd>Stop the container and copy <code>data/</code>. Note writes are atomic, so <code>data/notes/</code> can also be copied live; a copy taken during an upload can hold that one partial image.</dd></div>
+      <div><dt>Accounts</dt><dd>Whoever creates the first administrator also claims notes left in the single-user layout. Set <code>FLOWNOTES_SETUP_TOKEN</code> beforehand if the port is reachable by others.</dd></div>
+      <div><dt>Access</dt><dd>Plain HTTP by design: the session cookie is <code>HttpOnly</code> and <code>SameSite=Lax</code> but not <code>Secure</code>, so a LAN address works. Terminate TLS in front and set <code>FLOWNOTES_TRUSTED_PROXIES</code> to the proxy's address, otherwise every request looks like it came from the proxy and the login limit counts them together.</dd></div>
+      <div><dt>Storage</dt><dd><code>FLOWNOTES_UPLOAD_QUOTA_MB</code> caps each account's images; uploads over the cap are refused and leave no file behind. <code>python -m app.cli gc-uploads --apply</code> removes images that no note refers to any more.</dd></div>
+      <div><dt>Index</dt><dd>The search index is derived from the files and rebuilt by <code>POST /api/resync</code> or by deleting <code>index.db</code>. That database also holds the accounts, so export the notes before you delete it.</dd></div>
+      <div><dt>Upgrades</dt><dd>Pull or rebuild the image and restart; notes and images are untouched. A schema change writes <code>data/accounts-backup.json</code> first, so keep a copy of <code>data/</code> anyway.</dd></div>
+      <div><dt>Removal</dt><dd><code>./data</code> is a bind mount, so <code>docker compose down -v</code> does not touch it. Removing the deployment means deleting the container, the image, that directory and any proxy configuration you added. The repository's DOCS.md lists what each command deletes.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="limits" class="alt">
   <div class="container">
     <div class="section-head">
       <h2>Limits worth knowing</h2>
-      <p>What Flow Notes deliberately does not do, before you move notes into it.</p>
+      <p>What it does not do, so nothing surprises you after the move.</p>
     </div>
-    <div class="split">
-      <div>
-        <ul class="checks">
-          <li><strong>One process, one throttle.</strong> Failed sign-ins are counted in memory: ten per address and account in five minutes. Restarting clears the count, and a multi-worker deployment counts each worker separately.</li>
-          <li><strong>No simultaneous editing.</strong> Flow Notes is not a collaborative editor: there is no live sync, presence or cursor sharing. Saves are versioned; if two devices write the same note, edits in different places are merged, and edits to the same lines keep one text and store the other as a <code>(conflict …)</code> copy. Treat that as a safety net, not as support for editing one note from several devices at once.</li>
-          <li><strong>Administrators manage accounts, not notes.</strong> An administrator cannot open another account's notes; that is intentional, and the fix for a lost note is the filesystem or a backup.</li>
-          <li><strong>Images need a session.</strong> <code>/uploads</code> is not public; a note image is served to its owner or an administrator. Files from the single-user era stay readable by any signed-in account.</li>
-        </ul>
-      </div>
-      <div>
-        <p class="note">
-          <strong>Plain HTTP is supported on purpose.</strong> The session cookie is
-          <code>HttpOnly</code> and <code>SameSite=Lax</code> but not <code>Secure</code>, so an internal
-          address such as <code>http://192.168.1.10:8000</code> can sign in. Put it behind a TLS proxy
-          before exposing it to the internet.
-        </p>
-        <p class="note">
-          <strong>Search is a convenience, not the source.</strong> The index ranks and highlights;
-          the files decide what exists, and <code>POST /api/resync</code> re-compares them.
-          <code>index.db</code> also holds the accounts, so back it up before deleting it.
-        </p>
-      </div>
-    </div>
+    <ul class="checks">
+      <li><strong>One process, one throttle.</strong> Failed sign-ins are counted in memory: ten per address and account in five minutes, thirty per address. A restart clears the count, and a second process refuses to start unless <code>FLOWNOTES_ALLOW_MULTI=1</code>.</li>
+      <li><strong>No simultaneous editing.</strong> One note, one device at a time. Saves are versioned; if two devices do write the same note, edits in different places are merged, and edits to the same lines keep one text and store the other as a <code>(conflict …)</code> copy. That protects your work, it does not make multi-device editing a supported workflow.</li>
+      <li><strong>Administrators manage accounts, not notes.</strong> An administrator cannot open another account's notes. If a note is lost, the answer is the filesystem or a backup.</li>
+      <li><strong>Images need a session.</strong> <code>/uploads</code> is not public: an image is served to its owner or an administrator. Images left over from the single-user layout stay readable by any signed-in account.</li>
+    </ul>
+    <p class="note">
+      <strong>There is no HTTPS.</strong> The app listens on plain HTTP, and the image carries no
+      certificate, no ACME client and no HSTS header. Put it behind a TLS proxy before exposing it to
+      the internet; keeping the published port on the LAN is the other option.
+    </p>
   </div>
 </section>
 
 
-<section id="specs" class="alt">
+<section id="specs">
   <div class="container">
     <div class="section-head">
       <h2>Technical details</h2>
-      <p>What runs, what it listens on, and what it stores.</p>
+      <p>The pieces you would put in a deployment ticket.</p>
     </div>
     <dl class="specs">
       <div><dt>Image</dt><dd class="mono">ghcr.io/noelbennettz/flownotes</dd></div>
-      <div><dt>Tags</dt><dd class="mono">latest, master, sha-&lt;commit&gt;</dd></div>
       <div><dt>Platforms</dt><dd>linux/amd64, linux/arm64</dd></div>
       <div><dt>Port</dt><dd>8000</dd></div>
-      <div><dt>State</dt><dd><code>./data</code> volume: notes, uploads, index.db, <code>.session-secret</code>, trash</dd></div>
-      <div><dt>Stack</dt><dd>Python 3.11, FastAPI, SQLite FTS5, vanilla JS, Tiptap</dd></div>
-      <div><dt>Languages</dt><dd>7 — English, Arabic, Spanish, French, Russian, Simplified Chinese and Traditional Chinese</dd></div>
-      <div><dt>License</dt><dd>MIT</dd></div>
+      <div><dt>State</dt><dd><code>./data</code> bind mount: notes, uploads, index.db, settings.json, <code>.session-secret</code>, trash</dd></div>
+      <div><dt>Stack</dt><dd>Python 3.11 or newer, FastAPI, SQLite FTS5, a vanilla JavaScript client, Tiptap for the editor</dd></div>
+      <div><dt>Unsaved work</dt><dd>600 ms autosave, plus a copy of the last unsaved text in the browser until the server has it</dd></div>
+      <div><dt>Languages</dt><dd>7: English, Arabic, Spanish, French, Russian, Simplified Chinese and Traditional Chinese</dd></div>
+      <div><dt>Licence</dt><dd>MIT</dd></div>
     </dl>
   </div>
 </section>
@@ -281,44 +279,36 @@ docker compose -f docker-compose.ghcr.yml logs -f flownotes</code></pre>
   <div class="container">
     <div class="section-head">
       <h2>Questions</h2>
-      <p>The things worth knowing before moving a year of notes into it.</p>
+      <p>The questions that come up before moving a year of notes into it.</p>
     </div>
     <div class="faq">
       <details>
         <summary>Where do the notes actually live?</summary>
-        <p>In <code>data/notes/&lt;account&gt;/</code>, one <code>.md</code> file per note, and folders for folders. <code>data/index.db</code> holds the accounts and the FTS5 index; the search tables are rebuilt from the files, while the account rows are not, so copy the database before deleting it. The Markdown is the part worth backing up.</p>
+        <p>In <code>data/notes/&lt;account&gt;/</code>: one <code>.md</code> file per note, real folders for folders. <code>data/index.db</code> holds the accounts and the search index; the search tables are rebuilt from the files, the account rows are not, so copy the database before deleting it. The Markdown is the part worth backing up.</p>
       </details>
       <details>
         <summary>Can I edit files with vim or Obsidian and keep using the web UI?</summary>
-        <p>Yes. <code>GET /api/tree</code> and <code>GET /api/search</code> compare the disk with the index at most once every two seconds per account, so an external edit appears without a restart. If the file changes while the same note is open in the browser, the browser's next save is merged with it when the edits are in different places; if they touch the same lines, the browser's text is kept as a separate <code>(conflict …)</code> note instead of overwriting the external one.</p>
+        <p>Yes. For accounts used in the last five minutes, a background task compares the disk with the index every two seconds, so an external edit appears without a restart. If a file changes while the same note is open in the browser, the next save is merged when the edits are in different places; if they touch the same lines, the browser's text is kept as a separate <code>(conflict …)</code> note instead of overwriting the external one.</p>
       </details>
       <details>
         <summary>Does it really work with no internet access?</summary>
-        <p>The page, the stylesheet, the editor bundle and every icon come from the same origin, and the server sends a same-origin Content-Security-Policy (<code>default-src 'self'</code>, with the inline styles and scripts the app itself ships). Nothing is fetched from a CDN, a font service or an icon host at any point.</p>
+        <p>The page, the stylesheet, the editor bundle and every icon come from your own server, and the Content-Security-Policy allows this origin only. Nothing is fetched from a CDN, a font service or an icon host.</p>
       </details>
       <details>
         <summary>What if the administrator forgets the password?</summary>
-        <p>On the server: <code>python -m app.cli passwd admin</code>, or <code>docker compose exec -it flownotes python -m app.cli passwd admin</code>. It writes the database directly, so no restart is needed and existing sessions for that account stop working.</p>
+        <p>On the server: <code>python -m app.cli passwd admin</code>, or <code>docker compose exec -it flownotes python -m app.cli passwd admin</code>. It writes the database directly, so no restart is needed and existing sessions for that account end.</p>
       </details>
       <details>
         <summary>How do I back up or move the instance?</summary>
         <p>Copy <code>data/</code> — notes, uploads, <code>index.db</code> and <code>.session-secret</code> — and start the container on the new host with the same directory. Keeping the session secret keeps everyone signed in; dropping it only signs them out.</p>
       </details>
       <details>
+        <summary>How do I put a reverse proxy in front?</summary>
+        <p>With Caddy it is two lines: <code>notes.example.com { reverse_proxy 127.0.0.1:8000 }</code>. With nginx, <code>proxy_pass http://127.0.0.1:8000;</code> plus <code>proxy_set_header Host $host;</code>, and raise <code>client_max_body_size</code> to at least 21m so 20 MB image uploads are not rejected. No WebSocket upgrade is needed. Set <code>FLOWNOTES_TRUSTED_PROXIES</code> to the proxy's address so the login limit sees real clients, and bind the published port to <code>127.0.0.1</code> to keep plain HTTP off the network.</p>
+      </details>
+      <details>
         <summary>Why MIT?</summary>
         <p>It is a small personal tool: run it, fork it, change it, ship it. The only request is that the copyright notice travels with the copies.</p>
-      </details>
-      <details>
-        <summary>Does it serve HTTPS?</summary>
-        <p>No. The app listens on plain HTTP — uvicorn on port 8000 — and the image carries no certificate, no ACME client and no HSTS header. That is deliberate: the session cookie is <code>HttpOnly</code> and <code>SameSite=Lax</code> but not <code>Secure</code>, so a LAN address such as <code>http://192.168.1.10:8000</code> can sign in. Keep the port on the LAN, or terminate TLS in front of it.</p>
-      </details>
-      <details>
-        <summary>How do I put a reverse proxy in front?</summary>
-        <p>With Caddy it is two lines: <code>notes.example.com { reverse_proxy 127.0.0.1:8000 }</code>. With nginx, <code>proxy_pass http://127.0.0.1:8000;</code> plus <code>proxy_set_header Host $host;</code>, and raise <code>client_max_body_size</code> to at least 21m so 20 MB image uploads are not rejected. No WebSocket upgrade is needed, and binding the published port to <code>127.0.0.1</code> keeps plain HTTP off the network. DOCS.md has both configurations.</p>
-      </details>
-      <details>
-        <summary>Can one account edit the same note from several devices at once?</summary>
-        <p>No. Flow Notes does not support simultaneous editing: there is no live sync, no presence and no cursor sharing, so two devices cannot reliably type in one note at the same time. Saves are versioned as a safety net — edits in different places are merged, and edits that touch the same lines keep one text and save the other as a <code>(conflict …)</code> note — but that is there to avoid losing work, not to make multi-device editing a supported workflow. Edit an active note on one device at a time.</p>
       </details>
     </div>
   </div>
@@ -333,7 +323,7 @@ docker compose -f docker-compose.ghcr.yml logs -f flownotes</code></pre>
       <a href="https://github.com/noelbennettz/flownotes">Source</a>
       <a href="https://github.com/noelbennettz/flownotes/blob/master/README.md">Docs</a>
       <a href="https://github.com/noelbennettz/flownotes/pkgs/container/flownotes">Container</a>
-      <a href="https://github.com/noelbennettz/flownotes/blob/master/LICENSE">License</a>
+      <a href="https://github.com/noelbennettz/flownotes/blob/master/LICENSE">Licence</a>
     </nav>
   </div>
 </footer>
