@@ -61,11 +61,12 @@
       <span class="eyebrow"><span class="dot"></span>Self-hosted · Docker · AGPL-3.0</span>
       <h1>Mail, on<br><span class="grad">your own domain.</span></h1>
       <p class="lede">
-        A mail server for your own domains: SMTP for incoming mail, submission
-        for sending from a mail app, IMAPS and POP3S for reading, a browser inbox
-        and an admin console — all in one container. All of its state —
-        configuration, database, DKIM key and certificates — is one
-        <code>config/</code> directory you can copy.
+        A mail server for the domains you own: it receives mail from other
+        servers, sends mail on behalf of your users, and gives every mailbox a
+        web inbox and an administration console. One container, one binary — no
+        separate webmail, PHP host or reverse proxy to run. Everything it knows
+        — configuration, mail database, signing key and certificates — sits in
+        one <code>config/</code> folder, so a backup is a folder copy.
       </p>
       <div class="actions">
         <a class="btn btn-primary" href="#deploy">
@@ -106,33 +107,33 @@
     <div class="grid">
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-server"/></svg></div>
-        <h3>Mail protocols on standard ports</h3>
-        <p>SMTP on 25 with STARTTLS, submission on 587, SMTPS on 465, IMAPS on 993, POP3 on 110 with STLS required before login, POP3S on 995. The web interface uses 80 and 443.</p>
+        <h3>Works with the mail app you already use</h3>
+        <p>Thunderbird, Apple Mail, Outlook or a phone can connect directly: SMTP on 25 with STARTTLS for incoming mail, submission on 587 for sending, IMAPS on 993 and POP3S on 995 for reading, POP3 on 110 with STLS required before login. The web interface uses 80 and 443.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-users"/></svg></div>
-        <h3>A browser mailbox</h3>
-        <p>Folders, search across the whole mailbox, conversations joined by message headers, reply, reply-all and forward, server-side drafts that continue on another device, a signature, stars, print and <code>.eml</code> export. A message can be taken back for ten seconds after sending, spam can be reported or released with one click, and a folder exports as mbox or takes <code>.eml</code> files back. Seven interface languages — the six official UN languages plus Traditional Chinese — chosen from the browser.</p>
+        <h3>A mailbox in the browser</h3>
+        <p>Folders, search over the whole mailbox, conversations grouped by message headers, reply, reply-all and forward, and drafts kept on the server so they continue on another device. A signature, stars, print and <code>.eml</code> export. A message can be taken back for ten seconds after sending; junk can be reported or released in one click; a folder exports as mbox or takes <code>.eml</code> files back.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-db"/></svg></div>
         <h3>Domains, users and quotas</h3>
-        <p>A primary domain plus additional domains, per-mailbox quotas, and an admin console for users, domains, DNS records and certificates.</p>
+        <p>One primary domain plus additional ones, a storage quota per mailbox, and a console for users, domains, DNS records and certificates. Seven interface languages, chosen from the browser: the six official UN languages plus Traditional Chinese.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-key"/></svg></div>
-        <h3>Certificates</h3>
-        <p>ACME with HTTP-01, manual DNS-01 or a Cloudflare token, or an uploaded certificate. Each domain can have its own; the ACME flows renew automatically.</p>
+        <h3>Certificates without a second tool</h3>
+        <p>Encrypted mail and HTTPS both need a certificate that names your server. iMail can obtain one over ACME (HTTP-01, or DNS-01 with manual records or a Cloudflare token) and renews those two flows itself; you can also upload a PEM pair, and each domain can have its own.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
-        <h3>Deliverability</h3>
-        <p>DKIM signing, SPF checks and a DMARC lookup on inbound mail: when a domain asks for <code>p=reject</code> and both checks fail, the message goes to Junk with the reason shown. A mailbox can block or allow a sender, and that choice outranks what the server measured. There is no content scoring and no antivirus — put rspamd in front if you need them. Outbound delivery verifies the remote server's certificate.</p>
+        <h3>Mail that receivers can trust</h3>
+        <p>Outgoing mail is signed with DKIM, so other servers can check it really came from your domain. Incoming mail is checked against SPF and the sender domain's DMARC policy: when a domain asks for <code>p=reject</code> or <code>p=quarantine</code> and both checks fail, the message goes to Junk with the reason shown. A mailbox can block or allow a sender, and that choice outranks what the server measured. There is no content scoring and no antivirus — put rspamd in front if you need them.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-mail"/></svg></div>
         <h3>One data directory</h3>
-        <p>SQLite by default, MySQL and PostgreSQL for larger installs. Configuration, database, DKIM key and certificates live under <code>config/</code>, so a backup is a directory copy.</p>
+        <p>SQLite by default; MySQL and PostgreSQL for larger installs. Configuration, database, signing key and certificates live under <code>config/</code>, so a backup is a directory copy and a migration is the same copy to a new host.</p>
       </article>
     </div>
   </div>
@@ -143,12 +144,12 @@
   <div class="container">
     <div class="section-head">
       <h2>Deploy on a VPS</h2>
-      <p>Docker with Compose, a public IPv4 and/or IPv6 address, and a domain whose DNS you control. Port 80 must be reachable for HTTP-01.</p>
+      <p>A host with Docker and Compose, a public IPv4 and/or IPv6 address, and a domain whose DNS you control. Port 25 has to work in both directions and port 80 has to answer for the certificate; check your provider's policy first.</p>
     </div>
     <div class="steps">
       <div class="step">
         <h3>Clone and create the data directory</h3>
-        <p>The <code>config/</code> directory is the whole server state: configuration, SQLite, DKIM key and TLS material.</p>
+        <p>The <code>config/</code> directory holds the whole server state: configuration, SQLite database, signing key and TLS material. Keep it, back it up, never commit it.</p>
         <div class="copy-wrap">
           <button class="copy" type="button" data-copy>Copy</button>
           <pre><code>git clone https://github.com/noelbennettz/imail.git
@@ -158,7 +159,7 @@ mkdir -p config</code></pre>
       </div>
       <div class="step">
         <h3>Start the published image</h3>
-        <p>This pulls <code>ghcr.io/noelbennettz/imail:latest</code> and publishes the eight mail and web ports. The published addresses, ports and the <code>./config</code> path are parameters you can change; DOCS.md explains each one, and <code>docker-compose.example.yml</code> in the repository carries every port and volume with a comment.</p>
+        <p>This pulls <code>ghcr.io/noelbennettz/imail:latest</code> and publishes the eight mail and web ports. The addresses, ports and the <code>./config</code> path are parameters you can change: <code>docker-compose.example.yml</code> in the repository carries every one of them with a comment, and DOCS.md explains what each does.</p>
         <div class="copy-wrap">
           <button class="copy" type="button" data-copy>Copy</button>
           <pre><code>docker compose -f docker-compose.ghcr.yml up -d
@@ -167,7 +168,8 @@ docker compose -f docker-compose.ghcr.yml logs -f imail</code></pre>
       </div>
       <div class="step">
         <h3>Finish the setup wizard</h3>
-        <p>Open <code>http://your-server-ip/</code> and enter the setup token the container printed at startup: run <code>docker compose logs imail</code> and copy the 24-character token from the line beginning <code>***  Setup token:</code>. The wizard then asks for database, administrator, domains, DNS records and TLS. The token lives in memory only, is needed for every wizard request, and disappears once setup finishes; it stops a stranger from completing setup first, but it does not encrypt the administrator password, so still finish it on a trusted network.</p>
+        <p>Open <code>http://your-server-ip/</code> and enter the setup token the container printed at startup: run <code>docker compose logs imail</code> and copy the 24-character token from the line beginning <code>***  Setup token:</code>. The wizard then asks for the database, the administrator account, your domains, the DNS records and TLS.</p>
+        <p>The token exists only during the first run and stops a stranger from finishing setup first. It encrypts nothing, so the administrator password crosses the network in clear text: finish the wizard over an SSH tunnel, a VPN or the machine's console.</p>
       </div>
     </div>
     <p class="note">
@@ -184,7 +186,7 @@ docker compose -f docker-compose.ghcr.yml logs -f imail</code></pre>
   <div class="container">
     <div class="section-head">
       <h2>DNS records and TLS</h2>
-      <p>The setup wizard writes the exact values for every domain; this is their shape.</p>
+      <p>Three DNS records decide whether other servers trust your mail: <strong>SPF</strong> lists the hosts allowed to send for your domain, <strong>DKIM</strong> publishes a key that signs each outgoing message, and <strong>DMARC</strong> tells receivers what to do when one of the two checks fails. The setup wizard writes the exact values for every domain; the list below is their shape.</p>
     </div>
     <div class="split">
       <div>
@@ -225,7 +227,7 @@ _dmarc             TXT     "v=DMARC1; p=quarantine; rua=mailto:postmaster@exampl
     <div class="split">
       <div>
         <ul class="checks">
-          <li><strong>Port 25 decides whether mail flows.</strong> Remote servers connect to inbound 25 only (an MX record has no port field), and outbound 25 is needed to send. Many providers block both; an extra listener on another port only helps the clients you configure yourself.</li>
+          <li><strong>Port 25 decides whether mail flows.</strong> Remote servers connect only to port 25 (an MX record has no port field), and outbound 25 is needed to send. Many providers block one or both; a listener on another port helps only the clients you configure yourself.</li>
           <li><strong>Account names are unique across domains.</strong> <code>alice@one.example</code> and <code>alice@two.example</code> cannot coexist; create <code>alice</code> and <code>alice-sales</code> instead.</li>
           <li><strong>TLS needs the hostname clients use.</strong> SNI is checked strictly, so every name a client connects to must be in the certificate. Behind a reverse proxy, preserve SNI and the public hostname.</li>
           <li><strong>Not every certificate renews itself.</strong> HTTP-01 and Cloudflare DNS-01 do; manual DNS-01 records and uploaded certificates you replace by hand.</li>
@@ -254,22 +256,27 @@ _dmarc             TXT     "v=DMARC1; p=quarantine; rua=mailto:postmaster@exampl
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></div>
         <h3>Passwords and sessions</h3>
-        <p>Passwords are stored as salted PBKDF2 hashes and must be at least eight characters. Changing one signs out every existing session, and a mailbox can sign out every other device without changing the password. There is no two-factor login yet.</p>
+        <p>Passwords are stored as salted PBKDF2 hashes and must be at least eight characters. Changing one signs out every existing session; a mailbox can also sign out its other devices without changing the password. There is no two-factor login.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
         <h3>TLS everywhere</h3>
-        <p>TLS 1.2 and 1.3 only, IMAP is never served without TLS, and outbound delivery fails rather than falling back to plaintext when the remote certificate cannot be verified.</p>
+        <p>TLS 1.2 and 1.3 only, and IMAP is never served without TLS. Outbound delivery verifies the remote certificate and fails instead of falling back to plaintext.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-key"/></svg></div>
         <h3>First run and secrets</h3>
-        <p><code>config/config.json</code> is written with mode <code>0600</code>. The setup wizard exists only before the first successful initialisation, and its API requires the one-time setup token printed in the container log: finish it on a trusted network, and back up <code>config/</code> without ever committing it.</p>
+        <p><code>config/config.json</code> is written with mode <code>0600</code>. The setup wizard exists only before the first successful initialisation, and its API requires the one-time token printed in the container log, so finish it on a trusted network and keep <code>config/</code> out of version control.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
-        <h3>Abuse limits and delivery</h3>
-        <p>Five failed SMTP, IMAP or POP3 sign-ins from one address within fifteen minutes block that address for fifteen minutes; an account is only blocked when failures keep coming from several addresses, and the administrator can switch the limit off. Outbound mail — including copies to local mailboxes — is written to a durable queue and retried for up to 72 hours; the admin console shows pending and failed counts.</p>
+        <h3>Failed sign-ins are limited</h3>
+        <p>Five failures from one address within fifteen minutes block that address for fifteen minutes, across SMTP, IMAP, POP3 and the web login. An account is blocked only when failures keep arriving from several addresses, so one attacker cannot lock its owner out. An administrator can switch the limiter off.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-key"/></svg></div>
+        <h3>Mail waits in a queue</h3>
+        <p>Every outgoing message, including the copy to a local mailbox, is written to a durable queue before it is accepted and is retried for up to 72 hours. The console shows what is waiting and what failed; a failed message can be retried by hand. There is no content filter on the way out.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
@@ -285,7 +292,7 @@ _dmarc             TXT     "v=DMARC1; p=quarantine; rua=mailto:postmaster@exampl
   <div class="container">
     <div class="section-head">
       <h2>Technical details</h2>
-      <p>What runs, what it listens on, and what it stores.</p>
+      <p>What runs, what it listens on, and what it stores. Operators: <a href="https://github.com/noelbennettz/imail/blob/main/DOCS.md">DOCS.md</a> is the reference for configuration keys, delivery and retry behaviour, backups and troubleshooting.</p>
     </div>
     <dl class="specs">
       <div class="wide"><dt>Image</dt><dd class="mono">ghcr.io/noelbennettz/imail</dd></div>
@@ -322,7 +329,7 @@ _dmarc             TXT     "v=DMARC1; p=quarantine; rua=mailto:postmaster@exampl
       </details>
       <details>
         <summary>Do I have to use its ACME certificates?</summary>
-        <p>No. HTTP-01, manual DNS-01, Cloudflare DNS-01 and uploaded PEM certificates are all supported, globally or per domain. Automatic renewal applies to the two ACME flows; watch uploaded certificates yourself.</p>
+        <p>No. You can issue over HTTP-01 or DNS-01, use a Cloudflare token, or upload a certificate you already have, globally or per domain. The two ACME flows renew themselves; an uploaded certificate you replace by hand.</p>
       </details>
       <details>
         <summary>Can it run behind a TLS reverse proxy?</summary>
