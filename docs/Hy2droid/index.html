@@ -127,7 +127,7 @@
       </article>
       <article class="card">
         <h3>Known limits</h3>
-        <p>Hysteria 2 only. One server is one share link: no subscription URL, and no in-app updates — new versions come from Releases. The default name lookup returns IPv4 addresses only, so IPv6-only sites need “Answer DNS in the tunnel” turned off. The app blocks QUIC (the transport HTTP/3 uses, on UDP port 443) by default; the Blocked traffic screen changes that.</p>
+        <p>Hysteria 2 only. One server is one share link: no subscription URL, and no in-app updates — new versions come from Releases. The app blocks QUIC (the transport HTTP/3 uses, on UDP port 443) by default; the Blocked traffic screen changes that. Server addresses and IPv6 have their own section below.</p>
       </article>
     </div>
   </div>
@@ -137,7 +137,7 @@
   <div class="container">
     <div class="section-head">
       <h2>Screens</h2>
-      <p>The whole app is two screens: the status and your saved servers, and the
+      <p>Almost all of it is two screens: the status and your saved servers, and the
         settings behind the gear.</p>
     </div>
     <div class="shots">
@@ -173,10 +173,10 @@
         </p>
       </div>
       <ul class="checks">
-        <li><strong>Literals and names.</strong> A hostname is resolved with the system resolver; an IPv4 or IPv6 literal is used as given.</li>
-        <li><strong>A and AAAA both work.</strong> A node that publishes only AAAA is reachable over IPv6; one that publishes only A is reached over IPv4.</li>
-        <li><strong>Names with both records use IPv4.</strong> The bundled client asks for the IPv4 address and does not retry over IPv6, so use an AAAA-only name or the IPv6 address when IPv4 is the broken side.</li>
-        <li><strong>The network must reach that family.</strong> An IPv6-only server needs IPv6 on the phone's current network; an IPv4-only network cannot reach one. If a family silently fails, the diagnostic export is the place to look.</li>
+        <li><strong>Literals and names.</strong> A hostname is resolved with the system resolver; an IPv4 or IPv6 literal is used as given. Both families reach the server: an AAAA-only node is reached over IPv6, an A-only one over IPv4.</li>
+        <li><strong>A name with both records uses IPv4.</strong> The bundled client asks for the IPv4 address and does not fall back to IPv6, so when IPv4 is the broken side, use the IPv6 address or an AAAA-only name.</li>
+        <li><strong>The network has to reach that family.</strong> An IPv6-only server needs IPv6 on the phone's current network. If a family fails silently, the diagnostic export is the place to look.</li>
+        <li><strong>The default resolver answers A queries only.</strong> While “Answer DNS in the tunnel” is on, AAAA is answered with no records, so an IPv6-only <em>website</em> does not resolve; connecting to an IPv6-only <em>server</em> is unaffected.</li>
       </ul>
     </div>
   </div>
@@ -241,20 +241,39 @@
   <div class="container">
     <div class="section-head">
       <h2>Technical details</h2>
-      <p>For people who want to verify before installing.</p>
+      <p>For readers who check the file before installing: what the APK contains,
+        what it asks Android for, and how to confirm it is the build CI produced.</p>
     </div>
     <dl class="specs">
       <div><dt>Package</dt><dd class="mono">us.leaf3stones.hy2droid</dd></div>
-      <div><dt>Version</dt><dd><span id="release-version-3">latest</span></dd></div>
+      <div><dt>Version</dt><dd><span id="release-version-3">latest</span> — the git tag; the version code is derived from it</dd></div>
       <div><dt>Requires</dt><dd>Android 11 (API 30) or newer</dd></div>
-      <div><dt>Target</dt><dd>Android 17 (API 37)</dd></div>
+      <div><dt>Targets</dt><dd>API 37; the instrumentation tests run on API 30 and 36 emulators, because no API 37 system image exists</dd></div>
       <div><dt>ABIs</dt><dd>arm64-v8a, armeabi-v7a, x86_64, x86 (+ universal)</dd></div>
-      <div><dt>Core</dt><dd>Hysteria 2, official Go core bundled</dd></div>
-      <div><dt>Licences</dt><dd>In the app: Settings → About → Open source licenses</dd></div>
-      <div><dt>VPN</dt><dd>Android's built-in VPN service (<code>VpnService</code>), IPv4 + IPv6</dd></div>
+      <div><dt>Core</dt><dd>Official Hysteria 2 Go binary, pinned by version and per-ABI SHA-256</dd></div>
+      <div><dt>Tunnel</dt><dd>Android's <code>VpnService</code>, IPv4 + IPv6, TUN bridged to the core's local SOCKS5 listener</dd></div>
+      <div><dt>Bridge</dt><dd><code>libtun2socks.so</code>: hev-socks5-tunnel with two patches (blocked-port rules, JNI names), committed and hash-pinned</dd></div>
+      <div><dt>Page size</dt><dd>Native libraries LOAD-aligned to 16 KB on the 64-bit ABIs, so Android 15+ on a 16 KB-page device maps them unchanged</dd></div>
+      <div><dt>Data</dt><dd>Profiles and settings in the app's private storage; no account, no analytics, no crash reporting, no update check</dd></div>
       <div><dt>Languages</dt><dd>7 — English, Arabic, Spanish, French, Russian, Simplified Chinese (the six official UN languages) and Traditional Chinese</dd></div>
-      <div><dt>License</dt><dd>AGPL-3.0 (source included in the repository)</dd></div>
+      <div><dt>License</dt><dd>AGPL-3.0 for the app; the bundled core and bridge keep their own, listed in the app</dd></div>
     </dl>
+    <p class="note">
+      <strong>Permissions.</strong> <code>INTERNET</code> (the tunnel and the latency
+      test), <code>ACCESS_NETWORK_STATE</code> (network handover), <code>CAMERA</code>
+      (QR scanner, only while it is open), <code>POST_NOTIFICATIONS</code>,
+      <code>FOREGROUND_SERVICE</code> and <code>FOREGROUND_SERVICE_SPECIAL_USE</code>
+      (the notification an active VPN requires), and <code>ACCESS_LOCAL_NETWORK</code>
+      on Android 17+, asked once, for a server on your own LAN. Nothing else.
+    </p>
+    <ul class="checks">
+      <li><strong>Checksums.</strong> <code>SHA256SUMS.txt</code> goes out with every release; <code>sha256sum -c SHA256SUMS.txt --ignore-missing</code> covers the splits you actually downloaded.</li>
+      <li><strong>Signature.</strong> <code>apksigner verify --print-certs</code> prints <code>af:9c:2f:…:bf:9b</code> (the full value is under Install). One key signs every APK and the bundle.</li>
+      <li><strong>Provenance.</strong> The workflow attests every APK and the AAB: <code>gh attestation verify &lt;file&gt; --repo noelbennettz/Hy2droid</code>. <code>BUILD-INFO.txt</code> in the release records the commit, the version and version code, the bundled core, the SHA-256 of each <code>libtun2socks.so</code> and the signing certificate.</li>
+      <li><strong>Bill of materials.</strong> Each release carries an SPDX 2.3 SBOM (<code>hy2droid-&lt;version&gt;.spdx.json</code>) built from the APK itself.</li>
+      <li><strong>Pinned, not reproducible.</strong> The core, the bridge and the dependency versions are pinned and hash-checked, but Gradle stamps ZIP entries with the build time, so two builds of one commit differ byte for byte before signing. The claim is pinned inputs plus an attestation, not a reproducible APK.</li>
+      <li><strong>Where the detail is.</strong> <a href="https://github.com/noelbennettz/Hy2droid/blob/main/DOCS.md">DOCS.md</a> covers every setting and the internals; <a href="https://github.com/noelbennettz/Hy2droid/blob/main/SECURITY.md">SECURITY.md</a> says what is in scope for a report and what the app does not defend against.</li>
+    </ul>
   </div>
 </section>
 
@@ -271,8 +290,8 @@
         <p>Yes. Hy2droid is free software under AGPL-3.0. The full source, build scripts and release workflow are in the repository. You pay only for your own server, if you run one.</p>
       </details>
       <details>
-        <summary>Does it work with IPv6-only and IPv4-only nodes?</summary>
-        <p>Yes, as long as the phone's current network can reach that family. An IPv6 address goes in the server field as it is, and AAAA-only names work. For a name with both records the bundled client uses IPv4 and does not retry over IPv6, so use an AAAA-only name or the IPv6 address when IPv4 is the broken side.</p>
+        <summary>Does it work with IPv4-only and IPv6-only servers?</summary>
+        <p>Yes, as long as the phone's current network can reach that family. An IPv6 address goes in the server field as it is, and an AAAA-only name works; for a name that publishes both records the client uses IPv4 (see <a href="#ipv6">Server addresses</a>).</p>
       </details>
       <details>
         <summary>Which APK should I take?</summary>
@@ -284,7 +303,7 @@
       </details>
       <details>
         <summary>Why do IPv6-only websites not load with the default DNS mode?</summary>
-        <p>The default answers A queries inside the tunnel and has no AAAA answers by design. For IPv6-only destinations, turn off “Answer DNS in the tunnel” in Settings → Network → Advanced and use forwarded resolvers. This does not affect connecting to IPv6-only servers.</p>
+        <p>Turn off “Answer DNS in the tunnel” in Settings → Network → Advanced and use forwarded resolvers. With the switch on, names are answered inside the tunnel with IPv4 addresses only, so a destination that publishes nothing but AAAA has no answer (see <a href="#ipv6">Server addresses</a>).</p>
       </details>
       <details>
         <summary>Does it need root or Google Play Services?</summary>
