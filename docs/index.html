@@ -41,14 +41,12 @@
 
 <section class="intro container">
   <div>
-    <p class="kicker">Open source / <b>index</b></p>
-    <h1>Software for<br><em>your own network.</em></h1>
+    <h1>Software I run on<br><em>my own machines.</em></h1>
   </div>
   <p class="lede">
-    Every project below is open source and runs on hardware you control. Each
-    row says what it does and what it needs, and the link leads to the project's
-    own page — or, where it has none, to its repository. Start with the one that
-    matches what you are trying to do.
+    Everything here is something I maintain, and all of it is open source, so
+    you can read it before you run it. Click a row to open that project's page
+    — or its repository, where a project has no page of its own.
   </p>
 </section>
 
@@ -65,7 +63,7 @@
     <span class="num">01</span>
     <span class="copy">
       <h2>Hy2droid</h2>
-      <p>An Android app that connects your phone to a Hysteria 2 server — one you run, or one whose share link you were given. Paste the link or scan a QR code, and the phone's traffic goes out through that server. Needs Android 11 or newer; no root and no Google account.</p>
+      <p>An Android client for Hysteria 2. It solves one problem: getting a phone's traffic through a server you control, on a phone that is not rooted and has no Google account. Paste a share link or scan a QR code and the profile connects; keep several nodes side by side and test their latency. Needs Android 11 or newer.</p>
     </span>
     <span class="stack">Android<br>Kotlin<br>AGPL-3.0</span>
     <span class="shot portrait"><img class="pos-phone" src="assets/shot-hy2droid.png" alt="Hy2droid home screen" width="70" height="108" loading="lazy"></span>
@@ -76,7 +74,7 @@
     <span class="num">02</span>
     <span class="copy">
       <h2>AmneziaWG Web UI</h2>
-      <p>A web page for running your own AmneziaWG VPN server, shipped as one ~41 MB Docker image: create servers and clients, import an existing server's .conf with its keys and peers intact, export .conf, QR or vpn:// links, watch traffic, and terminate TLS in the panel itself. Needs a Linux host with Docker, Compose 2.24 or newer and a public IPv4 address.</p>
+      <p>Running an AmneziaWG server by hand means editing keys, peers and config files on the host. This is the web panel that does it instead: create servers and clients, import an existing .conf with its keys and peers intact, hand out .conf, QR or vpn:// links, and watch traffic. TLS terminates in the panel, so there is no second proxy to run. Ships as one ~41 MB Docker image; needs a Linux host, Docker with Compose 2.24 and a public IPv4 address.</p>
     </span>
     <span class="stack">Self-hosted<br>Docker · Go<br>AGPL-3.0</span>
     <span class="shot"><img class="pos-dash" src="assets/shot-amneziawg.png" alt="AmneziaWG Web UI dashboard" width="180" height="108" loading="lazy"></span>
@@ -87,7 +85,7 @@
     <span class="num">03</span>
     <span class="copy">
       <h2>iMail</h2>
-      <p>A mail server for your own domains: SMTP, IMAPS and POP3S, a browser inbox, an admin console and per-domain certificates. Needs Docker, a domain you control, and port 25 open at your provider.</p>
+      <p>A mail server for domains you own: SMTP, IMAPS and POP3S for the mail apps people already use, a browser inbox, an admin console, and a certificate per domain fetched and renewed without a second tool. Mail for your domain stays on your machine instead of moving into somebody else's hosted account. Needs Docker, a domain and port 25 open at your provider.</p>
     </span>
     <span class="stack">Mail<br>Go · Docker<br>AGPL-3.0</span>
     <span class="shot"><img class="pos-login" src="assets/shot-imail.png" alt="iMail sign-in page" width="180" height="108" loading="lazy"></span>
@@ -98,7 +96,7 @@
     <span class="num">04</span>
     <span class="copy">
       <h2>Flow Notes</h2>
-      <p>A note server you run yourself: every note is a plain Markdown file, the folders on disk are the sidebar, and SQLite FTS5 is an index you can rebuild. The editor runs offline, with no CDN and no web fonts. Needs Docker, or Python 3.11 for a manual install.</p>
+      <p>A note server you run yourself. Every note is a plain Markdown file, the folders on disk are the sidebar, and search is an SQLite FTS5 index you can rebuild. It exists so that notes do not need a service to stay readable: the editor works offline, and the page loads no CDN and no web fonts. Needs Docker, or Python 3.11 for a manual install.</p>
     </span>
     <span class="stack">Notes<br>Python · Docker<br>MIT</span>
     <span class="shot"><img class="pos-note" src="assets/shot-flownotes.png" alt="Flow Notes editor" width="180" height="108" loading="lazy"></span>
@@ -109,7 +107,7 @@
     <span class="num">05</span>
     <span class="copy">
       <h2>hs</h2>
-      <p>A wrapper around the headscale CLI that turns <code>--identifier &lt;id&gt;</code> into names you can type: <code>hs show laptop</code>, <code>hs expire phone</code>, <code>hs route add gw 10.0.0.0/8</code>. Bash and jq, no daemon, no config file, and no state of its own — every command reads what it needs from headscale and exits. Needs jq and the headscale binary on the same server.</p>
+      <p>headscale identifies machines by UUID, which is not something anyone types. <code>hs</code> puts names in front of the commands you actually run: <code>hs show laptop</code>, <code>hs expire phone</code>, <code>hs route add gw 10.0.0.0/8</code>. Bash and jq, no daemon, no config file and no state of its own — every command reads what it needs from headscale and exits. Needs jq and the headscale binary on the same host.</p>
     </span>
     <span class="stack">headscale<br>Bash · jq<br>MIT</span>
     <span class="repo">github.com/<wbr>noelbennettz/<wbr>headscale-wrapper</span>
@@ -120,7 +118,7 @@
     <span class="num">06</span>
     <span class="copy">
       <h2>OpenWrt x86</h2>
-      <p>An OpenWrt 25.12 image for x86/64 built from official sources on GitHub Actions, with the whole configuration in one <code>.diffconfig</code>: Passwall with sing-box and Hysteria 2, seven languages, 92 network drivers. A run publishes the images as an artefact and a release. Nothing to install locally — fork it, run the workflow, write the image to disk.</p>
+      <p>An OpenWrt 25.12 image for x86/64, built from official sources on GitHub Actions. It solves the repeatability problem: the whole configuration is one <code>.diffconfig</code> — Passwall with sing-box and Hysteria 2, seven languages, 92 network drivers — so a rebuild gives the same image instead of whatever was ticked in the menu last time. Fork it, run the workflow, write the artefact to disk; nothing to install locally.</p>
     </span>
     <span class="stack">OpenWrt<br>Actions<br>MIT</span>
     <span class="repo">github.com/<wbr>noelbennettz/<wbr>actions-openwrt-x86</span>
