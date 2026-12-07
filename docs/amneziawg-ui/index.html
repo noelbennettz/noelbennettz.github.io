@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AmneziaWG Web UI — a self-hosted VPN panel in one container</title>
-<meta name="description" content="A self-hosted AmneziaWG 3.1 panel in one ~41 MB Docker image: servers, clients, .conf/QR/vpn:// exports, live traffic, import of an existing server, and TLS built in.">
+<meta name="description" content="A self-hosted web panel for AmneziaWG in one Docker image: servers, clients, .conf/QR/vpn:// exports, live traffic, import of an existing server, and TLS built in.">
 <meta name="theme-color" content="#0e0e11">
 <link rel="canonical" href="https://noelbennettz.github.io/amneziawg-ui/">
 <link rel="icon" href="assets/icon.png" type="image/png">
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="style.css">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AmneziaWG Web UI — your VPN, one container">
-<meta property="og:description" content="Self-hosted AmneziaWG 3.1 panel: servers, clients, QR codes, vpn:// links and live traffic. Import an existing server .conf, and let the panel terminate TLS itself. One ~41 MB Docker image, IPv4 + IPv6.">
+<meta property="og:description" content="Self-hosted AmneziaWG panel: servers, clients, QR codes, vpn:// links and live traffic. Import an existing server .conf, and let the panel terminate TLS itself. One small Docker image, IPv4 + IPv6.">
 <meta property="og:url" content="https://noelbennettz.github.io/amneziawg-ui/">
 <meta property="og:image" content="https://noelbennettz.github.io/amneziawg-ui/assets/dashboard.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -59,19 +59,16 @@
 <section class="hero">
   <div class="container">
     <div>
-      <span class="eyebrow"><span class="dot"></span>AmneziaWG 3.1 · Docker · AGPL-3.0</span>
+      <span class="eyebrow"><span class="dot"></span>AmneziaWG · Docker · AGPL-3.0</span>
       <h1>AmneziaWG VPN,<br><span class="grad">managed in a browser.</span></h1>
       <p class="lede">
-        AmneziaWG Web UI is a web interface you run in Docker to set up and
-        manage an AmneziaWG VPN server. AmneziaWG is WireGuard with the traffic
-        disguised, so network filters do not recognise it as VPN traffic. The
-        panel creates servers and clients, hands out a <code>.conf</code> file, a
-        QR code or a <code>vpn://</code> link, and shows traffic live. A server
-        from somewhere else comes in by pasting its <code>.conf</code> — keys,
-        addresses and obfuscation parameters kept as they are, so the devices
-        already connected keep working. TLS can be the panel's own certificate
-        or a Let's Encrypt one; nothing else has to sit in front of it. One image
-        of about 41 MB; no Node, nginx or database.
+        AmneziaWG Web UI runs a VPN server you administer from a browser.
+        AmneziaWG is WireGuard with the traffic disguised, so networks that
+        filter VPNs let it through. Create a server, add the people who use it,
+        and send each one a <code>.conf</code> file, a QR code or a
+        <code>vpn://</code> link; traffic and handshakes show up as they happen.
+        A server you already run elsewhere moves here by pasting its
+        <code>.conf</code>, so the devices already connected keep working.
       </p>
       <div class="actions">
         <a class="btn btn-primary" href="#deploy">
@@ -84,10 +81,9 @@
         </a>
       </div>
       <div class="pills">
-        <span class="pill">AmneziaWG 3.1</span>
+        <span class="pill">AmneziaWG</span>
         <span class="pill">IPv4 + IPv6</span>
         <span class="pill">6 UI languages</span>
-        <span class="pill">~41 MB image</span>
         <span class="pill">amd64 + arm64</span>
       </div>
     </div>
@@ -116,8 +112,8 @@
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
-        <h3>AmneziaWG 3.1, always on</h3>
-        <p>The obfuscation is on for every server and has no switch: header protection, random trailers, disabled cookies, junk packets and padding are generated for you and copied into each client config.</p>
+        <h3>Obfuscation, on by default</h3>
+        <p>There is no reduced mode to pick: header protection, random trailers, disabled cookies, junk packets and padding are generated for every server and copied into each client config.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-server"/></svg></div>
@@ -167,11 +163,11 @@
   <div class="container">
     <div class="section-head">
       <h2>Requirements</h2>
-      <p>A Linux host with Docker and Docker Compose 2.24 or newer.</p>
+      <p>A Linux host with Docker and Compose.</p>
     </div>
     <div class="split">
       <ul class="checks">
-        <li><strong>Docker Engine and Compose 2.24+.</strong> The shipped compose files use features added in that release.</li>
+        <li><strong>Docker Engine and Compose.</strong> The compose files use <code>env_file.required</code> and <code>!reset</code>, so Compose has to know both.</li>
         <li><strong><code>/dev/net/tun</code> and <code>NET_ADMIN</code>.</strong> <code>amneziawg-go</code> runs in userspace, so there is no kernel module to load and no <code>SYS_MODULE</code> to grant.</li>
         <li><strong>A public IPv4 address.</strong> IPv6 is optional per server; the next section says what a bridge network cannot do.</li>
         <li><strong>Two host ports.</strong> <code>54845/tcp</code> for the panel and one UDP port per server, <code>54844/udp</code> by default. Each server keeps a port of its own: publish a range (<code>54844-54864:54844-54864/udp</code>) if you plan to run more than one, because a port the host does not publish is unreachable. The create form says so whenever the port it holds is not the published default.</li>
@@ -180,7 +176,7 @@
         <div class="copy-wrap">
           <button class="copy" type="button" data-copy>Copy</button>
           <pre><code>docker --version
-docker compose version   # needs v2.24 or newer
+docker compose version
 ls -l /dev/net/tun</code></pre>
         </div>
       </div>
@@ -211,7 +207,7 @@ ls -l /dev/net/tun</code></pre>
     <div class="steps">
       <div class="step">
         <h3>Optionally: set your own password</h3>
-        <p>Left alone, the first start has no password and prints a one-time <code>/setup</code> link where you choose one. To skip that page, hash a password with the image — it comes from stdin, and the output is an argon2id hash, never the password.</p>
+        <p>To skip the <code>/setup</code> page, hash a password with the image. It reads the password from stdin and prints an argon2id hash, never the password.</p>
         <div class="copy-wrap">
           <button class="copy" type="button" data-copy>Copy</button>
           <pre><code>printf '%s' 'your-password' | docker run --rm -i ghcr.io/noelbennettz/amneziawg-ui:latest api hash-password</code></pre>
@@ -219,7 +215,7 @@ ls -l /dev/net/tun</code></pre>
       </div>
       <div class="step">
         <h3>Save this as docker-compose.yml</h3>
-        <p>Put the hash from step 1 into <code>WEB_UI_PASSWORD</code>, writing every <code>$</code> of it as <code>$$</code> (or leave the line out and open the <code>/setup</code> link the first start prints). The addresses, ports and volume are the parameters you are most likely to change — binding the panel to <code>127.0.0.1</code> keeps it reachable only from the host, which is what a local TLS proxy needs. Every key is explained in DOCS.md, and the repository ships the same file fully commented as <code>docker-compose.example.yml</code>.</p>
+        <p>Put the hash from step 1 into <code>WEB_UI_PASSWORD</code>, writing every <code>$</code> of it as <code>$$</code>. Ports and the volume are the parameters you are most likely to change; binding the panel to <code>127.0.0.1</code> keeps it reachable only from the host. Every key is explained in <a href="https://github.com/noelbennettz/amneziawg-ui/blob/main/DOCS.md#compose-parameters">DOCS.md</a>, and the same file ships fully commented as <code>docker-compose.example.yml</code>.</p>
         <div class="copy-wrap">
           <button class="copy" type="button" data-copy>Copy</button>
           <pre><code>services:
@@ -262,27 +258,22 @@ volumes:
       </div>
       <div class="step">
         <h3>Start it and finish the first run</h3>
-        <p>Open the printed <code>/setup?token=…</code> link on the panel's own address, choose a password, and sign in as <code>admin</code> with it. With <code>WEB_UI_PASSWORD</code> set there is no first run: go straight to the login page.</p>
+        <p>Open the printed link on the panel's own address, choose a password, and sign in as <code>admin</code>. With <code>WEB_UI_PASSWORD</code> set there is no first run: go straight to the login page.</p>
         <div class="copy-wrap">
           <button class="copy" type="button" data-copy>Copy</button>
           <pre><code>docker compose up -d
 docker compose ps                 # expected: Up ... (healthy)
-docker compose logs app | grep -A3 'first start'   # the /setup link
+docker compose logs app | grep -A5 'first start'   # the /setup link
 curl -s localhost:54845/status    # expected: Container Uptime: 0d 0h 0m 3s</code></pre>
         </div>
         <p>If the container restarts instead of staying up, <code>docker compose logs app</code> names the reason: a port already in use, or a host without <code>/dev/net/tun</code>.</p>
-        <p>The empty page states the three steps and opens the form for you. <strong>Create server → Add client</strong> produces the <code>.conf</code>, QR code and <code>vpn://</code> link; a client that imports one shows a handshake time and traffic in the panel within seconds (the page polls every 5 seconds). A server that already exists somewhere else comes in through <strong>Import a .conf</strong>, next to the create form.</p>
+        <p>The empty page states the three steps and opens the form for you. <strong>Create server → Add client</strong> produces the <code>.conf</code>, QR code and <code>vpn://</code> link; a client that imports one shows a handshake and traffic within seconds. A server that already exists elsewhere comes in through <strong>Import a .conf</strong>, next to the create form.</p>
       </div>
     </div>
     <p class="note">
-      <strong>TLS is the panel's own, or a proxy's.</strong> Set
-      <code>WEB_UI_TLS_MODE=acme</code> with <code>WEB_UI_TLS_DOMAIN</code> and it
-      obtains and renews a Let's Encrypt certificate over TLS-ALPN-01 on its own
-      port — no port 80, no proxy; <code>WEB_UI_TLS_MODE=cert</code> with
-      <code>WEB_UI_TLS_CERT</code> and <code>WEB_UI_TLS_KEY</code> serves a pair
-      you already have, reloaded when the files change. Off by default: then put
-      a TLS reverse proxy in front and set <code>WEB_UI_SECURE_COOKIE=true</code>
-      (or send <code>X-Forwarded-Proto: https</code>).
+      <strong>TLS is the panel's own, or a proxy's.</strong> Off by default;
+      the <a href="#security">section below</a> has both routes and the two
+      settings a proxy needs.
     </p>
   </div>
 </section>
@@ -361,7 +352,7 @@ sysctl -w net.ipv4.ip_forward=1 \
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></div>
         <h3>The first run sets the password</h3>
-        <p>A fresh volume has no password: the panel stores a placeholder hash, serves one page, and prints a <code>/setup?token=…</code> link that works once, for an hour. The token is 256 bits, kept only as a digest in <code>setup-pending</code>, and the password chosen on that page (12 characters or more) is stored as an argon2id hash in <code>/etc/amnezia/admin.hash</code>. Replace it later with <code>docker compose exec app api reset-password</code>, which also clears a first run that was never finished. Failed sign-ins are limited by default, and <code>WEB_UI_TOTP_SECRET</code> turns on a second factor. The panel signs a 12-hour cookie and ends every session when the password changes.</p>
+        <p>A fresh volume has no password: the panel serves one page and prints a <code>/setup?token=…</code> link that works once, for an hour. Only the argon2id hash of the password you choose is kept, in <code>/etc/amnezia/admin.hash</code>; <code>docker compose exec app api reset-password</code> replaces it, and also finishes a first run nobody completed. Failed sign-ins are limited per address, <code>WEB_UI_TOTP_SECRET</code> adds a second factor, and a password change ends every session.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
@@ -371,7 +362,7 @@ sysctl -w net.ipv4.ip_forward=1 \
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-terminal"/></svg></div>
         <h3>TLS, in the panel or in front</h3>
-        <p>The panel can terminate TLS itself: <code>WEB_UI_TLS_MODE=acme</code> obtains and renews a Let's Encrypt certificate over TLS-ALPN-01 on its own port (no port 80), and <code>WEB_UI_TLS_MODE=cert</code> serves a pair from disk, reloading it when the files change. Either way the cookies are marked <code>Secure</code>, HSTS goes out, and the cache lives on the volume so a restart does not request a new certificate. Prefer Caddy, nginx or Traefik? Leave the mode off and set <code>WEB_UI_SECURE_COOKIE=true</code>. Turn on <code>WEB_UI_AUDIT_LOG</code> for one JSON line per login and change, with a retention window you choose.</p>
+        <p>The panel terminates TLS itself when asked: <code>WEB_UI_TLS_MODE=acme</code> obtains and renews a Let's Encrypt certificate over TLS-ALPN-01 on its own port, <code>WEB_UI_TLS_MODE=cert</code> serves a pair from disk and reloads it when the files change. Either way cookies are marked <code>Secure</code> and HSTS goes out. Prefer Caddy, nginx or Traefik? Leave the mode off and set <code>WEB_UI_SECURE_COOKIE=true</code>. <code>WEB_UI_AUDIT_LOG</code> writes one JSON line per login and change.</p>
       </article>
     </div>
   </div>
@@ -381,17 +372,17 @@ sysctl -w net.ipv4.ip_forward=1 \
   <div class="container">
     <div class="section-head">
       <h2>Specifications</h2>
-      <p>Versions, ports and where the data lives.</p>
+      <p>Ports, platforms, and where the data lives. Every version the image ships is in the <code>Dockerfile</code> and in <a href="https://github.com/noelbennettz/amneziawg-ui/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>.</p>
     </div>
     <dl class="specs">
       <div><dt>Image</dt><dd class="mono">ghcr.io/noelbennettz/amneziawg-ui</dd></div>
       <div><dt>Tags</dt><dd class="mono">latest, YYYY.MM.DD</dd></div>
       <div><dt>Platforms</dt><dd>linux/amd64, linux/arm64</dd></div>
       <div><dt>Size</dt><dd>~41 MB compressed image</dd></div>
-      <div><dt>Backend</dt><dd>Go 1.26, Fiber</dd></div>
-      <div><dt>Front end</dt><dd>Fyne v2.8, compiled to WebAssembly</dd></div>
+      <div><dt>Backend</dt><dd>Go (the version <code>go.mod</code> names), Fiber</dd></div>
+      <div><dt>Front end</dt><dd>Fyne, compiled to WebAssembly</dd></div>
       <div><dt>Ports</dt><dd><code>54845/tcp</code> panel, <code>54844/udp</code> default VPN server</dd></div>
-      <div><dt>TLS</dt><dd>Off by default; the panel serves a certificate of its own or a Let's Encrypt one (TLS-ALPN-01), minimum 1.2 or 1.3</dd></div>
+      <div><dt>TLS</dt><dd>Off by default; the panel serves a certificate of its own or a Let's Encrypt one (TLS-ALPN-01), with a minimum of 1.2 or 1.3</dd></div>
       <div><dt>DNS</dt><dd>Clients use the server's tunnel address by default; queries go to the resolver in <code>/etc/resolv.conf</code></dd></div>
       <div><dt>State</dt><dd><code>/etc/amnezia</code> volume</dd></div>
       <div><dt>Host needs</dt><dd>Docker + Compose, <code>/dev/net/tun</code>, <code>NET_ADMIN</code></dd></div>
@@ -412,15 +403,19 @@ sysctl -w net.ipv4.ip_forward=1 \
     <div class="faq">
       <details>
         <summary>How is AmneziaWG different from WireGuard?</summary>
-        <p>It is the same cryptography and speed with obfuscation added: junk packets, padding and altered headers keep network filters from recognising the protocol. AmneziaWG 3.0 added header protection; 3.1 adds random trailers and disables the cookie exchange. This panel turns all of that on by default.</p>
+        <p>Same cryptography and speed, different packet format. Junk packets, padding and altered header values keep network filters from recognising the protocol, and header protection encrypts the 16-byte header that used to identify it. The panel turns all of that on for every server, and the protocol build it comes from is pinned in the image.</p>
       </details>
       <details>
         <summary>Which client apps work?</summary>
-        <p>The official <strong>AmneziaVPN 5.0.1.5 or newer</strong> on Windows, macOS, Linux, Android and iOS: paste the <code>vpn://</code> link or scan the QR code. For older AmneziaWG clients, clear <code>RandomTrailers</code> and <code>DisableCookies</code> in the server form.</p>
+        <p>The official <strong>AmneziaVPN</strong> app on Windows, macOS, Linux, Android and iOS: paste the <code>vpn://</code> link or scan the QR code. The link carries the protocol version the app reads. A client build that predates <code>RandomTrailers</code> and <code>DisableCookies</code> does not know those two keys — clear both in the server form for it, and the rest of the parameters stay compatible.</p>
+      </details>
+      <details>
+        <summary>Is this the same as the AmneziaVPN app?</summary>
+        <p>No. AmneziaVPN is the client people install on a phone or a laptop; this is the server side you host yourself, and it hands those clients their configs. What it needs is a Linux host with a public address and Docker.</p>
       </details>
       <details>
         <summary>How do I change the panel password?</summary>
-        <p>Run <code>printf '%s' 'your-password' | docker run --rm -i ghcr.io/noelbennettz/amneziawg-ui:latest api hash-password</code>, put the <code>$argon2id$…</code> result in <code>WEB_UI_PASSWORD</code> with every <code>$</code> written as <code>$$</code>, and restart — or run <code>docker compose exec app api reset-password</code> to generate one in place. Changing it ends all sessions at once; the second command also closes a first run that was never finished.</p>
+        <p>Run <code>docker compose exec app api reset-password</code> to generate one in place, or hash a password of your own with the image and put the <code>$argon2id$…</code> result in <code>WEB_UI_PASSWORD</code>, every <code>$</code> written as <code>$$</code>. Either way the sessions the panel issued end at once.</p>
       </details>
       <details>
         <summary>Do I need HTTPS?</summary>
@@ -428,15 +423,15 @@ sysctl -w net.ipv4.ip_forward=1 \
       </details>
       <details>
         <summary>Can I move a server from another installation here?</summary>
-        <p>Yes: <strong>Import a .conf</strong> next to the create form, or <code>POST /api/servers/import</code>. The interface keeps its private key, addresses, port, MTU and obfuscation parameters, and every <code>[Peer]</code> becomes a client, so the devices that already hold a config keep working untouched. Two caveats: an imported peer has no private key on this panel — its <code>.conf</code> cannot be shown again, because the server config never had it — and the source has to be AmneziaWG 3.x; a 2.0-era config without <code>HeaderProtectionKey</code> is refused rather than re-rolled, because its clients would stop matching.</p>
+        <p>Yes: <strong>Import a .conf</strong> next to the create form, or <code>POST /api/servers/import</code>. The interface keeps its private key, addresses, port, MTU and obfuscation parameters, and every <code>[Peer]</code> becomes a client. Two caveats: an imported peer has no private key on this panel, so its <code>.conf</code> cannot be shown again, and the source config has to carry a <code>HeaderProtectionKey</code> — one written before header protection existed is refused rather than re-rolled, because its clients would stop matching.</p>
       </details>
       <details>
         <summary>Why do clients have IPv6 but no IPv6 internet?</summary>
-        <p>By default a Docker bridge gives the container only a unique local address, so NAT6 can only translate to a ULA. Two fixes: put a global prefix on the compose network — <code>enable_ipv6: true</code> plus an <code>ipam</code> subnet from a prefix your provider routes to the host, with <code>"ipv6": true</code> and <code>"ip6tables": true</code> in the Docker daemon config — or run with <code>docker-compose.host.yml</code>. <code>nat6.state</code> in the API tells you which case you are in.</p>
+        <p>Because a Docker bridge gives the container only a unique local address, so NAT6 has nothing routable to translate to; <code>nat6.state</code> reads <code>ula-only</code>. The <a href="#ipv6">IPv4 and IPv6 section</a> has the three ways to fix it.</p>
       </details>
       <details>
         <summary>Do clients need a public DNS server?</summary>
-        <p>No. A new server is its clients' resolver by default: their configs carry the server's tunnel address, and the panel forwards the queries to the resolver the container itself uses (<code>/etc/resolv.conf</code> — the host's resolvers on Docker's default bridge, Docker's embedded resolver on a user-defined network, or the host's resolver with host networking). Clear the create form's DNS switch to store and hand out a custom list instead. A config already imported by a client has to be downloaded again after changing it.</p>
+        <p>No. A new server answers its clients' queries on its own tunnel address and forwards them to whatever resolver the container already uses (<code>/etc/resolv.conf</code>), so nothing has to be reachable from the client's network. Clear the create form's DNS switch to hand out a list of your own instead; a config already imported has to be downloaded again after that change.</p>
       </details>
       <details>
         <summary>How do I update or move it?</summary>
@@ -444,7 +439,7 @@ sysctl -w net.ipv4.ip_forward=1 \
       </details>
       <details>
         <summary>Does it run on a small VPS or ARM?</summary>
-        <p>The image is published for <code>amd64</code> and <code>arm64</code>, and the container itself is about 41 MB. The tunnel is userspace, so there is no kernel module to match against the host.</p>
+        <p>The image is published for <code>amd64</code> and <code>arm64</code>, and the tunnel runs in userspace, so there is no kernel module to match against the host.</p>
       </details>
       <details>
         <summary>What does the AGPL mean here?</summary>
