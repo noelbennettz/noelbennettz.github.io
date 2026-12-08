@@ -138,7 +138,7 @@
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></div>
         <h3>Login in front</h3>
-        <p>A login page sits in front of the panel and the API, with optional audit logging. Scripts can keep using <code>curl -u</code>.</p>
+        <p>One login name and one password in front of the panel and the API — there is no user table. The name is <code>WEB_UI_USER</code>, or the one you choose on the first run. Optional audit logging records every sign-in and change, and scripts keep using <code>curl -u</code>.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-code"/></svg></div>
@@ -182,7 +182,9 @@ ls -l /dev/net/tun</code></pre>
       </div>
     </div>
     <p class="note">
-      <strong>State is a volume.</strong> Servers, client configs and <code>web_config.json</code> live in
+      <strong>State is a volume.</strong> Servers, client configs,
+      <code>web_config.json</code> and the admin credential (<code>admin.hash</code>,
+      plus <code>admin.user</code> when a login name was chosen) live in
       <code>/etc/amnezia</code>. Back that volume up and the panel moves to another host as it is.
     </p>
   </div>
@@ -198,11 +200,14 @@ ls -l /dev/net/tun</code></pre>
     <p class="note">
       <strong>The first start has no password: it prints a one-time link.</strong>
       The log carries a <code>/setup?token=…</code> line, and nothing else opens
-      until a password is chosen there — 12 characters or more. The link works
-      once and expires an hour after it is printed; restarting the container
-      prints a new one. Only the argon2id hash of the password is stored, in
-      <code>/etc/amnezia/admin.hash</code>. Or set <code>WEB_UI_PASSWORD</code>
-      to a hash of your own and skip the page.
+      until the credential is set there — a password of 12 characters or more,
+      and the login name as well when <code>WEB_UI_USER</code> does not name
+      one. The page stores the password's argon2id hash in
+      <code>/etc/amnezia/admin.hash</code>, and the name, when it asked for one,
+      in <code>/etc/amnezia/admin.user</code>. The link works once and expires
+      an hour after it is printed; restarting the container prints a new one.
+      Or set <code>WEB_UI_PASSWORD</code> to a hash of your own and skip the
+      page.
     </p>
     <div class="steps">
       <div class="step">
@@ -230,6 +235,8 @@ ls -l /dev/net/tun</code></pre>
       - "54844:54844/udp"   # first VPN server
     environment:
       WEB_UI_PORT: "54845"
+      # Remove this line and the first-run page asks for a login name instead,
+      # and keeps it in admin.user on the volume.
       WEB_UI_USER: "admin"
       # optional: every $ of the hash written as $$
       # WEB_UI_PASSWORD: "$$argon2id$$v=19$$m=19456,t=2,p=1$$&lt;salt&gt;$$&lt;hash&gt;"
@@ -258,7 +265,7 @@ volumes:
       </div>
       <div class="step">
         <h3>Start it and finish the first run</h3>
-        <p>Open the printed link on the panel's own address, choose a password, and sign in as <code>admin</code>. With <code>WEB_UI_PASSWORD</code> set there is no first run: go straight to the login page.</p>
+        <p>Open the printed link on the panel's own address and choose a password — and a login name, unless <code>WEB_UI_USER</code> names one (the compose file above sets <code>admin</code>). Sign in with what you chose. With <code>WEB_UI_PASSWORD</code> set there is no first run: go straight to the login page.</p>
         <div class="copy-wrap">
           <button class="copy" type="button" data-copy>Copy</button>
           <pre><code>docker compose up -d
@@ -352,7 +359,7 @@ sysctl -w net.ipv4.ip_forward=1 \
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></div>
         <h3>The first run sets the password</h3>
-        <p>A fresh volume has no password: the panel serves one page and prints a <code>/setup?token=…</code> link that works once, for an hour. Only the argon2id hash of the password you choose is kept, in <code>/etc/amnezia/admin.hash</code>; <code>docker compose exec app api reset-password</code> replaces it, and also finishes a first run nobody completed. Failed sign-ins are limited per address, <code>WEB_UI_TOTP_SECRET</code> adds a second factor, and a password change ends every session.</p>
+        <p>A fresh volume has no password: the panel serves one page and prints a <code>/setup?token=…</code> link that works once, for an hour. The page keeps the password's argon2id hash in <code>/etc/amnezia/admin.hash</code>, and the login name in <code>/etc/amnezia/admin.user</code> when it had to ask for one; <code>docker compose exec app api reset-password</code> replaces the password, leaves a name behind if none was ever chosen, and also finishes a first run nobody completed. Failed sign-ins are limited per address, <code>WEB_UI_TOTP_SECRET</code> adds a second factor, and a password change ends every session.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
@@ -384,7 +391,7 @@ sysctl -w net.ipv4.ip_forward=1 \
       <div><dt>Ports</dt><dd><code>54845/tcp</code> panel, <code>54844/udp</code> default VPN server</dd></div>
       <div><dt>Protocol</dt><dd>AmneziaWG 3.1 — header protection, random trailers, cookies disabled</dd></div>
       <div><dt>TLS</dt><dd>Off by default; the panel serves a certificate of its own or a Let's Encrypt one (TLS-ALPN-01), with a minimum of 1.2 or 1.3</dd></div>
-      <div><dt>DNS</dt><dd>Clients use the server's tunnel address by default; queries go to the resolver in <code>/etc/resolv.conf</code></dd></div>
+      <div><dt>DNS</dt><dd>Clients use the server's tunnel address by default; queries go to the resolver in <code>/etc/resolv.conf</code> and are cached for the lifetime their records allow</dd></div>
       <div><dt>State</dt><dd><code>/etc/amnezia</code> volume</dd></div>
       <div><dt>Host needs</dt><dd>Docker + Compose, <code>/dev/net/tun</code>, <code>NET_ADMIN</code></dd></div>
       <div><dt>Languages</dt><dd>6 — English, Spanish, French, Russian, Simplified Chinese and Traditional Chinese</dd></div>
@@ -432,7 +439,7 @@ sysctl -w net.ipv4.ip_forward=1 \
       </details>
       <details>
         <summary>Do clients need a public DNS server?</summary>
-        <p>No. A new server answers its clients' queries on its own tunnel address and forwards them to whatever resolver the container already uses (<code>/etc/resolv.conf</code>), so nothing has to be reachable from the client's network. Clear the create form's DNS switch to hand out a list of your own instead; a config already imported has to be downloaded again after that change.</p>
+        <p>No. A new server answers its clients' queries on its own tunnel address and forwards them to whatever resolver the container already uses (<code>/etc/resolv.conf</code>), so nothing has to be reachable from the client's network. Answers are kept for the lifetime their DNS records allow and identical questions that arrive together share one lookup, so a page load does not become a round trip per name. Clear the create form's DNS switch to hand out a list of your own instead; a config already imported has to be downloaded again after that change.</p>
       </details>
       <details>
         <summary>How do I update or move it?</summary>
