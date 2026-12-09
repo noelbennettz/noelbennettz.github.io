@@ -288,7 +288,7 @@ docker compose -f docker-compose.ghcr.yml logs -f flownotes</code></pre>
       </details>
       <details>
         <summary>Can I edit files with vim or Obsidian and keep using the web UI?</summary>
-        <p>Yes. For accounts used in the last five minutes, a background task compares the disk with the index every two seconds, so an external edit appears without a restart. If a file changes while the same note is open in the browser, the next save is merged when the edits are in different places; if they touch the same lines, the browser's text is kept as a separate <code>(conflict …)</code> note instead of overwriting the external one.</p>
+        <p>Yes. For accounts used in the last minute, a background task compares the disk with the index every two seconds; after that a search syncs the index itself when the last walk is more than two seconds old. Either way an external edit appears without a restart. If a file changes while the same note is open in the browser, the next save is merged when the edits are in different places; if they touch the same lines, the browser's text is kept as a separate <code>(conflict …)</code> note instead of overwriting the external one.</p>
       </details>
       <details>
         <summary>Does it really work with no internet access?</summary>
