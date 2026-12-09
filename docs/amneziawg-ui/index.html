@@ -92,7 +92,7 @@
         <span></span><span></span><span></span>
         <div class="browser-url">http://your-server:54845/</div>
       </div>
-      <img src="assets/dashboard.png" width="1380" height="874" alt="AmneziaWG Web UI: the traffic card, the create-server form, a server whose client list is pinned with a client near its traffic limit and one about to expire, and the app bar with the connection light, the settings gear and log out">
+      <img src="assets/dashboard.png" width="1380" height="874" alt="AmneziaWG Web UI: the traffic card expanded, the create-server form with an import button, a server whose client list is pinned with a client near its traffic limit and one about to expire, the + that adds a client beside start/stop, and the app bar with the connection light, the settings gear and log out">
     </div>
   </div>
 </section>
@@ -144,6 +144,11 @@
         <div class="icon"><svg aria-hidden="true"><use href="#i-code"/></svg></div>
         <h3>REST API</h3>
         <p>Everything the UI does is an HTTP endpoint behind the same login, so provisioning and monitoring can be scripted instead of clicked.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-server"/></svg></div>
+        <h3>Ready for a small fleet</h3>
+        <p>Run several panels and want one place to watch them? Turn the controller on and this installation publishes an instance document — a stable ID, its build and counts, and what a token may do — and posts a heartbeat to your own receiver every minute. The token is a separate credential with a fixed scope, so a central panel never needs the admin password. No agent, no registration protocol, no multi-tenant control plane.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-globe"/></svg></div>
