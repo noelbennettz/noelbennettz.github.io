@@ -92,7 +92,7 @@
         <span></span><span></span><span></span>
         <div class="browser-url">http://your-server:54845/</div>
       </div>
-      <img src="assets/dashboard.png" width="1380" height="874" alt="AmneziaWG Web UI: a sidebar with the servers and clients counts, an overview of running servers, the clients that need attention and the public address new configs dial, a traffic chart, and a servers table with a state badge, the endpoint and the number of clients">
+      <img src="assets/dashboard.png" width="1380" height="874" alt="AmneziaWG Web UI: a sidebar with the Servers and Clients pages and their counts, and an overview with four figures - servers running, clients, the clients that need attention and the public address new configs dial - over a traffic chart">
     </div>
   </div>
 </section>
@@ -133,7 +133,7 @@
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-chart"/></svg></div>
         <h3>Live traffic</h3>
-        <p>Traffic and handshake charts, each client's usage against its allowance, the last endpoint of every client and the server status, refreshed automatically while the panel is open.</p>
+        <p>Traffic over the last five minutes, each client's usage against its allowance, the last handshake per peer and every server's state, refreshed automatically while the panel is open.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></div>
@@ -279,7 +279,7 @@ docker compose logs app | grep -A5 'first start'   # the /setup link
 curl -s localhost:54845/status    # expected: Container Uptime: 0d 0h 0m 3s</code></pre>
         </div>
         <p>If the container restarts instead of staying up, <code>docker compose logs app</code> names the reason: a port already in use, or a host without <code>/dev/net/tun</code>.</p>
-        <p>The empty page states the three steps and opens the form for you. <strong>Create server → Add client</strong> produces the <code>.conf</code>, QR code and <code>vpn://</code> link; a client that imports one shows a handshake and traffic within seconds. A server that already exists elsewhere comes in through <strong>Import a .conf</strong>, next to the create form.</p>
+        <p>The empty Servers page states the three steps, and its button opens the create dialog. <strong>Create server → Add client</strong> produces the <code>.conf</code>, QR code and <code>vpn://</code> link; a client that imports one shows a handshake and traffic within seconds. A server that already exists elsewhere comes in through <strong>Import a server</strong>, in the same dialog.</p>
       </div>
     </div>
     <p class="note">
@@ -436,7 +436,7 @@ sysctl -w net.ipv4.ip_forward=1 \
       </details>
       <details>
         <summary>Can I move a server from another installation here?</summary>
-        <p>Yes: <strong>Import a .conf</strong> next to the create form, or <code>POST /api/servers/import</code>. The interface keeps its private key, addresses, port, MTU and obfuscation parameters, and every <code>[Peer]</code> becomes a client. Two caveats: an imported peer has no private key on this panel, so its <code>.conf</code> cannot be shown again, and the source config has to carry a <code>HeaderProtectionKey</code> — one written before header protection existed is refused rather than re-rolled, because its clients would stop matching.</p>
+        <p>Yes: <strong>Import a server</strong> in the create dialog, or <code>POST /api/servers/import</code>. The interface keeps its private key, addresses, port, MTU and obfuscation parameters, and every <code>[Peer]</code> becomes a client. Two caveats: an imported peer has no private key on this panel, so its <code>.conf</code> cannot be shown again, and the source config has to carry a <code>HeaderProtectionKey</code> — one written before header protection existed is refused rather than re-rolled, because its clients would stop matching.</p>
       </details>
       <details>
         <summary>Why do clients have IPv6 but no IPv6 internet?</summary>
