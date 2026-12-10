@@ -81,8 +81,19 @@
     <span class="arrow" aria-hidden="true">↗</span>
   </a>
 
-  <a class="entry imail" href="https://noelbennettz.github.io/imail/" target="_blank" rel="noopener">
+  <a class="entry amnezia" href="https://github.com/noelbennettz/amneziawg-controller" target="_blank" rel="noopener">
     <span class="num">03</span>
+    <span class="copy">
+      <h2>AmneziaWG Controller</h2>
+      <p>One panel for a fleet of the panel above. Each installation enrols with a join key, keeps its beat open as a long poll and runs the commands the reply carries, so a box behind NAT is operable without publishing a port. It holds no tunnel key and never learns an admin password, only a hash of each installation's credential. One ~24 MB image, one port, no NET_ADMIN.</p>
+    </span>
+    <span class="stack">Fleet<br>Docker · Go<br>AGPL-3.0</span>
+    <span class="shot"><img class="pos-dash" src="assets/shot-controller.png" alt="AmneziaWG Controller fleet page" width="180" height="108" loading="lazy"></span>
+    <span class="arrow" aria-hidden="true">↗</span>
+  </a>
+
+  <a class="entry imail" href="https://noelbennettz.github.io/imail/" target="_blank" rel="noopener">
+    <span class="num">04</span>
     <span class="copy">
       <h2>iMail</h2>
       <p>A mail server for domains you own: SMTP, IMAPS and POP3S for the mail apps people already use, a browser inbox, an admin console, and a certificate per domain fetched and renewed without a second tool. Mail for your domain stays on your machine instead of moving into somebody else's hosted account. Needs Docker, a domain and port 25 open at your provider.</p>
@@ -93,7 +104,7 @@
   </a>
 
   <a class="entry flownotes" href="https://noelbennettz.github.io/flownotes/" target="_blank" rel="noopener">
-    <span class="num">04</span>
+    <span class="num">05</span>
     <span class="copy">
       <h2>Flow Notes</h2>
       <p>A note server you run yourself. Every note is a plain Markdown file, the folders on disk are the sidebar, and search is an SQLite FTS5 index you can rebuild. It exists so that notes do not need a service to stay readable: the editor works offline, and the page loads no CDN and no web fonts. Needs Docker, or Python 3.11 for a manual install.</p>
@@ -104,7 +115,7 @@
   </a>
 
   <a class="entry headscale noshot" href="https://github.com/noelbennettz/headscale-wrapper" target="_blank" rel="noopener">
-    <span class="num">05</span>
+    <span class="num">06</span>
     <span class="copy">
       <h2>hs</h2>
       <p>headscale identifies machines by UUID, which is not something anyone types. <code>hs</code> puts names in front of the commands you actually run: <code>hs show laptop</code>, <code>hs expire phone</code>, <code>hs route add gw 10.0.0.0/8</code>. Bash and jq, no daemon, no config file and no state of its own — every command reads what it needs from headscale and exits. Needs jq and the headscale binary on the same host.</p>
@@ -115,7 +126,7 @@
   </a>
 
   <a class="entry openwrt noshot" href="https://github.com/noelbennettz/actions-openwrt-x86" target="_blank" rel="noopener">
-    <span class="num">06</span>
+    <span class="num">07</span>
     <span class="copy">
       <h2>OpenWrt x86</h2>
       <p>An OpenWrt 25.12 image for x86/64, built from official sources on GitHub Actions. It solves the repeatability problem: the whole configuration is one <code>.diffconfig</code> — Passwall with sing-box and Hysteria 2, seven languages, 92 network drivers — so a rebuild gives the same image instead of whatever was ticked in the menu last time. Fork it, run the workflow, write the artefact to disk; nothing to install locally.</p>
