@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>noelbennettz — open-source network software</title>
-<meta name="description" content="An index of open-source projects: a Hysteria 2 client for Android, a self-hosted AmneziaWG panel, a mail server for your own domains, a Markdown note server, a name-based wrapper for the headscale CLI and an OpenWrt x86/64 image built from official source.">
+<meta name="description" content="An index of open-source projects: a Hysteria 2 client for Android, a self-hosted AmneziaWG panel, a mail server for your own domains, a Markdown note server and an OpenWrt x86/64 image built from official source.">
 <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="style.css">
 <meta property="og:type" content="website">
 <meta property="og:title" content="noelbennettz — open-source network software">
-<meta property="og:description" content="An Android Hysteria 2 client, a self-hosted AmneziaWG panel, a mail server, a Markdown note server, a headscale CLI wrapper and an OpenWrt image builder.">
+<meta property="og:description" content="An Android Hysteria 2 client, a self-hosted AmneziaWG panel, a mail server, a Markdown note server and an OpenWrt image builder.">
 <meta property="og:url" content="https://noelbennettz.github.io/">
 <meta property="og:image" content="https://noelbennettz.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -114,19 +114,8 @@
     <span class="arrow" aria-hidden="true">↗</span>
   </a>
 
-  <a class="entry headscale noshot" href="https://github.com/noelbennettz/headscale-wrapper" target="_blank" rel="noopener">
-    <span class="num">06</span>
-    <span class="copy">
-      <h2>hs</h2>
-      <p>headscale identifies machines by UUID, which is not something anyone types. <code>hs</code> puts names in front of the commands you actually run: <code>hs show laptop</code>, <code>hs expire phone</code>, <code>hs route add gw 10.0.0.0/8</code>. Bash and jq, no daemon, no config file and no state of its own — every command reads what it needs from headscale and exits. Needs jq and the headscale binary on the same host.</p>
-    </span>
-    <span class="stack">headscale<br>Bash · jq<br>MIT</span>
-    <span class="repo">github.com/<wbr>noelbennettz/<wbr>headscale-wrapper</span>
-    <span class="arrow" aria-hidden="true">↗</span>
-  </a>
-
   <a class="entry openwrt noshot" href="https://github.com/noelbennettz/actions-openwrt-x86" target="_blank" rel="noopener">
-    <span class="num">07</span>
+    <span class="num">06</span>
     <span class="copy">
       <h2>OpenWrt x86</h2>
       <p>An OpenWrt 25.12 image for x86/64, built from official sources on GitHub Actions. It solves the repeatability problem: the whole configuration is one <code>.diffconfig</code> — Passwall with sing-box and Hysteria 2, seven languages, 92 network drivers — so a rebuild gives the same image instead of whatever was ticked in the menu last time. Fork it, run the workflow, write the artefact to disk; nothing to install locally.</p>

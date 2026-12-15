@@ -13,9 +13,9 @@ Do not copy a project site back into its own repository. A page change is a pull
 request here.
 
 Index rows come in two shapes. A project with a page here links to it and shows a
-screenshot; a project with no page of its own (`headscale-wrapper`,
-`actions-openwrt-x86`) links straight to its GitHub repository, and the fourth
-cell holds the repository path in `.repo` instead of an image (`.repo` is hidden
+screenshot; a project with no page of its own (`actions-openwrt-x86`) links
+straight to its GitHub repository, and the fourth cell holds the repository
+path in `.repo` instead of an image (`.repo` is hidden
 below 520px, where the row drops that column entirely). Both shapes seed a
 per-row `primary` in `docs/style.css`, once for light and once for dark;
 `check-contrast.py` fails either one below 4.5:1.

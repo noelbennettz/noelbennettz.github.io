@@ -7,12 +7,11 @@ projects:
 - [AmneziaWG Web UI](https://noelbennettz.github.io/amneziawg-ui/) — self-hosted Docker panel
 - [iMail](https://noelbennettz.github.io/imail/) — mail for your own domains
 - [Flow Notes](https://noelbennettz.github.io/flownotes/) — self-hosted Markdown notes
-- [hs](https://github.com/noelbennettz/headscale-wrapper) — name-based wrapper for the headscale CLI
 - [actions-openwrt-x86](https://github.com/noelbennettz/actions-openwrt-x86) — OpenWrt x86/64 image built on Actions
 
-The last two have no page of their own: their index rows link straight to the
-repository, carry the repository path in the row, and drop the screenshot cell
-(`.entry.noshot`). Every page is here: the index and the About page
+The last one has no page of its own: its index row links straight to the
+repository, carries the repository path in the row, and drops the screenshot
+cell (`.entry.noshot`). Every page is here: the index and the About page
 (`docs/about.html`) at the top, and the four project sites under
 `docs/Hy2droid/`, `docs/amneziawg-ui/`, `docs/imail/` and `docs/flownotes/`, each served at the
 `https://noelbennettz.github.io/<project>/` path above. The project

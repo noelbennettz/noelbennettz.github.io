@@ -62,11 +62,9 @@
 :root[data-theme="dark"] .entry.amnezia { --md-sys-color-primary: #ff9a4d; }
 :root[data-theme="dark"] .entry.imail { --md-sys-color-primary: #7aa7ff; }
 :root[data-theme="dark"] .entry.flownotes { --md-sys-color-primary: #b9cde3; }
-/* Two rows have no page of their own and point straight at the repository, so
-   they carry no screenshot; their colour still follows the row. */
-.entry.headscale { --md-sys-color-primary: #6a3fbf; --accent: var(--md-sys-color-primary); }
+/* A row with no page of its own points straight at the repository, so it
+   carries no screenshot; its colour still follows the row. */
 .entry.openwrt { --md-sys-color-primary: #0e6b66; --accent: var(--md-sys-color-primary); }
-:root[data-theme="dark"] .entry.headscale { --md-sys-color-primary: #c3a7ff; }
 :root[data-theme="dark"] .entry.openwrt { --md-sys-color-primary: #7fd6cd; }
 
 html { scroll-behavior: smooth; }
