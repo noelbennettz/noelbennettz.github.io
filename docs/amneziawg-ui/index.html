@@ -92,7 +92,7 @@
         <span></span><span></span><span></span>
         <div class="browser-url">http://your-server:54845/</div>
       </div>
-      <img src="assets/dashboard.png" width="1380" height="874" alt="AmneziaWG Web UI: a sidebar with the Servers and Clients pages and their counts, and an overview with four figures - servers running, clients, the clients that need attention and the public address new configs dial - over a traffic chart">
+      <img src="assets/dashboard.png" width="1380" height="874" alt="AmneziaWG Web UI: a sidebar with Overview, Servers, Clients, Users and the settings pages, and an overview with four figures - servers running, clients, the clients that need attention and the public address new configs dial - over a traffic chart">
     </div>
   </div>
 </section>
@@ -137,8 +137,8 @@
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></div>
-        <h3>Login in front</h3>
-        <p>One login name and one password in front of the panel and the API — there is no user table. The name is <code>WEB_UI_USER</code>, or the one you choose on the first run. Optional audit logging records every sign-in and change, and scripts keep using <code>curl -u</code>.</p>
+        <h3>Logins with roles</h3>
+        <p>The built-in first administrator can add accounts under <strong>Users</strong>: super administrators with the same powers, selected functions, server administrators, editors of selected server configurations, or view-only accounts — each optionally limited to chosen servers. Every API call is checked against that account's role and scope. Optional audit logging records sign-ins, changes and refused permissions, and scripts keep using <code>curl -u</code>.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-code"/></svg></div>
@@ -157,7 +157,7 @@
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-gear"/></svg></div>
-        <h3>More behind the gear</h3>
+        <h3>More in the sidebar</h3>
         <p>One webhook, told when a client expires, runs out of traffic or a server stops by itself. An encrypted backup you can restore from, a <code>.zip</code> of every client to hand out, and a page that checks the tunnel, the firewall and the detected address — and says what to do about each.</p>
       </article>
     </div>
@@ -188,9 +188,11 @@ ls -l /dev/net/tun</code></pre>
     </div>
     <p class="note">
       <strong>State is a volume.</strong> Servers, client configs,
-      <code>web_config.json</code> and the admin credential (<code>admin.hash</code>,
-      plus <code>admin.user</code> when a login name was chosen) live in
-      <code>/etc/amnezia</code>. Back that volume up and the panel moves to another host as it is.
+      <code>web_config.json</code>, the built-in administrator's credential
+      (<code>admin.hash</code>, plus <code>admin.user</code> when a login name
+      was chosen) and any additional accounts (<code>users.json</code>) live in
+      <code>/etc/amnezia</code>. Back that volume up and the panel moves to
+      another host as it is.
     </p>
   </div>
 </section>
@@ -209,10 +211,12 @@ ls -l /dev/net/tun</code></pre>
       and the login name as well when <code>WEB_UI_USER</code> does not name
       one. The page stores the password's argon2id hash in
       <code>/etc/amnezia/admin.hash</code>, and the name, when it asked for one,
-      in <code>/etc/amnezia/admin.user</code>. The link works once and expires
-      an hour after it is printed; restarting the container prints a new one.
-      Or set <code>WEB_UI_PASSWORD</code> to a hash of your own and skip the
-      page.
+      in <code>/etc/amnezia/admin.user</code>. This is the built-in first super
+      administrator; further accounts are created under <strong>Users</strong>
+      after signing in and kept in <code>/etc/amnezia/users.json</code>. The
+      link works once and expires an hour after it is printed; restarting the
+      container prints a new one. Or set <code>WEB_UI_PASSWORD</code> to a hash
+      of your own and skip the page.
     </p>
     <div class="steps">
       <div class="step">
@@ -240,8 +244,8 @@ ls -l /dev/net/tun</code></pre>
       - "54844:54844/udp"   # first VPN server
     environment:
       WEB_UI_PORT: "54845"
-      # Remove this line and the first-run page asks for a login name instead,
-      # and keeps it in admin.user on the volume.
+      # The built-in first super administrator's name. Remove this line and the
+      # first-run page asks for one instead, and keeps it in admin.user.
       WEB_UI_USER: "admin"
       # optional: every $ of the hash written as $$
       # WEB_UI_PASSWORD: "$$argon2id$$v=19$$m=19456,t=2,p=1$$&lt;salt&gt;$$&lt;hash&gt;"
@@ -280,6 +284,7 @@ curl -s localhost:54845/status    # expected: Container Uptime: 0d 0h 0m 3s</cod
         </div>
         <p>If the container restarts instead of staying up, <code>docker compose logs app</code> names the reason: a port already in use, or a host without <code>/dev/net/tun</code>.</p>
         <p>The empty Servers page states the three steps, and its button opens the create dialog. <strong>Create server → Add client</strong> produces the <code>.conf</code>, QR code and <code>vpn://</code> link; a client that imports one shows a handshake and traffic within seconds. A server that already exists elsewhere comes in through <strong>Import a server</strong>, in the same dialog.</p>
+        <p>To let other people in, open <strong>Users</strong> in the sidebar: add an account, choose a role — super administrator, selected functions, server administrator, selected server configurations or view only — and optionally limit it to chosen servers. Every account signs in at the same login page.</p>
       </div>
     </div>
     <p class="note">
@@ -364,7 +369,7 @@ sysctl -w net.ipv4.ip_forward=1 \
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></div>
         <h3>The first run sets the password</h3>
-        <p>A fresh volume has no password: the panel serves one page and prints a <code>/setup?token=…</code> link that works once, for an hour. The page keeps the password's argon2id hash in <code>/etc/amnezia/admin.hash</code>, and the login name in <code>/etc/amnezia/admin.user</code> when it had to ask for one; <code>docker compose exec app api reset-password</code> replaces the password, leaves a name behind if none was ever chosen, and also finishes a first run nobody completed. Failed sign-ins are limited per address, <code>WEB_UI_TOTP_SECRET</code> adds a second factor, and a password change ends every session.</p>
+        <p>A fresh volume has no password: the panel serves one page and prints a <code>/setup?token=…</code> link that works once, for an hour. The page keeps the password's argon2id hash in <code>/etc/amnezia/admin.hash</code>, and the login name in <code>/etc/amnezia/admin.user</code> when it had to ask for one. That is the built-in super administrator; additional accounts are created under <strong>Users</strong> and stored as argon2id hashes in <code>/etc/amnezia/users.json</code> (mode <code>0600</code>), with a role, a permission list and an optional server scope. Editing or disabling an account ends its sessions immediately. <code>docker compose exec app api reset-password</code> replaces the built-in password, leaves a name behind if none was ever chosen, and also finishes a first run nobody completed. Failed sign-ins are limited per address, <code>WEB_UI_TOTP_SECRET</code> adds a second factor for every account, and changing the built-in password or the TOTP secret ends all sessions.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
@@ -397,7 +402,7 @@ sysctl -w net.ipv4.ip_forward=1 \
       <div><dt>Protocol</dt><dd>AmneziaWG 3.1 — header protection, random trailers, cookies disabled</dd></div>
       <div><dt>TLS</dt><dd>Off by default; the panel serves a certificate of its own or a Let's Encrypt one (TLS-ALPN-01), with a minimum of 1.2 or 1.3</dd></div>
       <div><dt>DNS</dt><dd>Clients use the server's tunnel address by default; queries go to the resolver in <code>/etc/resolv.conf</code> and are cached for the lifetime their records allow</dd></div>
-      <div><dt>State</dt><dd><code>/etc/amnezia</code> volume</dd></div>
+      <div><dt>State</dt><dd><code>/etc/amnezia</code> volume — <code>web_config.json</code>, server configs, <code>admin.hash</code>/<code>admin.user</code>, <code>users.json</code></dd></div>
       <div><dt>Host needs</dt><dd>Docker + Compose, <code>/dev/net/tun</code>, <code>NET_ADMIN</code></dd></div>
       <div><dt>Languages</dt><dd>6 — English, Spanish, French, Russian, Simplified Chinese and Traditional Chinese</dd></div>
       <div><dt>License</dt><dd>AGPL-3.0</dd></div>
@@ -428,7 +433,11 @@ sysctl -w net.ipv4.ip_forward=1 \
       </details>
       <details>
         <summary>How do I change the panel password?</summary>
-        <p>Run <code>docker compose exec app api reset-password</code> to generate one in place, or hash a password of your own with the image and put the <code>$argon2id$…</code> result in <code>WEB_UI_PASSWORD</code>, every <code>$</code> written as <code>$$</code>. Either way the sessions the panel issued end at once.</p>
+        <p>Run <code>docker compose exec app api reset-password</code> to generate a new password for the built-in first administrator in place, or hash a password of your own with the image and put the <code>$argon2id$…</code> result in <code>WEB_UI_PASSWORD</code>, every <code>$</code> written as <code>$$</code>. Either way every session the panel issued ends at once. Additional accounts change their own password from <strong>Users</strong>, or a super administrator resets one there; resetting one ends only that account's sessions.</p>
+      </details>
+      <details>
+        <summary>How do I add another administrator or a read-only account?</summary>
+        <p>Sign in as a super administrator, open <strong>Users</strong> and choose <strong>New user</strong>. Pick a role: <strong>Super administrator</strong> has the same powers as the built-in first administrator; <strong>Selected functions</strong> grants only the permissions you tick; <strong>Server administrator</strong> manages servers and clients but not panel settings, backups or accounts; <strong>Selected server configurations</strong> edits only the servers you choose and cannot create or delete servers; <strong>View only</strong> can read but change nothing. Any role except super administrator can optionally be limited to selected servers, and the selected-server-configurations role requires it. The account signs in at the same login page with its own username and password. <a href="https://github.com/noelbennettz/amneziawg-ui/blob/main/DOCS.md#additional-accounts-and-permissions">DOCS.md</a> has the full permission table and API.</p>
       </details>
       <details>
         <summary>Do I need HTTPS?</summary>
