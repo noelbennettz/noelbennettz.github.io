@@ -5,13 +5,14 @@ projects:
 
 - [Hy2droid](https://noelbennettz.github.io/Hy2droid/) — Hysteria 2 for Android
 - [AmneziaWG Web UI](https://noelbennettz.github.io/amneziawg-ui/) — self-hosted Docker panel
+- [AmneziaWG Controller](https://github.com/noelbennettz/amneziawg-controller) — one panel for a fleet of those installations
 - [iMail](https://noelbennettz.github.io/imail/) — mail for your own domains
 - [Flow Notes](https://noelbennettz.github.io/flownotes/) — self-hosted Markdown notes
 - [actions-openwrt-x86](https://github.com/noelbennettz/actions-openwrt-x86) — OpenWrt x86/64 image built on Actions
 
-The last one has no page of its own: its index row links straight to the
-repository, carries the repository path in the row, and drops the screenshot
-cell (`.entry.noshot`). Every page is here: the index and the About page
+Two link straight to their repositories: the controller keeps a screenshot like
+the hosted sites, while actions-openwrt-x86 carries the repository path in the
+row and drops the screenshot cell (`.entry.noshot`). Every page is here: the index and the About page
 (`docs/about.html`) at the top, and the four project sites under
 `docs/Hy2droid/`, `docs/amneziawg-ui/`, `docs/imail/` and `docs/flownotes/`, each served at the
 `https://noelbennettz.github.io/<project>/` path above. The project
