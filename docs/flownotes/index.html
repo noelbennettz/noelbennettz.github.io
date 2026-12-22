@@ -243,7 +243,7 @@ docker compose -f docker-compose.ghcr.yml logs -f flownotes</code></pre>
     </div>
     <ul class="checks">
       <li><strong>One process, one throttle.</strong> Failed sign-ins are counted in memory: ten per address and account in five minutes, thirty per address. A restart clears the count, and a second process refuses to start unless <code>FLOWNOTES_ALLOW_MULTI=1</code>.</li>
-      <li><strong>No simultaneous editing.</strong> One note, one device at a time. Saves are versioned; if two devices do write the same note, edits in different places are merged, and edits to the same lines keep one text and store the other as a <code>(conflict …)</code> copy. That protects your work, it does not make multi-device editing a supported workflow.</li>
+      <li><strong>Multi-device, not live typing.</strong> Several devices on one account can keep the same note open: a visible tab checks for note and sidebar changes every few seconds. Saves merge edits in different places, and a conflicting block character by character; only an overlap on the same characters keeps one text and stores the other as a <code>(conflict …)</code> copy. There is no character-by-character streaming, presence or cursor sharing.</li>
       <li><strong>Administrators manage accounts, not notes.</strong> An administrator cannot open another account's notes. If a note is lost, the answer is the filesystem or a backup.</li>
       <li><strong>Images need a session.</strong> <code>/uploads</code> is not public: an image is served to its owner or an administrator. Images left over from the single-user layout stay readable by any signed-in account.</li>
     </ul>
@@ -288,7 +288,7 @@ docker compose -f docker-compose.ghcr.yml logs -f flownotes</code></pre>
       </details>
       <details>
         <summary>Can I edit files with vim or Obsidian and keep using the web UI?</summary>
-        <p>Yes. For accounts used in the last minute, a background task compares the disk with the index every two seconds; after that a search syncs the index itself when the last walk is more than two seconds old. Either way an external edit appears without a restart. If a file changes while the same note is open in the browser, the next save is merged when the edits are in different places; if they touch the same lines, the browser's text is kept as a separate <code>(conflict …)</code> note instead of overwriting the external one.</p>
+        <p>Yes. For accounts used in the last minute, a background task compares the disk with the index every two seconds; after that a search syncs the index itself when the last walk is more than two seconds old. Either way an external edit appears without a restart. If a file changes while the same note is open in the browser, a visible tab notices it within a few seconds: a clean editor loads the new text, and a save merges the two versions line by line and then character by character inside a conflicting block. If both sides changed the same characters, the browser's text is kept as a separate <code>(conflict …)</code> note instead of overwriting the file.</p>
       </details>
       <details>
         <summary>Does it really work with no internet access?</summary>
