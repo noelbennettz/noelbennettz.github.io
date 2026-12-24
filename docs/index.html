@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>noelbennettz — open-source network software</title>
-<meta name="description" content="An index of open-source projects: a Hysteria 2 client for Android, a self-hosted AmneziaWG panel, a mail server for your own domains, a Markdown note server and an OpenWrt x86/64 image built from official source.">
+<meta name="description" content="An index of open-source projects: a Hysteria 2 client for Android, a self-hosted AmneziaWG panel, a mail server for your own domains and a Markdown note server.">
 <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="style.css">
 <meta property="og:type" content="website">
 <meta property="og:title" content="noelbennettz — open-source network software">
-<meta property="og:description" content="An Android Hysteria 2 client, a self-hosted AmneziaWG panel, a mail server, a Markdown note server and an OpenWrt image builder.">
+<meta property="og:description" content="An Android Hysteria 2 client, a self-hosted AmneziaWG panel, a mail server and a Markdown note server.">
 <meta property="og:url" content="https://noelbennettz.github.io/">
 <meta property="og:image" content="https://noelbennettz.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -26,7 +26,12 @@
 <header class="site-header">
   <div class="container">
     <a class="brand" href="./">
-      <img src="assets/favicon.svg" alt="" width="24" height="24">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 30 9 18l16-9 7 12"/>
+        <path d="M32 21l7-12 16 9-7 12"/>
+        <path d="M16 30 32 21l16 9-16 9Z"/>
+        <path d="M16 30v15l16 9 16-9V30"/>
+      </svg>
       noelbennettz <span>Index</span>
     </a>
     <nav class="nav" aria-label="Main">
@@ -45,8 +50,7 @@
   </div>
   <p class="lede">
     Everything here is something I maintain, and all of it is open source, so
-    you can read it before you run it. Click a row to open that project's page
-    — or its repository, where a project has no page of its own.
+    you can read it before you run it. Click a row to open that project's page.
   </p>
 </section>
 
@@ -55,7 +59,7 @@
     <span class="h-num">No.</span>
     <span class="h-project">Project</span>
     <span class="h-stack">Stack</span>
-    <span class="h-site">Site / repo</span>
+    <span class="h-site">Site</span>
     <span></span>
   </div>
 
@@ -81,19 +85,8 @@
     <span class="arrow" aria-hidden="true">↗</span>
   </a>
 
-  <a class="entry amnezia" href="https://github.com/noelbennettz/amneziawg-controller" target="_blank" rel="noopener">
-    <span class="num">03</span>
-    <span class="copy">
-      <h2>AmneziaWG Controller</h2>
-      <p>One panel for a fleet of the panel above. Each installation enrols with a join key, keeps its beat open as a long poll and runs the commands the reply carries, so a box behind NAT is operable without publishing a port. Accounts sign in with roles — super administrator, selected functions, server administrator, selected server configurations, viewer — optionally limited to chosen installations. It holds no tunnel key and never learns an admin password, only a hash of each installation's credential. One ~24 MB image, one port, no NET_ADMIN.</p>
-    </span>
-    <span class="stack">Fleet<br>Docker · Go<br>AGPL-3.0</span>
-    <span class="shot"><img class="pos-dash" src="assets/shot-controller.png" alt="AmneziaWG Controller fleet page" width="180" height="108" loading="lazy"></span>
-    <span class="arrow" aria-hidden="true">↗</span>
-  </a>
-
   <a class="entry imail" href="https://noelbennettz.github.io/imail/" target="_blank" rel="noopener">
-    <span class="num">04</span>
+    <span class="num">03</span>
     <span class="copy">
       <h2>iMail</h2>
       <p>A mail server for domains you own: SMTP, IMAPS and POP3S for the mail apps people already use, a browser inbox, an admin console, a certificate per domain fetched and renewed without a second tool, and optional scoped tokens for AI assistants and scripts. Mail for your domain stays on your machine instead of moving into somebody else's hosted account. Needs Docker, a domain and port 25 open at your provider.</p>
@@ -104,7 +97,7 @@
   </a>
 
   <a class="entry flownotes" href="https://noelbennettz.github.io/flownotes/" target="_blank" rel="noopener">
-    <span class="num">05</span>
+    <span class="num">04</span>
     <span class="copy">
       <h2>Flow Notes</h2>
       <p>A note server you run yourself. Every note is a plain Markdown file, the folders on disk are the sidebar, and search is an SQLite FTS5 index you can rebuild. It exists so that notes do not need a service to stay readable: the editor works offline, and the page loads no CDN and no web fonts. Needs Docker, or Python 3.11 for a manual install.</p>
@@ -114,16 +107,6 @@
     <span class="arrow" aria-hidden="true">↗</span>
   </a>
 
-  <a class="entry openwrt noshot" href="https://github.com/noelbennettz/actions-openwrt-x86" target="_blank" rel="noopener">
-    <span class="num">06</span>
-    <span class="copy">
-      <h2>OpenWrt x86</h2>
-      <p>An OpenWrt 25.12 image for x86/64, built from official sources on GitHub Actions. It solves the repeatability problem: the whole configuration is one <code>.diffconfig</code> — Passwall with sing-box and Hysteria 2, seven languages, 92 network drivers — so a rebuild gives the same image instead of whatever was ticked in the menu last time. Fork it, run the workflow, write the artefact to disk; nothing to install locally.</p>
-    </span>
-    <span class="stack">OpenWrt<br>Actions<br>MIT</span>
-    <span class="repo">github.com/<wbr>noelbennettz/<wbr>actions-openwrt-x86</span>
-    <span class="arrow" aria-hidden="true">↗</span>
-  </a>
 </section>
 
 </main>
@@ -131,9 +114,8 @@
 <footer class="site-footer">
   <div class="container">
     <p>
-      Static pages. The software is self-hosted or sideloaded, and the source,
-      issues and releases live on GitHub. Third-party licences are listed in
-      each project.
+      Self-hosted or sideloaded. Source, issues and releases live on GitHub;
+      third-party licences are listed in each project.
     </p>
   </div>
 </footer>

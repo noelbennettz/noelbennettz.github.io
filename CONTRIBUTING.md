@@ -12,13 +12,9 @@ own; their former URLs are served from this repository:
 Do not copy a project site back into its own repository. A page change is a pull
 request here.
 
-Index rows come in two shapes. A project with a page here links to it and shows a
-screenshot; a project with no page of its own (`actions-openwrt-x86`) links
-straight to its GitHub repository, and the fourth cell holds the repository
-path in `.repo` instead of an image (`.repo` is hidden
-below 520px, where the row drops that column entirely). Both shapes seed a
-per-row `primary` in `docs/style.css`, once for light and once for dark;
-`check-contrast.py` fails either one below 4.5:1.
+Every index row links to a project page here and shows a screenshot in
+`.shot`. Each row seeds a per-row `primary` in `docs/style.css`, once for light
+and once for dark; `check-contrast.py` fails any one below 4.5:1.
 
 `docs/about.html` is the only page that is not an index or a project site. It
 reuses the index stylesheet and palette (`.prose`), so a colour change there is
@@ -53,7 +49,7 @@ component that consumes it — an unused token is dead code like any other.
 When changing a page's look, keep the rule of one system and five looks: pick
 shape steps from the shared scale instead of writing a new radius, use the
 8% hover / 12% pressed state convention, and keep at most one element that is
-unmistakably that page's own (iMail's postage stamp and offset shadows,
+unmistakably that page's own (iMail's app-blue palette and tonal cards,
 Hy2droid's hairline readouts, the AmneziaWG browser frame, Flow Notes’ editor sheet). Then run
 `check-contrast.py`, which reads the seeds straight out of each `style.css` and
 fails on a pair below 4.5:1 for text or 3:1 for a control edge.
