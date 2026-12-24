@@ -251,7 +251,7 @@
       <div><dt>Targets</dt><dd>API 37; the instrumentation tests run on API 30 and 36 emulators, because no API 37 system image exists</dd></div>
       <div><dt>ABIs</dt><dd>arm64-v8a, armeabi-v7a, x86_64, x86 (+ universal)</dd></div>
       <div><dt>Core</dt><dd>Official Hysteria 2 Go binary, pinned by version and per-ABI SHA-256</dd></div>
-      <div><dt>Tunnel</dt><dd>Android's <code>VpnService</code>, IPv4 + IPv6, TUN bridged to the core's local SOCKS5 listener</dd></div>
+      <div><dt>Tunnel</dt><dd>Android's <code>VpnService</code>, IPv4 + IPv6, TUN bridged to the core's local SOCKS5 listener; the loopback SOCKS5/HTTP listeners require per-session credentials</dd></div>
       <div><dt>Bridge</dt><dd><code>libtun2socks.so</code>: hev-socks5-tunnel with two patches (blocked-port rules, JNI names), committed and hash-pinned</dd></div>
       <div><dt>Page size</dt><dd>Native libraries LOAD-aligned to 16 KB on the 64-bit ABIs, so Android 15+ on a 16 KB-page device maps them unchanged</dd></div>
       <div><dt>Data</dt><dd>Profiles and settings in the app's private storage; no account, no analytics, no crash reporting, no update check</dd></div>
@@ -272,6 +272,7 @@
       <li><strong>Provenance.</strong> The workflow attests every APK and the AAB: <code>gh attestation verify &lt;file&gt; --repo noelbennettz/Hy2droid</code>. <code>BUILD-INFO.txt</code> in the release records the commit, the version and version code, the bundled core, the SHA-256 of each <code>libtun2socks.so</code> and the signing certificate.</li>
       <li><strong>Bill of materials.</strong> Each release carries an SPDX 2.3 SBOM (<code>hy2droid-&lt;version&gt;.spdx.json</code>) built from the APK itself.</li>
       <li><strong>Pinned, not reproducible.</strong> The core, the bridge and the dependency versions are pinned and hash-checked, but Gradle stamps ZIP entries with the build time, so two builds of one commit differ byte for byte before signing. The claim is pinned inputs plus an attestation, not a reproducible APK.</li>
+      <li><strong>Loopback isolation.</strong> The core's local SOCKS5 and HTTP listeners are reachable on the device's loopback, so each connection generates fresh credentials and writes them only into the private, deleted-on-disconnect session configs. Other apps get rejected.</li>
       <li><strong>Where the detail is.</strong> <a href="https://github.com/noelbennettz/Hy2droid/blob/main/DOCS.md">DOCS.md</a> covers every setting and the internals; <a href="https://github.com/noelbennettz/Hy2droid/blob/main/SECURITY.md">SECURITY.md</a> says what is in scope for a report and what the app does not defend against.</li>
     </ul>
   </div>
