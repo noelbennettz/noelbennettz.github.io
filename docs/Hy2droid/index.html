@@ -215,7 +215,7 @@
       </div>
       <div class="step">
         <h3>Connect</h3>
-        <p>Accept the VPN prompt, which appears once per app. Android 17 also asks for local-network access once; refusing still lets public nodes work.</p>
+        <p>Accept the VPN prompt, which appears once per app. On Android 17, connecting to a node with a local-network address also asks to allow Nearby devices; if you refuse, the dialog offers the app's settings page to grant it before reconnecting.</p>
         <p>Expect: the app opens on an empty home screen after installing, and after connecting the status card and the notification report the same state. A failure names the step that failed.</p>
       </div>
     </div>
@@ -264,7 +264,8 @@
       (QR scanner, only while it is open), <code>POST_NOTIFICATIONS</code>,
       <code>FOREGROUND_SERVICE</code> and <code>FOREGROUND_SERVICE_SPECIAL_USE</code>
       (the notification an active VPN requires), and <code>ACCESS_LOCAL_NETWORK</code>
-      on Android 17+, asked once, for a server on your own LAN. Nothing else.
+      on Android 17+, requested when connecting to a node with a local-network
+      address. Nothing else.
     </p>
     <ul class="checks">
       <li><strong>Checksums.</strong> <code>SHA256SUMS.txt</code> goes out with every release; <code>sha256sum -c SHA256SUMS.txt --ignore-missing</code> covers the splits you actually downloaded.</li>
