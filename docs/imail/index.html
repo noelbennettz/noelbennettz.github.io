@@ -250,7 +250,7 @@ _dmarc             TXT     "v=DMARC1; p=quarantine; rua=mailto:postmaster@exampl
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></div>
         <h3>Passwords and sessions</h3>
-        <p>Passwords are stored as salted PBKDF2 hashes and must be at least eight characters. Changing one signs out every existing session; a mailbox can also sign out its other devices without changing the password. MCP/API bearer tokens are stored only as hashes, carry chosen scopes and an optional expiry, and stop working while either the account or the server switch is off. There is no two-factor login.</p>
+        <p>Passwords are stored as salted PBKDF2 hashes and must be at least eight characters. Changing one requires the current password and then signs out every existing session; a mailbox can also sign out its other devices without changing the password. MCP/API bearer tokens are stored only as hashes, carry chosen scopes and an optional expiry, and stop working while either the account or the server switch is off. There is no two-factor login.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
@@ -260,7 +260,7 @@ _dmarc             TXT     "v=DMARC1; p=quarantine; rua=mailto:postmaster@exampl
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-key"/></svg></div>
         <h3>First run and secrets</h3>
-        <p><code>config/config.json</code> is written with mode <code>0600</code>. The setup wizard exists only before the first successful initialisation, and its API requires the one-time token printed in the container log, so finish it on a trusted network and keep <code>config/</code> out of version control.</p>
+        <p><code>config/config.json</code> is written with mode <code>0600</code> inside a <code>0700</code> <code>config/</code> directory, and the SQLite database stays at <code>0600</code>. The setup wizard exists only before the first successful initialisation, and its API requires the one-time token printed in the container log, so finish it on a trusted network and keep <code>config/</code> out of version control.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
