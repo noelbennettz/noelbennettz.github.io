@@ -92,7 +92,7 @@
         <span></span><span></span><span></span>
         <div class="browser-url">https://mail.example.com/</div>
       </div>
-      <img src="assets/login.png" width="1373" height="856" alt="iMail sign-in page: a blue panel next to an account and password form">
+      <img src="assets/login.png" width="1440" height="900" alt="iMail sign-in page: a blue brand panel with an orbit mark beside the sign-in card">
     </div>
   </div>
 </section>
@@ -118,7 +118,7 @@
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-db"/></svg></div>
         <h3>Domains, users and quotas</h3>
-        <p>One primary domain plus additional ones, a storage quota per mailbox, and a console for users, domains, DNS records and certificates. Seven interface languages, chosen from the browser: the six official UN languages plus Traditional Chinese.</p>
+        <p>One primary domain plus additional ones, a storage quota per mailbox, and a console for users, domains, DNS records and certificates. A mailbox can also opt into scoped MCP/API tokens so an AI assistant or script acts as that account, and an administrator can switch token access off for the whole server. Seven interface languages, chosen from the browser: the six official UN languages plus Traditional Chinese.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-key"/></svg></div>
@@ -256,7 +256,7 @@ _dmarc             TXT     "v=DMARC1; p=quarantine; rua=mailto:postmaster@exampl
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></div>
         <h3>Passwords and sessions</h3>
-        <p>Passwords are stored as salted PBKDF2 hashes and must be at least eight characters. Changing one signs out every existing session; a mailbox can also sign out its other devices without changing the password. There is no two-factor login.</p>
+        <p>Passwords are stored as salted PBKDF2 hashes and must be at least eight characters. Changing one signs out every existing session; a mailbox can also sign out its other devices without changing the password. MCP/API bearer tokens are stored only as hashes, carry chosen scopes and an optional expiry, and stop working while either the account or the server switch is off. There is no two-factor login.</p>
       </article>
       <article class="card">
         <div class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
@@ -301,6 +301,7 @@ _dmarc             TXT     "v=DMARC1; p=quarantine; rua=mailto:postmaster@exampl
       <div><dt>Ports</dt><dd>25, 80, 110, 443, 465, 587, 993, 995</dd></div>
       <div><dt>State</dt><dd><code>config/</code> volume: config, SQLite, DKIM key, certificates</dd></div>
       <div><dt>Database</dt><dd>SQLite default; MySQL and PostgreSQL supported</dd></div>
+      <div><dt>API</dt><dd>Stateless MCP at <code>/mcp</code>, REST dispatcher at <code>/api/v1/*</code>; scoped bearer tokens, off per account until enabled</dd></div>
       <div><dt>Languages</dt><dd>7 — English, Arabic, Spanish, French, Russian, Simplified Chinese (the six official UN languages) and Traditional Chinese</dd></div>
       <div><dt>License</dt><dd>AGPL-3.0</dd></div>
     </dl>
@@ -342,6 +343,10 @@ _dmarc             TXT     "v=DMARC1; p=quarantine; rua=mailto:postmaster@exampl
       <details>
         <summary>Does it work on an IPv6-only or IPv4-only host?</summary>
         <p>Yes. IPv4-only, IPv6-only and dual-stack hosts all work; if the configured address family is missing at startup, the other one is used and the reason is logged. A destination that exists only on the missing family cannot be reached, so delivery to it is reported as a temporary failure.</p>
+      </details>
+      <details>
+        <summary>Can AI assistants or scripts use a mailbox?</summary>
+        <p>Yes, once the owner opts in under Settings → MCP / API. Tokens start with <code>imail_</code>, are stored only as a hash, carry only the chosen scopes (account profile, read or change mail, send, and so on) and can expire or be revoked. They reach a stateless MCP endpoint on <code>/mcp</code> and a small REST dispatcher on <code>/api/v1/call</code>; a token always acts only on its owner's own mailbox and profile, never the admin console. An administrator can turn the whole feature off server-wide, which hides the option and rejects existing tokens without deleting them.</p>
       </details>
       <details>
         <summary>Why AGPL?</summary>
