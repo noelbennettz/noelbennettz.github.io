@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AmneziaWG Web UI — a self-hosted VPN panel in one container</title>
 <meta name="description" content="A self-hosted web panel for AmneziaWG 3.1 in one Docker image: servers, clients, .conf/QR/vpn:// exports, live traffic, import of an existing server, and TLS built in.">
-<meta name="theme-color" content="#0e0e11">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://noelbennettz.github.io/amneziawg-ui/">
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon.png">
-<link rel="preload" href="assets/fonts/plex-700.woff2" as="font" type="font/woff2" crossorigin>
 <script src="../theme.js"></script>
 <link rel="stylesheet" href="../m3.css">
 <link rel="stylesheet" href="style.css">
@@ -28,21 +29,23 @@
   <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
   <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+  <symbol id="i-import" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10m0 0-4-4m4 4 4-4"/><path d="M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/></symbol>
   <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.2 2.7-5.5 6-5.5s6 2.3 6 5.5"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17 14.8c2.4.5 4 2.4 4 5.2"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-5 3 3 4-6"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
   <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 4l-4 16"/></symbol>
+  <symbol id="i-fleet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1.5"/><rect x="3" y="16" width="6" height="5" rx="1.5"/><rect x="15" y="16" width="6" height="5" rx="1.5"/><path d="M12 8v4M12 12H6v4m6-4h6v4"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></symbol>
   <symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></symbol>
 </svg>
 
 <header class="site-header">
   <div class="container">
     <a class="brand" href="./">
-      <img src="assets/icon.png" alt="" width="34" height="34">
-      <span class="brand-text">AmneziaWG <span class="brand-sub">Web UI</span></span>
+      <img src="assets/icon.png" alt="" width="22" height="22">
+      <b>AmneziaWG</b>
+      <span class="brand-sub">web ui</span>
     </a>
     <nav class="nav" aria-label="Main">
       <a class="hide-sm" href="#features">What it does</a>
@@ -60,7 +63,7 @@
   <div class="container">
     <div>
       <span class="eyebrow"><span class="dot"></span>AmneziaWG 3.1 · Docker · AGPL-3.0</span>
-      <h1>AmneziaWG VPN,<br><span class="grad">managed in a browser.</span></h1>
+      <h1>AmneziaWG VPN,<br><span class="accent">managed in a browser.</span></h1>
       <p class="lede">
         AmneziaWG Web UI runs a VPN server you administer from a browser.
         AmneziaWG is WireGuard with the traffic disguised, so networks that
@@ -87,11 +90,7 @@
         <span class="pill">amd64 + arm64</span>
       </div>
     </div>
-    <div class="browser">
-      <div class="browser-bar" aria-hidden="true">
-        <span></span><span></span><span></span>
-        <div class="browser-url">http://your-server:54845/</div>
-      </div>
+    <div class="hero-shot">
       <img src="assets/dashboard.png" width="1380" height="874" alt="AmneziaWG Web UI: a sidebar with Overview, Servers, Clients, Users and the settings pages, and an overview with four figures - servers running, clients, the clients that need attention and the public address new configs dial - over a traffic chart">
     </div>
   </div>
@@ -106,59 +105,48 @@
     </div>
     <div class="grid">
       <article class="card">
-        <div class="icon"><svg aria-hidden="true"><use href="#i-box"/></svg></div>
-        <h3>One container</h3>
-        <p>One image of about 14 MB. There is no Node, nginx, supervisor or separate database to run next to it.</p>
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-box"/></svg></span><h3>One container</h3></div>
+        <div class="card-body"><p>One image of about 14 MB. There is no Node, nginx, supervisor or separate database to run next to it.</p></div>
       </article>
       <article class="card">
-        <div class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
-        <h3>AmneziaWG 3.1, on by default</h3>
-        <p>No reduced mode to pick: header protection, random trailers, disabled cookies, junk packets and padding are generated for every server and copied into each client config. The protocol build behind them is pinned in the image.</p>
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><h3>AmneziaWG 3.1, on by default</h3></div>
+        <div class="card-body"><p>No reduced mode to pick: header protection, random trailers, disabled cookies, junk packets and padding are generated for every server and copied into each client config. The protocol build behind them is pinned in the image.</p></div>
       </article>
       <article class="card">
-        <div class="icon"><svg aria-hidden="true"><use href="#i-server"/></svg></div>
-        <h3>Several servers per host</h3>
-        <p>Each server has its own port, address range, MTU, DNS and obfuscation settings. Edit them in the panel; they come back after a restart. By default the clients use the server itself as DNS, so no public resolver has to be reachable from every network.</p>
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-server"/></svg></span><h3>Several servers per host</h3></div>
+        <div class="card-body"><p>Each server has its own port, address range, MTU, DNS and obfuscation settings. Edit them in the panel; they come back after a restart. By default the clients use the server itself as DNS, so no public resolver has to be reachable from every network.</p></div>
       </article>
       <article class="card">
-        <div class="icon"><svg aria-hidden="true"><use href="#i-box"/></svg></div>
-        <h3>Bring an existing server over</h3>
-        <p>Paste a server <code>.conf</code> from another installation and it becomes a server here with the same private key, addresses, port and obfuscation parameters; every <code>[Peer]</code> becomes a client. The configs already on people's phones and laptops keep working, which is the whole point of copying the parameters instead of generating new ones.</p>
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-import"/></svg></span><h3>Bring an existing server over</h3></div>
+        <div class="card-body"><p>Paste a server <code>.conf</code> from another installation and it becomes a server here with the same private key, addresses, port and obfuscation parameters; every <code>[Peer]</code> becomes a client. The configs already on people's phones and laptops keep working, which is the whole point of copying the parameters instead of generating new ones.</p></div>
       </article>
       <article class="card">
-        <div class="icon"><svg aria-hidden="true"><use href="#i-users"/></svg></div>
-        <h3>Clients with a limit</h3>
-        <p>Add, edit, suspend or schedule clients, and give each one a traffic allowance, an expiry, or both — the panel suspends it the minute either runs out. A row shows what is left, and the list stays readable at thirty clients: filter, order, and the ones that need attention pinned to the top.</p>
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-users"/></svg></span><h3>Clients with a limit</h3></div>
+        <div class="card-body"><p>Add, edit, suspend or schedule clients, and give each one a traffic allowance, an expiry, or both — the panel suspends it the minute either runs out. A row shows what is left, and the list stays readable at thirty clients: filter, order, and the ones that need attention pinned to the top.</p></div>
       </article>
       <article class="card">
-        <div class="icon"><svg aria-hidden="true"><use href="#i-chart"/></svg></div>
-        <h3>Live traffic</h3>
-        <p>Traffic over the last five minutes, each client's usage against its allowance, the last handshake per peer and every server's state, refreshed automatically while the panel is open.</p>
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><h3>Live traffic</h3></div>
+        <div class="card-body"><p>Traffic over the last five minutes, each client's usage against its allowance, the last handshake per peer and every server's state, refreshed automatically while the panel is open.</p></div>
       </article>
       <article class="card">
-        <div class="icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></div>
-        <h3>Logins with roles</h3>
-        <p>The built-in first administrator can add accounts under <strong>Users</strong>: super administrators with the same powers, selected functions, server administrators, editors of selected server configurations, or view-only accounts — each optionally limited to chosen servers. Every API call is checked against that account's role and scope. Account management and backups stay with super administrators, and panel settings and the audit log need an unrestricted account. Optional audit logging records sign-ins, changes and refused permissions, and scripts keep using <code>curl -u</code>.</p>
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><h3>Logins with roles</h3></div>
+        <div class="card-body"><p>The built-in first administrator can add accounts under <strong>Users</strong>: super administrators with the same powers, selected functions, server administrators, editors of selected server configurations, or view-only accounts — each optionally limited to chosen servers. Every API call is checked against that account's role and scope. Account management and backups stay with super administrators, and panel settings and the audit log need an unrestricted account. Optional audit logging records sign-ins, changes and refused permissions, and scripts keep using <code>curl -u</code>.</p></div>
       </article>
       <article class="card">
-        <div class="icon"><svg aria-hidden="true"><use href="#i-code"/></svg></div>
-        <h3>REST API and MCP</h3>
-        <p>Everything the UI does is an HTTP endpoint behind the same login, so provisioning and monitoring can be scripted instead of clicked. Agents can call the same operations as MCP tools at <code>POST /mcp</code>; every tool checks the signed-in account's permissions and server scope.</p>
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-code"/></svg></span><h3>REST API and MCP</h3></div>
+        <div class="card-body"><p>Everything the UI does is an HTTP endpoint behind the same login, so provisioning and monitoring can be scripted instead of clicked. Agents can call the same operations as MCP tools at <code>POST /mcp</code>; every tool checks the signed-in account's permissions and server scope.</p></div>
       </article>
       <article class="card">
-        <div class="icon"><svg aria-hidden="true"><use href="#i-server"/></svg></div>
-        <h3>Ready for a small fleet</h3>
-        <p>Run several panels and want one place to run them? Turn push on, give the installation your panel's HTTPS address and the token it issued, and it registers itself, reports its servers and clients every minute, and runs the commands you send back — so a box behind NAT is yours to change without publishing a port. One join key per box is enough for a batch: the installation enrols itself and the panel swaps it for a credential of its own, kept on the box's volume. Or turn the controller on and let a panel with the address and the token call in directly. Either way the token is a separate credential with a fixed scope: settings, the audit log and backups stay out of reach, and a central panel never needs the admin password. <a href="https://github.com/noelbennettz/amneziawg-controller">AmneziaWG Controller</a> is that panel.</p>
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-fleet"/></svg></span><h3>Ready for a small fleet</h3></div>
+        <div class="card-body"><p>Run several panels and want one place to run them? Turn push on, give the installation your panel's HTTPS address and the token it issued, and it registers itself, reports its servers and clients every minute, and runs the commands you send back — so a box behind NAT is yours to change without publishing a port. One join key per box is enough for a batch: the installation enrols itself and the panel swaps it for a credential of its own, kept on the box's volume. Or turn the controller on and let a panel with the address and the token call in directly. Either way the token is a separate credential with a fixed scope: settings, the audit log and backups stay out of reach, and a central panel never needs the admin password. <a href="https://github.com/noelbennettz/amneziawg-controller">AmneziaWG Controller</a> is that panel.</p></div>
       </article>
       <article class="card">
-        <div class="icon"><svg aria-hidden="true"><use href="#i-globe"/></svg></div>
-        <h3>IPv4 and IPv6</h3>
-        <p>The panel listens on both stacks, and every server also gets an IPv6 range. A client endpoint and its DNS list accept either family, and the built-in DNS proxy answers on both tunnel addresses.</p>
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-globe"/></svg></span><h3>IPv4 and IPv6</h3></div>
+        <div class="card-body"><p>The panel listens on both stacks, and every server also gets an IPv6 range. A client endpoint and its DNS list accept either family, and the built-in DNS proxy answers on both tunnel addresses.</p></div>
       </article>
       <article class="card">
-        <div class="icon"><svg aria-hidden="true"><use href="#i-gear"/></svg></div>
-        <h3>More in the sidebar</h3>
-        <p>One webhook, told when a client expires, runs out of traffic or a server stops by itself. An encrypted backup you can restore from, a <code>.zip</code> of every client to hand out, and a page that checks the tunnel, the firewall and the detected address — and says what to do about each.</p>
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-gear"/></svg></span><h3>More in the sidebar</h3></div>
+        <div class="card-body"><p>One webhook, told when a client expires, runs out of traffic or a server stops by itself. An encrypted backup you can restore from, a <code>.zip</code> of every client to hand out, and a page that checks the tunnel, the firewall and the detected address — and says what to do about each.</p></div>
       </article>
     </div>
   </div>
@@ -367,19 +355,16 @@ sysctl -w net.ipv4.ip_forward=1 \
     </div>
     <div class="grid">
       <article class="card">
-        <div class="icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></div>
-        <h3>The first run sets the password</h3>
-        <p>A fresh volume has no password: the panel serves one page and prints a <code>/setup?token=…</code> link that works once, for an hour. The page keeps the password's argon2id hash in <code>/etc/amnezia/admin.hash</code>, and the login name in <code>/etc/amnezia/admin.user</code> when it had to ask for one. That is the built-in super administrator; additional accounts are created under <strong>Users</strong> and stored as argon2id hashes in <code>/etc/amnezia/users.json</code> (mode <code>0600</code>), with a role, a permission list and an optional server scope. Editing or disabling an account ends its sessions immediately. <code>docker compose exec app api reset-password</code> replaces the built-in password, leaves a name behind if none was ever chosen, and also finishes a first run nobody completed. Failed sign-ins are limited per address, <code>WEB_UI_TOTP_SECRET</code> adds a second factor for every account, and changing the built-in password or the TOTP secret ends all sessions.</p>
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><h3>The first run sets the password</h3></div>
+        <div class="card-body"><p>A fresh volume has no password: the panel serves one page and prints a <code>/setup?token=…</code> link that works once, for an hour. The page keeps the password's argon2id hash in <code>/etc/amnezia/admin.hash</code>, and the login name in <code>/etc/amnezia/admin.user</code> when it had to ask for one. That is the built-in super administrator; additional accounts are created under <strong>Users</strong> and stored as argon2id hashes in <code>/etc/amnezia/users.json</code> (mode <code>0600</code>), with a role, a permission list and an optional server scope. Editing or disabling an account ends its sessions immediately. <code>docker compose exec app api reset-password</code> replaces the built-in password, leaves a name behind if none was ever chosen, and also finishes a first run nobody completed. Failed sign-ins are limited per address, <code>WEB_UI_TOTP_SECRET</code> adds a second factor for every account, and changing the built-in password or the TOTP secret ends all sessions.</p></div>
       </article>
       <article class="card">
-        <div class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
-        <h3>Least privilege</h3>
-        <p>The container is root inside its own network namespace, which is what creating the tunnel and writing iptables rules needs there. Outside that namespace it holds two grants only: <code>NET_ADMIN</code> and <code>/dev/net/tun</code>. It cannot load kernel modules (<code>SYS_MODULE</code> is not granted), and it sees the host's network only if you switch to host networking yourself.</p>
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Least privilege</h3></div>
+        <div class="card-body"><p>The container is root inside its own network namespace, which is what creating the tunnel and writing iptables rules needs there. Outside that namespace it holds two grants only: <code>NET_ADMIN</code> and <code>/dev/net/tun</code>. It cannot load kernel modules (<code>SYS_MODULE</code> is not granted), and it sees the host's network only if you switch to host networking yourself.</p></div>
       </article>
       <article class="card">
-        <div class="icon"><svg aria-hidden="true"><use href="#i-terminal"/></svg></div>
-        <h3>TLS, in the panel or in front</h3>
-        <p>The panel terminates TLS itself when asked: <code>WEB_UI_TLS_MODE=acme</code> obtains and renews a Let's Encrypt certificate over TLS-ALPN-01 on its own port, <code>WEB_UI_TLS_MODE=cert</code> serves a pair from disk and reloads it when the files change. Either way cookies are marked <code>Secure</code> and HSTS goes out. Prefer Caddy, nginx or Traefik? Leave the mode off and set <code>WEB_UI_SECURE_COOKIE=true</code>. <code>WEB_UI_AUDIT_LOG</code> writes one JSON line per login and change.</p>
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-terminal"/></svg></span><h3>TLS, in the panel or in front</h3></div>
+        <div class="card-body"><p>The panel terminates TLS itself when asked: <code>WEB_UI_TLS_MODE=acme</code> obtains and renews a Let's Encrypt certificate over TLS-ALPN-01 on its own port, <code>WEB_UI_TLS_MODE=cert</code> serves a pair from disk and reloads it when the files change. Either way cookies are marked <code>Secure</code> and HSTS goes out. Prefer Caddy, nginx or Traefik? Leave the mode off and set <code>WEB_UI_SECURE_COOKIE=true</code>. <code>WEB_UI_AUDIT_LOG</code> writes one JSON line per login and change.</p></div>
       </article>
     </div>
   </div>
@@ -487,7 +472,6 @@ sysctl -w net.ipv4.ip_forward=1 \
       <a href="https://github.com/noelbennettz/amneziawg-ui/pkgs/container/amneziawg-ui">Container</a>
       <a href="https://github.com/noelbennettz/amneziawg-ui/issues">Issues</a>
       <a href="https://github.com/noelbennettz/amneziawg-ui/blob/main/LICENSE">License</a>
-      <a href="assets/fonts/OFL.txt">Font licence (OFL)</a>
     </nav>
   </div>
 </footer>

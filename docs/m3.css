@@ -1,8 +1,8 @@
 /* m3.css — the shared Material 3 contract for every page on this domain.
 
    One system, five looks. The tokens below name the roles — colour, shape,
-   motion, type — and each page supplies its own seed colour, its own fonts and
-   one signature element.
+   motion, type — and each page supplies its own seed colour, its own type
+   stack and one signature element.
 
    Layout of the file: tokens and base rules sit inside @layer, so any rule a
    page writes (unlayered) always wins. The components at the bottom are

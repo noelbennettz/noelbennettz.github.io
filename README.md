@@ -22,9 +22,9 @@ and `docs/robots.txt` points crawlers at it.
 The pages share one design contract. `docs/m3.css` holds the Material 3
 roles (colour, shape, motion, type) and the shared top-bar controls, buttons
 and `.visually-hidden`; `docs/theme.js` boots the theme before the first paint.
-Each page seeds the roles in its own `style.css` and keeps its own fonts and one
-signature element, which is why the sites look related without looking the
-same. Run `python3 scripts/check-contrast.py` after changing a colour.
+Each page seeds the roles in its own `style.css` and keeps its own type stack
+and one signature element, which is why the sites look related without looking
+the same. Run `python3 scripts/check-contrast.py` after changing a colour.
 
 Before a pull request, run `python3 scripts/check-links.py`,
 `python3 scripts/gen-sitemap.py --check` and

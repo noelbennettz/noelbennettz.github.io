@@ -50,7 +50,7 @@ When changing a page's look, keep the rule of one system and five looks: pick
 shape steps from the shared scale instead of writing a new radius, use the
 8% hover / 12% pressed state convention, and keep at most one element that is
 unmistakably that page's own (iMail's app-blue palette and tonal cards,
-Hy2droid's hairline readouts, the AmneziaWG browser frame, Flow Notes’ editor sheet). Then run
+Hy2droid's hairline readouts, the AmneziaWG panel shell, Flow Notes’ editor sheet). Then run
 `check-contrast.py`, which reads the seeds straight out of each `style.css` and
 fails on a pair below 4.5:1 for text or 3:1 for a control edge.
 
