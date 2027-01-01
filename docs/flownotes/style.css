@@ -1,0 +1,273 @@
+/* Flow Notes — the fifth look on the shared M3 contract (m3.css).
+
+   Seed: ink on paper — the same neutral black and white the app ships with, so
+   the page reads like the editor it describes. Signature: an editor sheet with
+   a hairline file rail, monospace paths and a caret; no elevation anywhere,
+   rules instead of shadows, and generous white space. */
+
+/* Flow Notes — the notes page on the shared skeleton (m3.css).
+
+   Seed: ink on paper — the neutral scale the app ships with, for a page that
+   reads like the editor it describes. Signature: an editor sheet with a
+   hairline file rail and monospace paths; no elevation anywhere. */
+
+:root {
+  color-scheme: light;
+
+  --md-sys-color-primary: #1f2328;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-surface: #f7f8fa;
+  --md-sys-color-surface-container-low: #f1f3f6;
+  --md-sys-color-surface-container: #eaeef2;
+  --md-sys-color-surface-container-high: #e2e7ec;
+  --md-sys-color-on-surface: #16191d;
+  --md-sys-color-on-surface-variant: #56606b;
+  --md-sys-color-outline: #6b7682;
+  --md-sys-color-outline-variant: #d6dce4;
+
+  --ink: var(--md-sys-color-on-surface);
+  --muted: var(--md-sys-color-on-surface-variant);
+  --rule: var(--md-sys-color-outline-variant);
+  --sheet: #ffffff;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --md-sys-color-primary: #e6e6e6;
+  --md-sys-color-on-primary: #191919;
+  --md-sys-color-surface: #0f1216;
+  --md-sys-color-surface-container-low: #151a20;
+  --md-sys-color-surface-container: #1b2129;
+  --md-sys-color-surface-container-high: #232b34;
+  --md-sys-color-on-surface: #e8ecf0;
+  --md-sys-color-on-surface-variant: #a6b0bb;
+  --md-sys-color-outline: #7f8a96;
+  --md-sys-color-outline-variant: #2a323c;
+
+  --sheet: #151a20;
+}
+
+a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+a:hover { color: var(--md-sys-color-primary); }
+code, pre, kbd { font-family: var(--md-sys-font-mono); }
+
+/* The editor sheet: three chrome dots, a breadcrumb, then the screenshot. */
+
+.sheet {
+  border: 1px solid var(--rule);
+  border-radius: var(--md-sys-shape-lg);
+  background: var(--sheet);
+  overflow: hidden;
+}
+.sheet__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--md-sys-color-surface-container-low);
+}
+.sheet__bar span {
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: 50%;
+}
+.sheet__path {
+  margin-left: 8px;
+  color: var(--muted);
+  font-family: var(--md-sys-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+.sheet img { width: 100%; height: auto; }
+.only-dark { display: none; }
+:root[data-theme="dark"] .only-dark { display: block; }
+:root[data-theme="dark"] .only-light { display: none; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1px;
+  border: 1px solid var(--rule);
+  border-radius: var(--md-sys-shape-lg);
+  background: var(--rule);
+  overflow: hidden;
+}
+.card {
+  padding: 24px;
+  background: var(--md-sys-color-surface);
+}
+/* Six feature cards: three per row above this width, so the grid never shows an empty cell. */
+@media (min-width: 1100px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+.card h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.card .icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 14px;
+  border: 1px solid var(--rule);
+  border-radius: var(--md-sys-shape-md);
+  color: var(--ink);
+}
+.card .icon svg { width: 18px; height: 18px; }
+
+/* Screenshots */
+
+.shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 20px;
+}
+/* The phone shot keeps its own width so the two 16:10 desktop shots set the row height. */
+.shots { align-items: start; }
+.shots .shot:last-child { max-width: 15rem; }
+.shot { margin: 0; }
+.shot img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--md-sys-shape-md);
+  background: var(--sheet);
+}
+.shot figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-family: var(--md-sys-font-mono);
+  font-size: var(--md-sys-type-label-sm-size);
+  letter-spacing: 0.04em;
+}
+
+/* Deploy steps */
+
+.steps { display: grid; gap: 34px; }
+.step { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 20px; }
+.step__num {
+  padding-top: 4px;
+  color: var(--muted);
+  font-family: var(--md-sys-font-mono);
+  font-size: var(--md-sys-type-label-sm-size);
+  letter-spacing: 0.1em;
+}
+.step h3 { margin: 0 0 6px; font-size: 1.02rem; font-weight: 650; }
+.step p { margin: 0 0 12px; color: var(--muted); font-size: 0.94rem; }
+
+.copy-wrap { position: relative; }
+.copy-wrap pre {
+  margin: 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--md-sys-shape-md);
+  background: var(--md-sys-color-surface-container);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+.copy {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  padding: 4px 10px;
+  border: 1px solid var(--rule);
+  border-radius: var(--md-sys-shape-full);
+  background: var(--md-sys-color-surface);
+  color: var(--muted);
+  font-family: var(--md-sys-font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.copy:hover { border-color: var(--ink); color: var(--ink); }
+.copy.ok { border-color: var(--ink); color: var(--ink); }
+
+.note {
+  margin: 26px 0 0;
+  padding: 16px 18px;
+  border-inline-start: 2px solid var(--ink);
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.note strong { color: var(--ink); }
+
+.checks { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.checks li {
+  position: relative;
+  padding-inline-start: 22px;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+.checks li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.62em;
+  width: 8px;
+  height: 1px;
+  background: var(--ink);
+}
+.checks strong { color: var(--ink); }
+
+
+/* Specs */
+
+.specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1px;
+  margin: 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--md-sys-shape-lg);
+  background: var(--rule);
+  overflow: hidden;
+}
+.specs > div { padding: 16px 20px; background: var(--md-sys-color-surface); }
+.specs dt {
+  color: var(--muted);
+  font-family: var(--md-sys-font-mono);
+  font-size: var(--md-sys-type-label-sm-size);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.specs dd { margin: 4px 0 0; font-size: 0.94rem; }
+.specs dd.mono { font-family: var(--md-sys-font-mono); font-size: 0.84rem; }
+/* Eight spec rows, four per line at this width: no empty cell in the grid. */
+@media (min-width: 1100px) {
+  .specs { grid-template-columns: repeat(4, 1fr); }
+}
+/* Long explanations read as a list, not as a table. */
+.specs--list { grid-template-columns: 1fr; }
+.specs--list > div { padding: 18px 22px; }
+.specs--list dt { margin-bottom: 2px; }
+
+/* FAQ */
+
+.faq { border-top: 1px solid var(--rule); }
+.faq details { border-bottom: 1px solid var(--rule); }
+.faq summary {
+  padding: 16px 0;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before {
+  content: "+";
+  margin-inline-end: 10px;
+  color: var(--muted);
+  font-family: var(--md-sys-font-mono);
+}
+.faq details[open] summary::before { content: "\2212"; }
+.faq details p { margin: 0 0 18px; color: var(--muted); font-size: 0.94rem; }

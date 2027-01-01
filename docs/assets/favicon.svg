@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#141311" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="noelbennettz">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      svg { stroke: #ece9e1; }
+    }
+  </style>
+  <path d="M16 30 9 18l16-9 7 12"/>
+  <path d="M32 21l7-12 16 9-7 12"/>
+  <path d="M16 30 32 21l16 9-16 9Z"/>
+  <path d="M16 30v15l16 9 16-9V30"/>
+</svg>

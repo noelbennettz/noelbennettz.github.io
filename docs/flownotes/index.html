@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow Notes — self-hosted Markdown notes in Docker</title>
+<meta name="description" content="Self-hosted Markdown notes in one Docker container, with a browser editor, search, separate accounts, trash and export. Every note is a plain file on disk.">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://noelbennettz.github.io/flownotes/">
+<link rel="alternate" hreflang="en" href="https://noelbennettz.github.io/flownotes/">
+<link rel="alternate" hreflang="ru" href="https://noelbennettz.github.io/ru/flownotes/">
+<link rel="alternate" hreflang="zh-Hant" href="https://noelbennettz.github.io/zh-hant/flownotes/">
+<link rel="alternate" hreflang="x-default" href="https://noelbennettz.github.io/flownotes/">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<script src="../theme.js"></script>
+<script src="../lang.js" defer></script>
+<link rel="stylesheet" href="../m3.css">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="noelbennettz">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Flow Notes — self-hosted Markdown notes in Docker">
+<meta property="og:description" content="Self-hosted Markdown notes in one Docker container, with a browser editor, search, separate accounts, trash and export. Every note is a plain file on disk.">
+<meta property="og:url" content="https://noelbennettz.github.io/flownotes/">
+<meta property="og:image" content="https://noelbennettz.github.io/flownotes/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Flow Notes — self-hosted Markdown notes in Docker">
+<meta name="twitter:description" content="Self-hosted Markdown notes in one Docker container, with a browser editor, search, separate accounts, trash and export. Every note is a plain file on disk.">
+<meta name="twitter:image" content="https://noelbennettz.github.io/flownotes/assets/og.png">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="visually-hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.4"/><path d="m16 16 4.2 4.2"/></symbol>
+  <symbol id="i-command" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.2 2.7-5.5 6-5.5s6 2.3 6 5.5"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17 14.8c2.4.5 4 2.4 4 5.2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.4 2.4 3.7 5.4 3.7 8.6S14.4 18.2 12 20.6c-2.4-2.4-3.7-5.4-3.7-8.6S9.6 5.8 12 3.4Z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 30 9 18l16-9 7 12"/>
+        <path d="M32 21l7-12 16 9-7 12"/>
+        <path d="M16 30 32 21l16 9-16 9Z"/>
+        <path d="M16 30v15l16 9 16-9V30"/>
+      </svg>
+      <span class="brand-name">noelbennettz</span>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <span class="brand-page">Flow Notes</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-sm" href="#features">Features</a>
+      <a class="hide-sm" href="#screens">Screenshots</a>
+      <a class="hide-sm" href="#deploy">Deploy</a>
+      <a class="hide-sm" href="#operators">Operators</a>
+      <a class="nav-github" href="https://github.com/noelbennettz/flownotes" target="_blank" rel="noopener">GitHub ↗</a>
+      <details class="lang-menu">
+        <summary aria-label="Language: English">
+          <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>
+          <span class="lang-code" lang="en">EN</span>
+          <svg class="lang-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <nav class="lang-list" aria-label="Language">
+          <a href="/flownotes/" hreflang="en" lang="en" aria-current="page">English</a>
+          <a href="/ru/flownotes/" hreflang="ru" lang="ru">Русский</a>
+          <a href="/zh-hant/flownotes/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+        </nav>
+      </details>
+      <button class="theme-toggle" type="button" aria-pressed="false">Dark</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="container">
+    <div>
+      <p class="eyebrow"><span class="dot"></span>Self-hosted · Docker · MIT</p>
+      <h1>Plain Markdown notes<br><span class="accent">on your own server.</span></h1>
+      <p class="lede">
+        Flow Notes is a self-hosted Markdown note server that runs in one Docker
+        container on your own machine or server. Every note is a
+        Markdown file in a directory that can be opened, copied or backed up like any other file,
+        and notes are edited in a browser from anywhere on your network. Nothing is loaded from the
+        internet: no CDN, no web fonts, no remote icons.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#deploy">Deploy</a>
+        <a class="btn" href="https://github.com/noelbennettz/flownotes" target="_blank" rel="noopener">Source on GitHub ↗</a>
+      </div>
+      <div class="pills">
+        <span class="pill">MIT</span>
+        <span class="pill">Seven languages</span>
+        <span class="pill">Search built in</span>
+        <span class="pill">Multi-user</span>
+        <span class="pill">No external requests</span>
+      </div>
+    </div>
+    <div class="sheet">
+      <div class="sheet__bar" aria-hidden="true">
+        <span></span><span></span><span></span>
+        <div class="sheet__path">data/notes/admin/Work/2026/Project plan.md</div>
+      </div>
+      <img class="only-light" src="assets/main-light.png" width="1440" height="900" alt="Flow Notes with the sidebar and outline open: folders in the tree, headings, a task list and a SQL code block in the editor">
+      <img class="only-dark" src="assets/main-dark.png" width="1440" height="900" alt="The same note and open outline in the dark theme">
+    </div>
+  </div>
+</section>
+
+
+<section id="features">
+  <div class="container">
+    <div class="section-head">
+      <h2>What it does</h2>
+      <p>Core functions, served from your host.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-file"/></svg></div>
+        <h3>Plain Markdown files</h3>
+        <p>One Markdown file per note, one folder per sidebar folder. Files can be opened in any editor, synced with any tool, or copied anywhere. A file changed outside the app shows up in the browser within seconds.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-search"/></svg></div>
+        <h3>Search</h3>
+        <p>Search titles and text, with matching words highlighted in the result. Chinese, Japanese and Korean text is matched by substring, so a short fragment is enough.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-command"/></svg></div>
+        <h3>Markdown editor</h3>
+        <p>Headings, lists, tables, quotes and code blocks, with Markdown underneath the whole time. The heading outline sits behind the button left of the note name; links to another note open in place, rendered blue when the note exists and red when it is missing. Type <code>/</code> for the command menu, or paste a screenshot to upload and insert it. Edits save automatically.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-users"/></svg></div>
+        <h3>Separate accounts</h3>
+        <p>Each account has its own notes and images and sees nothing of the others. An administrator creates accounts and can reset a password, limit storage or end a session, without reading anyone's notes.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-save"/></svg></div>
+        <h3>Trash and export</h3>
+        <p>A deleted note goes to the trash for a set number of days, and the notification offers an undo. The account's notes can be exported at any time as a ZIP of Markdown files.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-globe"/></svg></div>
+        <h3>Offline operation</h3>
+        <p>The page, the editor, the icons and the fonts are served from your server. Seven interface languages, including Arabic with a full right-to-left layout, plus light, dark and system themes and six accent colours.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="container">
+    <div class="section-head">
+      <h2>Screenshots</h2>
+      <p>Taken from a running instance with a demo account.</p>
+    </div>
+    <div class="shots">
+      <figure class="shot">
+        <img src="assets/main-dark.png" width="1440" height="900" alt="Dark theme: sidebar with Personal and Work folders, open outline, and a note with a task list and a SQL snippet" loading="lazy">
+        <figcaption>Dark theme, outline open, same note</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/settings-light.png" width="1440" height="900" alt="Settings page: account and password, appearance with theme, language and accent colour" loading="lazy">
+        <figcaption>Settings: account, appearance, accent colour</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/mobile-light.png" width="390" height="844" alt="Phone-sized layout: a hamburger button, an outline toggle, a breadcrumb and the editor canvas" loading="lazy">
+        <figcaption>390 px wide, drawer closed</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+<section id="deploy">
+  <div class="container">
+    <div class="section-head">
+      <h2>Deploy</h2>
+      <p>Docker with Compose, one port and one directory. No external database, no mail server, no certificate to install.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step__num">01</div>
+        <div>
+          <h3>Start the container</h3>
+          <p>Build from source, or pull the published image in step 2. Docker creates <code>./data</code> if missing, and the entrypoint gives it to your user id, so the Markdown files belong to that user.</p>
+          <div class="copy-wrap">
+            <button class="copy" type="button" data-copy>Copy</button>
+            <pre><code>git clone https://github.com/noelbennettz/flownotes.git
+cd flownotes
+mkdir -p data
+docker compose up -d --build
+docker compose ps</code></pre>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step__num">02</div>
+        <div>
+          <h3>Or pull the published image</h3>
+          <p>The package is public, so <code>docker pull</code> needs no login, and the repository's Compose file keeps the same volume and port.</p>
+          <div class="copy-wrap">
+            <button class="copy" type="button" data-copy>Copy</button>
+            <pre><code>docker compose -f docker-compose.ghcr.yml up -d
+docker compose -f docker-compose.ghcr.yml logs -f flownotes</code></pre>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step__num">03</div>
+        <div>
+          <h3>Create the administrator</h3>
+          <p>Open <code>http://your-server:8000/</code>. With no accounts yet, the service sends you to <code>/setup</code>; the account you create there is the first administrator, and everyone else is added from Settings. <code>docker compose ps</code> should read <code>healthy</code> within seconds, and <code>/healthz</code> answers <code>{"ok": true}</code> without a login.</p>
+        </div>
+      </div>
+    </div>
+    <p class="note">
+      <strong>Rootless Docker:</strong> the container user is 1000 by default, which maps to a
+      sub-uid and cannot write a <code>./data</code> owned by you. Put <code>FLOWNOTES_UID=0</code>
+      and <code>FLOWNOTES_GID=0</code> in <code>.env</code> so the container writes files as your own
+      user; on a normal rootful install, leave the defaults.
+    </p>
+  </div>
+</section>
+
+<section id="operators">
+  <div class="container">
+    <div class="section-head">
+      <h2>For operators</h2>
+      <p>Runtime, data layout, and configuration for a reverse proxy.</p>
+    </div>
+    <dl class="specs specs--list">
+      <div><dt>Process</dt><dd>One Python process on port 8000, serving the API and the static client. The login throttle, tree cache and background index sync live in memory, so a second process refuses to start unless <code>FLOWNOTES_ALLOW_MULTI=1</code> is set.</dd></div>
+      <div><dt>Data</dt><dd><code>data/notes/&lt;account&gt;/</code> in Markdown, <code>data/uploads/&lt;account&gt;/</code> for images, <code>index.db</code> for accounts and the search index, <code>settings.json</code> for server settings, <code>.session-secret</code> for the cookie key, and the trash. Everything is under the one bind mount.</dd></div>
+      <div><dt>Backups</dt><dd>Stop the container and copy <code>data/</code>. Note writes are atomic, so <code>data/notes/</code> can also be copied live; a copy taken during an upload can hold that one partial image.</dd></div>
+      <div><dt>Accounts</dt><dd>Whoever creates the first administrator also claims notes and images left in the single-user layout. Set <code>FLOWNOTES_SETUP_TOKEN</code> beforehand if the port is reachable by others.</dd></div>
+      <div><dt>Access</dt><dd>Plain HTTP: the session cookie is <code>HttpOnly</code> and <code>SameSite=Lax</code> but not <code>Secure</code>, so a LAN address works. Terminate TLS in front and set <code>FLOWNOTES_TRUSTED_PROXIES</code> to the proxy's address; otherwise every request appears to come from the proxy and the login limit counts them together.</dd></div>
+      <div><dt>Storage</dt><dd><code>FLOWNOTES_UPLOAD_QUOTA_MB</code> caps each account's images; uploads over the cap are refused and leave no file behind. <code>python -m app.cli gc-uploads --apply</code> removes images that no note refers to any more.</dd></div>
+      <div><dt>Index</dt><dd>The search index is derived from the files and rebuilt by <code>POST /api/resync</code> or by deleting <code>index.db</code>. That database also holds the accounts, so export the notes before you delete it.</dd></div>
+      <div><dt>Upgrades</dt><dd>Pull or rebuild the image and restart; notes and images are untouched. A schema change writes <code>data/accounts-backup.json</code> first, so keep a copy of <code>data/</code> anyway.</dd></div>
+      <div><dt>Removal</dt><dd><code>./data</code> is a bind mount, so <code>docker compose down -v</code> does not touch it. Removing the deployment means deleting the container, the image, that directory and any proxy configuration you added. The repository's DOCS.md lists what each command deletes.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="container">
+    <div class="section-head">
+      <h2>Limits</h2>
+      <p>What the service does not do, and the limits on each feature.</p>
+    </div>
+    <ul class="checks">
+      <li><strong>Single process and in-memory throttle.</strong> Failed sign-ins are counted in memory: ten per address and account in five minutes, thirty per address. A restart clears the count, and a second process refuses to start unless <code>FLOWNOTES_ALLOW_MULTI=1</code>.</li>
+      <li><strong>Multi-device editing, not live typing.</strong> Several devices on one account can keep the same note open: a visible tab checks for note and sidebar changes every few seconds. Saves merge edits in different places, and a conflicting block character by character; only an overlap on the same characters keeps the stored text and saves the other as a <code>(conflict …)</code> copy. There is no character-by-character streaming, presence or cursor sharing.</li>
+      <li><strong>Administrator access.</strong> An administrator cannot open another account's notes. A lost note is recovered from the filesystem or a backup.</li>
+      <li><strong>Image access.</strong> <code>/uploads</code> is not public: an image is served to its owner or an administrator. Images left over from the single-user layout have no owner folder, so only administrators can read them.</li>
+    </ul>
+    <p class="note">
+      <strong>There is no HTTPS.</strong> The app listens on plain HTTP, and the image carries no
+      certificate, no ACME client and no HSTS header. Put it behind a TLS proxy before exposing it to
+      the internet; keeping the published port on the LAN is the other option.
+    </p>
+  </div>
+</section>
+
+
+<section id="specs">
+  <div class="container">
+    <div class="section-head">
+      <h2>Technical details</h2>
+      <p>Fixed values for the deployment.</p>
+    </div>
+    <dl class="specs">
+      <div><dt>Image</dt><dd class="mono">ghcr.io/noelbennettz/flownotes</dd></div>
+      <div><dt>Platforms</dt><dd>linux/amd64, linux/arm64</dd></div>
+      <div><dt>Port</dt><dd>8000</dd></div>
+      <div><dt>State</dt><dd><code>./data</code> bind mount: notes, uploads, index.db, settings.json, <code>.session-secret</code>, trash</dd></div>
+      <div><dt>Stack</dt><dd>Python 3.11 or newer, FastAPI, SQLite FTS5, a vanilla JavaScript client, Tiptap for the editor</dd></div>
+      <div><dt>Unsaved work</dt><dd>600 ms autosave, plus a copy of the last unsaved text in the browser until the server has it</dd></div>
+      <div><dt>Languages</dt><dd>7: English, Arabic, Spanish, French, Russian, Simplified Chinese and Traditional Chinese</dd></div>
+      <div><dt>Licence</dt><dd>MIT</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <h2>Questions</h2>
+      <p>Common questions about configuration and operation.</p>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Where are notes stored?</summary>
+        <p>In <code>data/notes/&lt;account&gt;/</code>: one <code>.md</code> file per note, real folders for folders. <code>data/index.db</code> holds the accounts and the search index; the search tables are rebuilt from the files, the account rows are not, so copy the database before deleting it. The Markdown files are the only copy of the note content.</p>
+      </details>
+      <details>
+        <summary>Can files be edited outside the app while the web UI is in use?</summary>
+        <p>Yes. For accounts used in the last minute, a background task compares the disk with the index every two seconds; after that a search syncs the index itself when the last walk is more than two seconds old. Either way an external edit appears without a restart. If a file changes while the same note is open in the browser, a visible tab notices it within a few seconds: a clean editor loads the new text, and a save merges the two versions as described under <a href="#limits">Limits</a>.</p>
+      </details>
+      <details>
+        <summary>Does it work without internet access?</summary>
+        <p>The page, the stylesheet, the editor bundle and every icon come from your own server, and the Content-Security-Policy allows this origin only. Nothing is fetched from a CDN, a font service or an icon host.</p>
+      </details>
+      <details>
+        <summary>How is the administrator password reset?</summary>
+        <p>On the server: <code>python -m app.cli passwd admin</code>, or <code>docker compose exec -it flownotes python -m app.cli passwd admin</code>. It writes the database directly, so no restart is needed and existing sessions for that account end.</p>
+      </details>
+      <details>
+        <summary>How do I back up or move the instance?</summary>
+        <p>Copy <code>data/</code> (notes, uploads, <code>index.db</code> and <code>.session-secret</code>) and start the container on the new host with the same directory. Keeping the session secret keeps everyone signed in; dropping it only signs them out.</p>
+      </details>
+      <details>
+        <summary>How do I put a reverse proxy in front?</summary>
+        <p>With Caddy it is two lines: <code>notes.example.com { reverse_proxy 127.0.0.1:8000 }</code>. With nginx, <code>proxy_pass http://127.0.0.1:8000;</code> plus <code>proxy_set_header Host $host;</code>, and raise <code>client_max_body_size</code> to at least 21m so 20 MB image uploads are not rejected. No WebSocket upgrade is needed. Set <code>FLOWNOTES_TRUSTED_PROXIES</code> to the proxy's address so the login limit sees real clients, and bind the published port to <code>127.0.0.1</code> to keep plain HTTP off the network.</p>
+      </details>
+      <details>
+        <summary>Why is it MIT-licensed?</summary>
+        <p>Flow Notes uses the MIT licence so it can be used, modified and redistributed. The licence requires the copyright and permission notice to be included in copies.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="fine"><strong>Flow Notes</strong> is a self-hosted Markdown note server, licensed MIT.
+      Self-hosted Docker tools: <a href="https://noelbennettz.github.io/amneziawg-ui/">AmneziaWG Web UI</a> and
+      <a href="https://noelbennettz.github.io/imail/">iMail</a>.</p>
+    <nav aria-label="Footer">
+      <a href="https://github.com/noelbennettz/flownotes">Source</a>
+      <a href="https://github.com/noelbennettz/flownotes/blob/master/README.md">Docs</a>
+      <a href="https://github.com/noelbennettz/flownotes/pkgs/container/flownotes">Container</a>
+      <a href="https://github.com/noelbennettz/flownotes/blob/master/LICENSE">Licence</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Flow Notes",
+  "description": "Self-hosted Markdown notes in one Docker container, with a browser editor, search, separate accounts, trash and export. Every note is a plain file on disk.",
+  "operatingSystem": "Linux (Docker)",
+  "applicationCategory": "ProductivityApplication",
+  "url": "https://noelbennettz.github.io/flownotes/",
+  "license": "https://opensource.org/license/mit",
+  "codeRepository": "https://github.com/noelbennettz/flownotes"
+}
+</script>
+</body>
+</html>

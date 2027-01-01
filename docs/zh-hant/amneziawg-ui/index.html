@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AmneziaWG Web UI — Docker 自架 AmneziaWG VPN 面板</title>
+<meta name="description" content="以單一 Docker 映像執行的自架 AmneziaWG 3.1 VPN 管理面板：伺服器、用戶端、QR 與 vpn:// 連結、即時流量、匯入既有伺服器與內建 TLS。">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://noelbennettz.github.io/zh-hant/amneziawg-ui/">
+<link rel="alternate" hreflang="en" href="https://noelbennettz.github.io/amneziawg-ui/">
+<link rel="alternate" hreflang="ru" href="https://noelbennettz.github.io/ru/amneziawg-ui/">
+<link rel="alternate" hreflang="zh-Hant" href="https://noelbennettz.github.io/zh-hant/amneziawg-ui/">
+<link rel="alternate" hreflang="x-default" href="https://noelbennettz.github.io/amneziawg-ui/">
+<link rel="icon" href="../../amneziawg-ui/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../amneziawg-ui/assets/icon.png">
+<script src="../../theme.js"></script>
+<script src="../../lang.js" defer></script>
+<link rel="stylesheet" href="../../m3.css">
+<link rel="stylesheet" href="../../amneziawg-ui/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="noelbennettz">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:title" content="AmneziaWG Web UI — Docker 自架 AmneziaWG VPN 面板">
+<meta property="og:description" content="以單一 Docker 映像執行的自架 AmneziaWG 3.1 VPN 管理面板：伺服器、用戶端、QR 與 vpn:// 連結、即時流量、匯入既有伺服器與內建 TLS。">
+<meta property="og:url" content="https://noelbennettz.github.io/zh-hant/amneziawg-ui/">
+<meta property="og:image" content="https://noelbennettz.github.io/amneziawg-ui/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AmneziaWG Web UI — Docker 自架 AmneziaWG VPN 面板">
+<meta name="twitter:description" content="以單一 Docker 映像執行的自架 AmneziaWG 3.1 VPN 管理面板：伺服器、用戶端、QR 與 vpn:// 連結、即時流量、匯入既有伺服器與內建 TLS。">
+<meta name="twitter:image" content="https://noelbennettz.github.io/amneziawg-ui/assets/og.png">
+<script src="../../amneziawg-ui/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳至主要內容</a>
+
+<svg class="visually-hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+  <symbol id="i-import" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10m0 0-4-4m4 4 4-4"/><path d="M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.2 2.7-5.5 6-5.5s6 2.3 6 5.5"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17 14.8c2.4.5 4 2.4 4 5.2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-5 3 3 4-6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 4l-4 16"/></symbol>
+  <symbol id="i-fleet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1.5"/><rect x="3" y="16" width="6" height="5" rx="1.5"/><rect x="15" y="16" width="6" height="5" rx="1.5"/><path d="M12 8v4M12 12H6v4m6-4h6v4"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 30 9 18l16-9 7 12"/>
+        <path d="M32 21l7-12 16 9-7 12"/>
+        <path d="M16 30 32 21l16 9-16 9Z"/>
+        <path d="M16 30v15l16 9 16-9V30"/>
+      </svg>
+      <span class="brand-name">noelbennettz</span>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <span class="brand-page">AmneziaWG Web UI</span>
+    </a>
+    <nav class="nav" aria-label="主要導覽">
+      <a class="hide-sm" href="#features">功能</a>
+      <a class="hide-sm" href="#requirements">需求</a>
+      <a class="hide-sm" href="#deploy">安裝</a>
+      <a class="nav-github" href="https://github.com/noelbennettz/amneziawg-ui" target="_blank" rel="noopener">GitHub ↗</a>
+      <details class="lang-menu">
+        <summary aria-label="語言：繁體中文">
+          <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>
+          <span class="lang-code" lang="zh-Hant">繁中</span>
+          <svg class="lang-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <nav class="lang-list" aria-label="語言">
+          <a href="/amneziawg-ui/" hreflang="en" lang="en">English</a>
+          <a href="/ru/amneziawg-ui/" hreflang="ru" lang="ru">Русский</a>
+          <a href="/zh-hant/amneziawg-ui/" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a>
+        </nav>
+      </details>
+      <button class="theme-toggle" type="button" aria-pressed="false">深色</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="container">
+    <div>
+      <p class="eyebrow"><span class="dot"></span>AmneziaWG 3.1 · Docker · AGPL-3.0</p>
+      <h1>AmneziaWG VPN，<br><span class="accent">用瀏覽器管理。</span></h1>
+      <p class="lede">
+        AmneziaWG Web UI 是自架的 Docker 面板，負責執行 VPN 伺服器並讓你從
+        瀏覽器管理。AmneziaWG 是將流量偽裝起來的 WireGuard，因此會過濾 VPN
+        的網路也能放行。建立伺服器、新增使用者，並將 <code>.conf</code> 檔、
+        QR 碼或 <code>vpn://</code> 連結傳給每個人；流量與握手會即時顯示。
+        已在別處運作的伺服器，可貼上其 <code>.conf</code> 搬移過來，已連線的
+        裝置不需重新設定。
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#deploy">安裝</a>
+        <a class="btn" href="https://github.com/noelbennettz/amneziawg-ui" target="_blank" rel="noopener">GitHub 原始碼 ↗</a>
+      </div>
+      <div class="pills">
+        <span class="pill">AmneziaWG 3.1</span>
+        <span class="pill">IPv4 + IPv6</span>
+        <span class="pill">6 種介面語言</span>
+        <span class="pill">amd64 + arm64</span>
+      </div>
+    </div>
+    <div class="hero-shot">
+      <img src="../../amneziawg-ui/assets/dashboard.png" width="1380" height="874" alt="AmneziaWG Web UI：側邊欄包含 Overview、Servers、Clients、Users 與設定頁面；總覽顯示四項數據——執行中的伺服器、用戶端、需要注意的用戶端，以及新設定連線的公開位址——下方是流量圖表">
+    </div>
+  </div>
+</section>
+
+
+<section id="features">
+  <div class="container">
+    <div class="section-head">
+      <h2>面板功能</h2>
+      <p>在單一瀏覽器分頁中管理 AmneziaWG 的伺服器、用戶端、匯出與流量。</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-box"/></svg></span><h3>單一容器</h3></div>
+        <div class="card-body"><p>一個約 14 MB 的映像。旁邊不需要另跑網頁伺服器、程序監控器或資料庫。</p></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><h3>預設啟用 AmneziaWG 3.1</h3></div>
+        <div class="card-body"><p>不必選擇精簡模式：標頭保護、隨機尾端、停用 cookie、垃圾封包與填充都會為每個伺服器產生，並複製到每份用戶端設定。背後的協定版本已鎖定在映像中。</p></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-server"/></svg></span><h3>同一主機多個伺服器</h3></div>
+        <div class="card-body"><p>每個伺服器有自己的連接埠、位址範圍、MTU、DNS 與混淆設定。可在面板中編輯，重新啟動後仍保留。用戶端預設使用伺服器本身作為 DNS，因此不必從每個網路都能連到公用解析器。</p></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-import"/></svg></span><h3>匯入既有伺服器</h3></div>
+        <div class="card-body"><p>貼上其他安裝的伺服器 <code>.conf</code>，它就會成為這裡的伺服器，保留相同私密金鑰、位址、連接埠與混淆參數；每個 <code>[Peer]</code> 都成為一個用戶端。手機與筆電上既有的設定會繼續運作，因為參數是複製而非重新產生。</p></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-users"/></svg></span><h3>用戶端限額</h3></div>
+        <div class="card-body"><p>新增、編輯、暫停或排程用戶端，並為每個用戶端設定流量額度、到期時間或兩者；達到任一條件時面板會暫停該用戶端。每列顯示剩餘量；清單可篩選與排序，需要注意的用戶端會排在前面。</p></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><h3>即時流量</h3></div>
+        <div class="card-body"><p>最近五分鐘的流量、每個用戶端相對於額度的用量、每個對等端的最後握手，以及所有伺服器的狀態，面板開啟期間會自動更新。</p></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><h3>具角色的登入</h3></div>
+        <div class="card-body"><p>內建的第一位管理員可在 <strong>Users</strong> 新增帳號：擁有相同權限的超級管理員、選定功能、伺服器管理員、選定伺服器設定的編輯者，或唯讀帳號，各自可選擇限制於指定伺服器。每次 API 呼叫都會依該帳號的角色與範圍檢查。帳號管理與備份限超級管理員，面板設定與稽核日誌則需要無限制帳號。選用的稽核日誌會記錄登入、變更與被拒絕的權限，腳本仍可使用 <code>curl -u</code>。</p></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-code"/></svg></span><h3>REST API 與 MCP</h3></div>
+        <div class="card-body"><p>介面能做的事都是同一登入後方的 HTTP 端點，因此可用腳本佈建與監控。代理程式可以透過 <code>POST /mcp</code> 以 MCP 工具呼叫相同操作；每個工具都會檢查登入帳號的權限與伺服器範圍。</p></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-fleet"/></svg></span><h3>適合小型機群</h3></div>
+        <div class="card-body"><p>若要用同一個地方管理多個面板：開啟 push，並給安裝實例面板的 HTTPS 位址與它發出的權杖。它會自行註冊、每分鐘回報伺服器與用戶端，並執行傳回的指令，因此 NAT 後方的機器不必開放連接埠也能變更。每台機器一個 join key 就足夠批次處理：安裝實例自行註冊，面板會把 join key 換成儲存在該機器磁碟區上的憑證。或者開啟控制器，讓面板直接以位址與權杖呼叫。無論哪種方式，權杖都是固定範圍的獨立憑證：設定、稽核日誌與備份仍無法存取，中央面板也不需要管理員密碼。<a href="https://github.com/noelbennettz/amneziawg-controller">AmneziaWG Controller</a> 就是這樣的面板。</p></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-globe"/></svg></span><h3>IPv4 與 IPv6</h3></div>
+        <div class="card-body"><p>面板同時監聽兩種堆疊，每個伺服器也會取得 IPv6 範圍。用戶端端點與其 DNS 清單接受任一種位址族，內建 DNS 代理會在兩個通道位址上回應。</p></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-gear"/></svg></span><h3>側邊欄還有</h3></div>
+        <div class="card-body"><p>一個 webhook，於用戶端到期、用完流量額度或伺服器自行停止時呼叫。可還原的加密備份、包含所有用戶端的 <code>.zip</code> 供分發，以及檢查通道、防火牆與偵測到的位址並說明各項處理方式的頁面。</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="requirements">
+  <div class="container">
+    <div class="section-head">
+      <h2>需求</h2>
+      <p>具備 Docker 與 Compose 的 Linux 主機。</p>
+    </div>
+    <div class="split">
+      <ul class="checks">
+        <li><strong>Docker Engine 與 Compose。</strong> Compose 檔使用 <code>env_file.required</code> 與 <code>!reset</code>，因此 Compose 必須支援兩者。</li>
+        <li><strong><code>/dev/net/tun</code> 與 <code>NET_ADMIN</code>。</strong> <code>amneziawg-go</code> 在使用者空間執行，因此不需載入核心模組，也不需授予 <code>SYS_MODULE</code>。</li>
+        <li><strong>公用的 IPv4 位址。</strong> 每個伺服器的 IPv6 為選用；下一節說明橋接網路做不到的事。</li>
+        <li><strong>兩個主機連接埠。</strong> <code>54845/tcp</code> 給面板，每個伺服器一個 UDP 連接埠，預設 <code>54844/udp</code>。每個伺服器保留自己的連接埠：若打算執行多個，請發布範圍（<code>54844-54864:54844-54864/udp</code>），因為主機未發布的連接埠無法連線。建立表單會在所用連接埠不是已發布的預設值時提示。</li>
+      </ul>
+      <div>
+        <div class="copy-wrap">
+          <button class="copy" type="button" data-copy>複製</button>
+          <pre><code>docker --version
+docker compose version
+ls -l /dev/net/tun</code></pre>
+        </div>
+      </div>
+    </div>
+    <p class="note">
+      <strong>狀態是一個磁碟區。</strong> 伺服器、用戶端設定、
+      <code>web_config.json</code>、內建管理員憑證（<code>admin.hash</code>，若選擇了登入名稱則另有 <code>admin.user</code>）
+      與其他帳號（<code>users.json</code>）都位於 <code>/etc/amnezia</code>。
+      備份該磁碟區，面板就能原樣搬到另一台主機。
+    </p>
+  </div>
+</section>
+
+
+<section id="deploy">
+  <div class="container">
+    <div class="section-head">
+      <h2>安裝</h2>
+      <p>具備 Docker 與 Compose 的 Linux 主機。面板會位於連接埠 54845。</p>
+    </div>
+    <p class="note">
+      <strong>第一次啟動沒有密碼：它會印出一次性連結。</strong>
+      日誌會出現 <code>/setup?token=…</code> 這一行，在該處設定憑證前其他頁面都不會開啟：
+      密碼至少 12 個字元，若 <code>WEB_UI_USER</code> 未指定名稱也會要求登入名稱。
+      頁面會把密碼的 argon2id 雜湊存到 <code>/etc/amnezia/admin.hash</code>，若有詢問名稱則存到
+      <code>/etc/amnezia/admin.user</code>。這是內建的第一位超級管理員；其他帳號在登入後於
+      <strong>Users</strong> 建立，存於 <code>/etc/amnezia/users.json</code>。連結只能用一次，並在印出後
+      一小時過期；重新啟動容器會印出新的。或者把 <code>WEB_UI_PASSWORD</code> 設為自己的雜湊值並跳過該頁。
+    </p>
+    <div class="steps">
+      <div class="step">
+        <h3>選用：設定自己的密碼</h3>
+        <p>若要跳過 <code>/setup</code> 頁，用映像產生密碼雜湊。它從 stdin 讀取密碼並印出 argon2id 雜湊，不會印出密碼本身。</p>
+        <div class="copy-wrap">
+          <button class="copy" type="button" data-copy>複製</button>
+          <pre><code>printf '%s' 'your-password' | docker run --rm -i ghcr.io/noelbennettz/amneziawg-ui:latest api hash-password</code></pre>
+        </div>
+      </div>
+      <div class="step">
+        <h3>將此存為 docker-compose.yml</h3>
+        <p>把步驟 1 的雜湊放進 <code>WEB_UI_PASSWORD</code>，每個 <code>$</code> 寫成 <code>$$</code>。最常變更的參數是連接埠與磁碟區；把面板綁定到 <code>127.0.0.1</code> 可使其僅供主機存取。每個鍵的說明在 <a href="https://github.com/noelbennettz/amneziawg-ui/blob/main/DOCS.md#compose-parameters">DOCS.md</a>，同一份檔案也以完整註解形式提供為 <code>docker-compose.example.yml</code>。</p>
+        <div class="copy-wrap">
+          <button class="copy" type="button" data-copy>複製</button>
+          <pre><code>services:
+  app:
+    image: ghcr.io/noelbennettz/amneziawg-ui:latest
+    restart: unless-stopped
+    ports:
+      # Bind the panel to one address. Recommended: a TLS proxy on this host
+      # reaches 127.0.0.1, and the port stays closed to everything else.
+      # - "127.0.0.1:54845:54845/tcp"
+      - "54845:54845/tcp"   # panel
+      - "54844:54844/udp"   # first VPN server
+    environment:
+      WEB_UI_PORT: "54845"
+      # The built-in first super administrator's name. Remove this line and the
+      # first-run page asks for one instead, and keeps it in admin.user.
+      WEB_UI_USER: "admin"
+      # optional: every $ of the hash written as $$
+      # WEB_UI_PASSWORD: "$$argon2id$$v=19$$m=19456,t=2,p=1$$&lt;salt&gt;$$&lt;hash&gt;"
+      # optional, built-in TLS: a certificate of your own, or Let's Encrypt
+      # WEB_UI_TLS_MODE: "acme"
+      # WEB_UI_TLS_DOMAIN: "vpn.example.com"
+      # WEB_UI_TLS_MODE: "cert"
+      # WEB_UI_TLS_CERT: "/etc/amnezia/tls/fullchain.pem"
+      # WEB_UI_TLS_KEY: "/etc/amnezia/tls/privkey.pem"
+    volumes:
+      - data:/etc/amnezia
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun
+    sysctls:
+      net.ipv4.ip_forward: "1"
+      net.ipv4.conf.all.src_valid_mark: "1"
+      net.ipv6.conf.all.disable_ipv6: "0"
+      net.ipv6.conf.all.forwarding: "1"
+      net.ipv6.conf.default.forwarding: "1"
+
+volumes:
+  data:</code></pre>
+        </div>
+      </div>
+      <div class="step">
+        <h3>啟動並完成第一次執行</h3>
+        <p>在面板本身的位址開啟印出的連結並設定密碼，若 <code>WEB_UI_USER</code> 未指定名稱也會要求登入名稱（上方 compose 檔設為 <code>admin</code>）。用這些憑證登入。若設了 <code>WEB_UI_PASSWORD</code> 就沒有第一次執行：直接進入登入頁。</p>
+        <div class="copy-wrap">
+          <button class="copy" type="button" data-copy>複製</button>
+          <pre><code>docker compose up -d
+docker compose ps                 # expected: Up ... (healthy)
+docker compose logs app | grep -A5 'first start'   # the /setup link
+curl -s localhost:54845/status    # expected: Container Uptime: 0d 0h 0m 3s</code></pre>
+        </div>
+        <p>若容器反覆重啟而非保持執行，<code>docker compose logs app</code> 會指出原因：連接埠已被占用，或主機沒有 <code>/dev/net/tun</code>。</p>
+        <p>空白的 Servers 頁會列出三個步驟，其按鈕會開啟建立對話框。<strong>Create server → Add client</strong> 會產生 <code>.conf</code>、QR 碼與 <code>vpn://</code> 連結；匯入其中之一的用戶端幾秒內就會顯示握手與流量。既有的伺服器可透過同一對話框的 <strong>Import a server</strong> 匯入。</p>
+        <p>若要新增其他人，開啟側邊欄的 <strong>Users</strong>：新增帳號、選擇角色（超級管理員、選定功能、伺服器管理員、選定伺服器設定或唯讀），並可選擇限制於指定伺服器。所有帳號都在同一登入頁登入。</p>
+      </div>
+    </div>
+    <p class="note">
+      <strong>TLS 由面板自行處理或由代理處理。</strong> 預設關閉；
+      <a href="#security">下一節</a>說明兩種方式與代理需要的兩項設定。
+    </p>
+  </div>
+</section>
+
+<section id="ipv6">
+  <div class="container">
+    <div class="section-head">
+      <h2>IPv4 與 IPv6</h2>
+      <p>面板與每個通道都是雙堆疊。用戶端是否能取得 IPv6 <em>網際網路</em>，取決於 Docker 網路。</p>
+    </div>
+    <div class="split">
+      <div>
+        <ul class="checks">
+          <li><strong>預設雙堆疊。</strong> 面板監聽 <code>0.0.0.0</code> 與 <code>[::]</code>，用戶端設定接受 IPv4 或 IPv6 端點，以及任一位址族的 DNS 解析器。</li>
+          <li><strong>每個伺服器取得 ULA /64 與 NAT6。</strong> 防火牆指令碼會分別依位址族決定，只有該位址族有預設路由與可路由來源時才寫入轉送與 masquerade 規則。</li>
+          <li><strong>橋接網路預設沒有 IPv6 上行。</strong> Docker 最多只給容器一個唯一本地位址，因此用戶端取得 IPv6 通道但沒有 IPv6 出口；<code>nat6.state</code> 顯示 <code>ula-only</code>。</li>
+          <li><strong>讓用戶端取得 IPv6 的三種方式。</strong> 為預設網路加上全域前綴；給服務自己的 IPv6 網路（compose 可自行建立，或以 <code>docker network create</code> 建立並標記為外部）；或以 host 網路模式執行。此時 <code>nat6.state</code> 顯示 <code>ok</code>。</li>
+        </ul>
+      </div>
+      <div>
+        <div class="copy-wrap">
+          <button class="copy" type="button" data-copy>複製</button>
+          <pre><code># Option 1: compose creates the network (named &lt;project&gt;_awg6)
+services:
+  app:
+    networks: [awg6]
+
+networks:
+  awg6:
+    enable_ipv6: true
+    ipam:
+      config:
+        - subnet: 2001:db8:1::/64
+
+# Option 2: create it first, then reference it as external
+#   docker network create --ipv6 --subnet=2001:db8:1::/64 awg6
+# networks:
+#   awg6:
+#     external: true</code></pre>
+        </div>
+        <div class="copy-wrap">
+          <button class="copy" type="button" data-copy>複製</button>
+          <pre><code># or give the default network a global prefix
+networks:
+  default:
+    enable_ipv6: true
+    ipam:
+      config:
+        - subnet: 2001:db8:1::/64</code></pre>
+        </div>
+        <div class="copy-wrap">
+          <button class="copy" type="button" data-copy>複製</button>
+          <pre><code># or host networking
+docker compose \
+  -f docker-compose.yml \
+  -f docker-compose.host.yml up -d
+
+# and on the host, once:
+sysctl -w net.ipv4.ip_forward=1 \
+         net.ipv6.conf.all.forwarding=1 \
+         net.ipv6.conf.default.forwarding=1</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="security">
+  <div class="container">
+    <div class="section-head">
+      <h2>對外開放前</h2>
+      <p>TLS 預設關閉；公用主機所需的變更列於下方。</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><h3>第一次執行會設定密碼</h3></div>
+        <div class="card-body"><p>全新磁碟區沒有密碼：面板只提供一個頁面，並印出 <code>/setup?token=…</code> 連結，只能用一次、有效期一小時。頁面把密碼的 argon2id 雜湊存到 <code>/etc/amnezia/admin.hash</code>，若需要詢問登入名稱則存到 <code>/etc/amnezia/admin.user</code>。這是內建的超級管理員；其他帳號在 <strong>Users</strong> 建立，以 argon2id 雜湊存於 <code>/etc/amnezia/users.json</code>（權限 <code>0600</code>），包含角色、權限清單與選用的伺服器範圍。編輯或停用帳號會立即結束其工作階段。<code>docker compose exec app api reset-password</code> 會取代內建密碼；若從未設定名稱會保留名稱，也會完成無人完成的第一次執行。登入失敗會依位址限制，<code>WEB_UI_TOTP_SECRET</code> 為所有帳號加入第二因素，變更內建密碼或 TOTP 密鑰會結束所有工作階段。</p></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><h3>最小權限</h3></div>
+        <div class="card-body"><p>容器在自己的網路命名空間內是 root，建立通道與寫入 iptables 規則需要如此。在該命名空間之外只有兩項授予：<code>NET_ADMIN</code> 與 <code>/dev/net/tun</code>。它無法載入核心模組（未授予 <code>SYS_MODULE</code>），只有你自行切換到 host 網路模式時才會看到主機網路。</p></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-terminal"/></svg></span><h3>TLS 在面板或前方</h3></div>
+        <div class="card-body"><p>面板可依要求自行終止 TLS：<code>WEB_UI_TLS_MODE=acme</code> 在自己的連接埠透過 TLS-ALPN-01 取得並更新 Let's Encrypt 憑證，<code>WEB_UI_TLS_MODE=cert</code> 提供磁碟上的憑證對，並在檔案變更時重新載入。兩種方式都會將 cookie 標記為 <code>Secure</code> 並送出 HSTS。若改由代理終止 TLS，請關閉模式並設定 <code>WEB_UI_SECURE_COOKIE=true</code>。<code>WEB_UI_AUDIT_LOG</code> 會為每次登入與變更寫入一行 JSON。</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="specs">
+  <div class="container">
+    <div class="section-head">
+      <h2>規格</h2>
+      <p>連接埠、平台與資料位置。映像包含的每個版本都列在 <code>Dockerfile</code> 與 <a href="https://github.com/noelbennettz/amneziawg-ui/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>。</p>
+    </div>
+    <dl class="specs">
+      <div><dt>映像</dt><dd class="mono">ghcr.io/noelbennettz/amneziawg-ui</dd></div>
+      <div><dt>標籤</dt><dd class="mono">latest, YYYY.MM.DD</dd></div>
+      <div><dt>平台</dt><dd>linux/amd64, linux/arm64</dd></div>
+      <div><dt>大小</dt><dd>約 14 MB 壓縮映像</dd></div>
+      <div><dt>後端</dt><dd>Go（版本見 <code>go.mod</code>）、Fiber</dd></div>
+      <div><dt>前端</dt><dd>二進位檔內手寫的 HTML、CSS 與 ES 模組；沒有 Node、框架或建置步驟</dd></div>
+      <div><dt>連接埠</dt><dd><code>54845/tcp</code> 面板、<code>54844/udp</code> 預設 VPN 伺服器</dd></div>
+      <div><dt>協定</dt><dd>AmneziaWG 3.1 — 標頭保護、隨機尾端、停用 cookie</dd></div>
+      <div><dt>TLS</dt><dd>預設關閉；面板提供自有憑證或 Let's Encrypt 憑證（TLS-ALPN-01），最低 1.2 或 1.3</dd></div>
+      <div><dt>DNS</dt><dd>用戶端預設使用伺服器的通道位址；查詢送往 <code>/etc/resolv.conf</code> 的解析器，依記錄允許的時間快取，熱門答案會在到期前於背景更新</dd></div>
+      <div><dt>狀態</dt><dd><code>/etc/amnezia</code> 磁碟區 — <code>web_config.json</code>、伺服器設定、<code>admin.hash</code>／<code>admin.user</code>、<code>users.json</code>、<code>session.key</code></dd></div>
+      <div><dt>主機需求</dt><dd>Docker + Compose、<code>/dev/net/tun</code>、<code>NET_ADMIN</code></dd></div>
+      <div><dt>語言</dt><dd>6 種 — 英文、西班牙文、法文、俄文、簡體中文與繁體中文</dd></div>
+      <div><dt>授權</dt><dd>AGPL-3.0</dd></div>
+      <div><dt>起源</dt><dd>源自 <a href="https://github.com/mycelium-mesh/amneziawg-ui">mycelium-mesh/amneziawg-ui</a>（Apache-2.0），之後已重寫</dd></div>
+    </dl>
+  </div>
+</section>
+
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <h2>常見問題</h2>
+      <p>安裝與執行時常見的問題。</p>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>AmneziaWG 與 WireGuard 有何不同？</summary>
+        <p>加密與速度相同，封包格式不同。垃圾封包、填充與修改過的標頭值讓網路過濾器無法辨識協定，標頭保護則加密用來辨識協定的 16 位元組標頭。AmneziaWG 3.1 是目前的世代，面板會為每個伺服器啟用全部功能；所依據的協定版本已鎖定在映像中。</p>
+      </details>
+      <details>
+        <summary>哪些用戶端應用程式可用？</summary>
+        <p>已與面板驗證的用戶端有兩個：Windows、macOS、Linux、Android 與 iOS 上的 <a href="https://amnezia.org/" target="_blank" rel="noopener">AmneziaVPN</a>，以及 Android 上的 <a href="https://wgtunnel.com/" target="_blank" rel="noopener">WG Tunnel</a>。在 AmneziaVPN 中貼上 <code>vpn://</code> 連結或掃描 QR 碼；連結會攜帶應用程式讀取的協定版本。早於 <code>RandomTrailers</code> 與 <code>DisableCookies</code> 的用戶端版本不認識這兩個鍵；請在伺服器表單中為它清除兩者，其餘參數仍相容。其他相容於 AmneziaWG 3.1 的用戶端也可能可用。</p>
+      </details>
+      <details>
+        <summary>這和 AmneziaVPN 應用程式一樣嗎？</summary>
+        <p>不一樣。AmneziaVPN 是安裝在手機或筆電上的用戶端；這是你自己架設的伺服器端，負責把設定發給那些用戶端。它需要具備公開位址與 Docker 的 Linux 主機。</p>
+      </details>
+      <details>
+        <summary>如何變更面板密碼？</summary>
+        <p>執行 <code>docker compose exec app api reset-password</code> 可為內建的第一位管理員就地產生新密碼，或用自己的密碼透過映像產生雜湊，並把 <code>$argon2id$…</code> 結果放進 <code>WEB_UI_PASSWORD</code>，每個 <code>$</code> 寫成 <code>$$</code>。無論哪種方式，面板發出的所有工作階段都會立即結束。其他帳號可在 <strong>Users</strong> 變更自己的密碼，或由超級管理員在該處重設；重設只會結束該帳號的工作階段。</p>
+      </details>
+      <details>
+        <summary>如何新增其他管理員或唯讀帳號？</summary>
+        <p>以超級管理員登入，開啟 <strong>Users</strong> 並選擇 <strong>New user</strong>。選擇角色：<strong>Super administrator</strong> 擁有與內建第一位管理員相同的權限；<strong>Selected functions</strong> 只授予你勾選的非管理權限；<strong>Server administrator</strong> 管理伺服器與用戶端，但不能管理面板設定、備份或帳號；<strong>Selected server configurations</strong> 只能編輯你選擇的伺服器，不能建立或刪除伺服器；<strong>View only</strong> 可讀取但不能變更。帳號管理與備份權限保留給超級管理員；選定功能的帳號無法被授予。除超級管理員外，任何角色都可選擇限制於指定伺服器，而選定伺服器設定角色則必須限制；受伺服器範圍限制的帳號無法存取整台安裝的設定或稽核日誌路由。帳號以自己的使用者名稱與密碼在同一登入頁登入。<a href="https://github.com/noelbennettz/amneziawg-ui/blob/main/DOCS.md#additional-accounts-and-permissions">DOCS.md</a> 有完整的權限表與 API。</p>
+      </details>
+      <details>
+        <summary>我需要 HTTPS 嗎？</summary>
+        <p>任何可從網際網路存取的服務都需要。面板可自行終止 TLS：<code>WEB_UI_TLS_MODE=acme</code> 搭配 <code>WEB_UI_TLS_DOMAIN</code>，會在面板自己的連接埠透過 TLS-ALPN-01 取得並更新 Let's Encrypt 憑證，因此不涉及 80 埠也不需要代理；需要網域解析到這台主機，快取放在磁碟區上，重新啟動不會重新申請憑證。<code>WEB_UI_TLS_MODE=cert</code> 搭配 <code>WEB_UI_TLS_CERT</code>／<code>WEB_UI_TLS_KEY</code> 提供你已有的憑證對，不需重新啟動即可套用更新。若改由代理終止 TLS，請關閉模式；代理在本機時把連接埠發布到主機 loopback，並設定 <code>WEB_UI_SECURE_COOKIE=true</code> 或轉送 <code>X-Forwarded-Proto: https</code>。若代理以用戶端位址覆寫 <code>X-Forwarded-For</code>，請設定 <code>WEB_UI_TRUST_PROXY=true</code>，讓登入速率限制與稽核日誌看到用戶端而非代理。</p>
+      </details>
+      <details>
+        <summary>可以把其他安裝的伺服器搬過來嗎？</summary>
+        <p>可以：在建立對話框中選 <strong>Import a server</strong>，或呼叫 <code>POST /api/servers/import</code>。介面會保留私密金鑰、位址、連接埠、MTU 與混淆參數，每個 <code>[Peer]</code> 都成為一個用戶端。有兩點要注意：匯入的對等端在此面板上沒有私密金鑰，因此無法再次顯示其 <code>.conf</code>；來源設定必須含有 <code>HeaderProtectionKey</code>，若是在標頭保護出現之前寫的，會被拒絕而非重新產生，否則其用戶端會對不上。</p>
+      </details>
+      <details>
+        <summary>為什麼用戶端有 IPv6 卻沒有 IPv6 網際網路？</summary>
+        <p>因為 Docker 橋接只給容器唯一本地位址，NAT6 沒有可路由位址可轉換；<code>nat6.state</code> 顯示 <code>ula-only</code>。<a href="#ipv6">IPv4 與 IPv6 章節</a>列出三種修正方式。</p>
+      </details>
+      <details>
+        <summary>用戶端需要公用 DNS 伺服器嗎？</summary>
+        <p>不需要。新伺服器會在自己的通道位址上回應用戶端查詢，並轉送到容器既有的解析器（<code>/etc/resolv.conf</code>），因此用戶端網路不必能連到任何東西。答案會依 DNS 記錄允許的時間保留並在 TTL 到期；熱門答案會在到期前於背景更新，同時到達的相同問題共用一次查詢。較慢的解析器會與下一個並行嘗試，因此載入頁面不會變成每個名稱一次來回，也不會卡在單一名稱伺服器上。清除建立表單的 DNS 開關可改為發送你自己的清單；已匯入的設定在變更後必須重新下載。</p>
+      </details>
+      <details>
+        <summary>如何更新或搬移？</summary>
+        <p>以 <code>docker compose pull</code> 更新，再執行 <code>docker compose up -d</code>。套件只保留最新建置，因此若升級需要等待，請先保存目前執行的映像（<code>docker save</code>）。搬移時把 <code>/etc/amnezia</code> 磁碟區複製到新主機並在該處啟動容器。</p>
+      </details>
+      <details>
+        <summary>能在小型 VPS 或 ARM 上執行嗎？</summary>
+        <p>映像為 <code>amd64</code> 與 <code>arm64</code> 發布，通道在使用者空間執行，因此不需配合主機的核心模組。</p>
+      </details>
+      <details>
+        <summary>這裡的 AGPL 是什麼意思？</summary>
+        <p>自架、分支與販售支援都可以。若你把修改過的面板當作網路服務執行，其使用者必須能取得你所執行版本的原始碼；這就是第 13 條。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="fine">
+      <strong>AmneziaWG Web UI</strong> 是獨立的 AmneziaWG 協定自架面板，
+      與 Amnezia 專案無關。原始碼、完整文件與安全說明都在儲存庫中。
+      自架 Docker 工具：<a href="../imail/">iMail</a> 與
+      <a href="../flownotes/">Flow Notes</a>。
+    </p>
+    <nav aria-label="頁尾導覽">
+      <a href="https://github.com/noelbennettz/amneziawg-ui">原始碼</a>
+      <a href="https://github.com/noelbennettz/amneziawg-ui/blob/main/DOCS.md">文件</a>
+      <a href="https://github.com/noelbennettz/amneziawg-ui/blob/main/SECURITY.md">安全</a>
+      <a href="https://github.com/noelbennettz/amneziawg-ui/pkgs/container/amneziawg-ui">容器</a>
+      <a href="https://github.com/noelbennettz/amneziawg-ui/issues">問題</a>
+      <a href="https://github.com/noelbennettz/amneziawg-ui/blob/main/LICENSE">授權</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AmneziaWG Web UI",
+  "description": "以單一 Docker 映像執行的自架 AmneziaWG 3.1 VPN 管理面板：伺服器、用戶端、QR 與 vpn:// 連結、即時流量、匯入既有伺服器與內建 TLS。",
+  "operatingSystem": "Linux (Docker)",
+  "applicationCategory": "UtilitiesApplication",
+  "url": "https://noelbennettz.github.io/zh-hant/amneziawg-ui/",
+  "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+  "codeRepository": "https://github.com/noelbennettz/amneziawg-ui"
+}
+</script>
+</body>
+</html>

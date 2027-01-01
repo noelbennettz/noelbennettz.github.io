@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iMail — self-hosted почтовый сервер для ваших доменов</title>
+<meta name="description" content="iMail — self-hosted почтовый сервер на Go в одном Docker-контейнере: SMTP, IMAPS, POP3S, веб-почта и панель администратора, сертификаты ACME и DKIM.">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://noelbennettz.github.io/ru/imail/">
+<link rel="alternate" hreflang="en" href="https://noelbennettz.github.io/imail/">
+<link rel="alternate" hreflang="ru" href="https://noelbennettz.github.io/ru/imail/">
+<link rel="alternate" hreflang="zh-Hant" href="https://noelbennettz.github.io/zh-hant/imail/">
+<link rel="alternate" hreflang="x-default" href="https://noelbennettz.github.io/imail/">
+<link rel="icon" href="../../imail/assets/icon.svg" type="image/svg+xml">
+<script src="../../theme.js"></script>
+<script src="../../lang.js" defer></script>
+<link rel="stylesheet" href="../../m3.css">
+<link rel="stylesheet" href="../../imail/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="noelbennettz">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="iMail — self-hosted почтовый сервер для ваших доменов">
+<meta property="og:description" content="iMail — self-hosted почтовый сервер на Go в одном Docker-контейнере: SMTP, IMAPS, POP3S, веб-почта и панель администратора, сертификаты ACME и DKIM.">
+<meta property="og:url" content="https://noelbennettz.github.io/ru/imail/">
+<meta property="og:image" content="https://noelbennettz.github.io/imail/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="iMail — self-hosted почтовый сервер для ваших доменов">
+<meta name="twitter:description" content="iMail — self-hosted почтовый сервер на Go в одном Docker-контейнере: SMTP, IMAPS, POP3S, веб-почта и панель администратора, сертификаты ACME и DKIM.">
+<meta name="twitter:image" content="https://noelbennettz.github.io/imail/assets/og.png">
+<script src="../../imail/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+
+<svg class="visually-hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.2 2.7-5.5 6-5.5s6 2.3 6 5.5"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17 14.8c2.4.5 4 2.4 4 5.2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 30 9 18l16-9 7 12"/>
+        <path d="M32 21l7-12 16 9-7 12"/>
+        <path d="M16 30 32 21l16 9-16 9Z"/>
+        <path d="M16 30v15l16 9 16-9V30"/>
+      </svg>
+      <span class="brand-name">noelbennettz</span>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <span class="brand-page">iMail</span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a class="hide-sm" href="#features">Возможности</a>
+      <a class="hide-sm" href="#dns">DNS и TLS</a>
+      <a class="hide-sm" href="#deploy">Развёртывание</a>
+      <a class="nav-github" href="https://github.com/noelbennettz/imail" target="_blank" rel="noopener">GitHub ↗</a>
+      <details class="lang-menu">
+        <summary aria-label="Язык: Русский">
+          <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>
+          <span class="lang-code" lang="ru">RU</span>
+          <svg class="lang-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <nav class="lang-list" aria-label="Язык">
+          <a href="/imail/" hreflang="en" lang="en">English</a>
+          <a href="/ru/imail/" hreflang="ru" lang="ru" aria-current="page">Русский</a>
+          <a href="/zh-hant/imail/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+        </nav>
+      </details>
+      <button class="theme-toggle" type="button" aria-pressed="false">Тёмная</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="container">
+    <div>
+      <p class="eyebrow"><span class="dot"></span>Self-hosted · Docker · AGPL-3.0</p>
+      <h1>Почтовый сервер<br><span class="accent">для вашего домена.</span></h1>
+      <p class="lede">
+        iMail — self-hosted почтовый сервер, который принимает почту от других
+        серверов, отправляет её за ваших пользователей и предоставляет веб-почту
+        и панель администратора для каждого ящика. Один Docker-контейнер и один
+        бинарник; отдельный веб-сервер, PHP-рантайм или обратный прокси не нужны.
+        Конфигурация, база почты, ключ подписи и сертификаты лежат в одной папке
+        <code>config/</code>, поэтому резервная копия — это копия папки.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#deploy">Развернуть</a>
+        <a class="btn" href="https://github.com/noelbennettz/imail" target="_blank" rel="noopener">Исходный код на GitHub ↗</a>
+      </div>
+      <div class="pills">
+        <span class="pill">Статус: бета</span>
+        <span class="pill">SMTP · IMAPS · POP3S</span>
+        <span class="pill">IPv4 + IPv6</span>
+        <span class="pill">7 языков интерфейса</span>
+        <span class="pill">SQLite по умолчанию</span>
+        <span class="pill">AGPL-3.0</span>
+      </div>
+    </div>
+    <div class="hero-shot">
+      <img src="../../imail/assets/login.png" width="1440" height="900" alt="Страница входа iMail: синяя панель бренда со знаком орбиты рядом с карточкой входа">
+    </div>
+  </div>
+</section>
+
+
+<section id="features">
+  <div class="container">
+    <div class="section-head">
+      <h2>Что умеет</h2>
+      <p>Протоколы, почтовый ящик, администрирование и сертификаты — всё в одном контейнере.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-server"/></svg></div>
+        <h3>Работает со стандартными почтовыми клиентами</h3>
+        <p>Любой стандартный настольный или мобильный почтовый клиент подключается напрямую: SMTP на 25 с STARTTLS для входящей почты, submission на 587 для отправки, IMAPS на 993 и POP3S на 995 для чтения, POP3 на 110 с обязательным STLS до входа. Веб-интерфейс использует 80 и 443.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-users"/></svg></div>
+        <h3>Почтовый ящик в браузере</h3>
+        <p>Папки, поиск по всему ящику, переписка, сгруппированная по заголовкам сообщений, ответ, ответ всем и пересылка, черновики хранятся на сервере и продолжаются на другом устройстве. Подпись, звёзды, печать и экспорт <code>.eml</code>. Письмо можно вернуть в течение десяти секунд после отправки; спам можно отметить или выпустить в один клик; папка экспортируется в mbox или принимает обратно файлы <code>.eml</code>.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-db"/></svg></div>
+        <h3>Домены, пользователи и квоты</h3>
+        <p>Один основной домен плюс дополнительные, квота хранилища на ящик и консоль для пользователей, доменов, DNS-записей и сертификатов. Ящик может также включить себе ограниченные токены MCP/API, чтобы ИИ-помощник или скрипт действовал от имени этого аккаунта, а администратор может отключить доступ по токенам для всего сервера. Семь языков интерфейса, выбираемых из браузера: шесть официальных языков ООН плюс традиционный китайский.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-key"/></svg></div>
+        <h3>Управление сертификатами</h3>
+        <p>Для TLS-почты и HTTPS нужен сертификат с именем вашего сервера. iMail может получить его через ACME (HTTP-01 или DNS-01 с ручными записями или токеном Cloudflare) и продлевает оба этих сценария сам; также можно загрузить пару PEM, и у каждого домена может быть своя.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
+        <h3>Аутентификация почты и фильтрация спама</h3>
+        <p>Исходящая почта подписывается DKIM, чтобы принимающие серверы могли проверить домен отправителя. Входящая проверяется по SPF и политике DMARC домена отправителя: если домен требует <code>p=reject</code> или <code>p=quarantine</code> и обе проверки не прошли, сообщение отправляется в Junk с показанной причиной. Ящик может блокировать или разрешать отправителя, и этот выбор важнее того, что измерил сервер. Оценки содержимого и антивируса нет; если они нужны, поставьте фильтр содержимого перед сервером.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-mail"/></svg></div>
+        <h3>Одна папка данных</h3>
+        <p>По умолчанию SQLite; MySQL и PostgreSQL для больших установок. Конфигурация, база, ключ подписи и сертификаты лежат в <code>config/</code>, поэтому резервная копия — это копия каталога, а перенос — та же копия на новый хост.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section id="deploy">
+  <div class="container">
+    <div class="section-head">
+      <h2>Развёртывание на VPS</h2>
+      <p>Хост с Docker и Compose, публичный IPv4- и/или IPv6-адрес и домен, DNS которого вы контролируете. Порт 25 должен работать в обе стороны, а порт 80 — отвечать для сертификата; сначала проверьте политику провайдера.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>Клонируйте и создайте каталог данных</h3>
+        <p>Каталог <code>config/</code> хранит всё состояние сервера: конфигурацию, базу SQLite, ключ подписи и материалы TLS. Делайте резервную копию и не добавляйте его в систему контроля версий.</p>
+        <div class="copy-wrap">
+          <button class="copy" type="button" data-copy>Копировать</button>
+          <pre><code>git clone https://github.com/noelbennettz/imail.git
+cd imail
+mkdir -p config</code></pre>
+        </div>
+      </div>
+      <div class="step">
+        <h3>Запустите опубликованный образ</h3>
+        <p>Команда загружает <code>ghcr.io/noelbennettz/imail:latest</code> и публикует восемь почтовых и веб-портов. Адреса, порты и путь <code>./config</code> — параметры, которые можно менять: <code>docker-compose.example.yml</code> в репозитории содержит каждый из них с комментарием, а DOCS.md объясняет, что делает каждый.</p>
+        <div class="copy-wrap">
+          <button class="copy" type="button" data-copy>Копировать</button>
+          <pre><code>docker compose -f docker-compose.ghcr.yml up -d
+docker compose -f docker-compose.ghcr.yml logs -f imail</code></pre>
+        </div>
+      </div>
+      <div class="step">
+        <h3>Завершите мастер настройки</h3>
+        <p>Откройте <code>http://your-server-ip/</code> и введите токен настройки, который контейнер напечатал при запуске: выполните <code>docker compose logs imail</code> и скопируйте 24-символьный токен из строки, начинающейся с <code>***  Setup token:</code>. Затем мастер спросит базу данных, аккаунт администратора, ваши домены, DNS-записи и TLS.</p>
+        <p>Токен существует только во время первого запуска и не даёт постороннему завершить настройку первым. Он ничего не шифрует, поэтому пароль администратора идёт по сети открытым текстом: завершайте мастер через SSH-туннель, VPN или консоль машины.</p>
+      </div>
+    </div>
+    <p class="note">
+      <strong>Сначала проверьте порт 25.</strong> Многие VPS-провайдеры блокируют исходящий
+      TCP 25; приём работает, но доставка на другие почтовые серверы не работает, пока его не откроют.
+      На rootless Docker публикуйте высокие порты хоста (<code>8080:80</code>, <code>18443:443</code>, …),
+      потому что порты ниже 1024 связать нельзя.
+    </p>
+  </div>
+</section>
+
+
+<section id="dns">
+  <div class="container">
+    <div class="section-head">
+      <h2>DNS-записи и TLS</h2>
+      <p>Три DNS-записи решают, будут ли другие серверы доверять вашей почте: <strong>SPF</strong> перечисляет хосты, которым разрешено отправлять за ваш домен, <strong>DKIM</strong> публикует ключ, которым подписывается каждое исходящее сообщение, а <strong>DMARC</strong> говорит получателям, что делать при провале одной из двух проверок. Мастер настройки записывает точные значения для каждого домена; ниже — их форма.</p>
+    </div>
+    <div class="split">
+      <div>
+        <ul class="checks">
+          <li><strong>A и AAAA для почтового хоста.</strong> Добавьте семейства, которые реально есть у сервера, а также MX, SPF, DKIM и DMARC для каждого домена, принимающего почту.</li>
+          <li><strong>PTR задаётся у VPS, а не в вашей зоне.</strong> Направьте обратный DNS на <code>smtp.example.com</code>, чтобы получатели могли подтвердить отправляющий хост.</li>
+          <li><strong>TLS покрывает каждое имя, которое используют клиенты.</strong> Обычно apex плюс <code>smtp.</code>, <code>imap.</code>, <code>pop.</code> и веб-домен.</li>
+          <li><strong>Варианты сертификата.</strong> HTTP-01, DNS-01 (вручную или токен Cloudflare) или загрузка. HTTP-01 и Cloudflare продлеваются автоматически.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="copy-wrap">
+          <button class="copy" type="button" data-copy>Копировать</button>
+          <pre><code>@                  A/AAAA  203.0.113.10 / 2001:db8::10
+mail               A/AAAA  same address
+smtp               A/AAAA  same address
+@                  MX      10 smtp.example.com.
+@                  TXT     "v=spf1 a mx ~all"
+default._domainkey TXT     "&lt;from the setup wizard&gt;"
+_dmarc             TXT     "v=DMARC1; p=quarantine; rua=mailto:postmaster@example.com"</code></pre>
+        </div>
+        <p class="note">
+          <strong>Распространение занимает больше времени, чем мастер.</strong> Проверьте через <code>dig +short MX example.com</code>,
+          TXT-запись DKIM, <code>_dmarc</code> и <code>dig -x &lt;server-ip&gt;</code>, прежде чем винить сервер.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="limits">
+  <div class="container">
+    <div class="section-head">
+      <h2>Ограничения</h2>
+      <p>Ограничения, которые стоит проверить перед переносом MX-записи.</p>
+    </div>
+    <div class="split">
+      <div>
+        <ul class="checks">
+          <li><strong>Порт 25 решает, идёт ли почта.</strong> Удалённые серверы подключаются только к порту 25 (у MX-записи нет поля порта), а для отправки нужен исходящий 25. Многие провайдеры блокируют один или оба; слушатель на другом порту помогает только клиентам, которых вы настроили сами.</li>
+          <li><strong>Имена аккаунтов уникальны для всех доменов.</strong> <code>alice@one.example</code> и <code>alice@two.example</code> не могут сосуществовать; создайте <code>alice</code> и <code>alice-sales</code>.</li>
+          <li><strong>TLS нужен хостнейм, который используют клиенты.</strong> SNI проверяется строго, поэтому каждое имя, к которому подключается клиент, должно быть в сертификате. За обратным прокси сохраняйте SNI и публичный хостнейм.</li>
+          <li><strong>Не каждый сертификат продлевается сам.</strong> HTTP-01 и Cloudflare DNS-01 — да; ручные записи DNS-01 и загруженные сертификаты заменяются вручную.</li>
+          <li><strong>Алиасы живут в файле конфигурации.</strong> Один адрес может доставлять в несколько ящиков, а у домена может быть catch-all, но и то и другое редактируется как JSON, а не в консоли администратора; затем ящик может отправлять со своего алиаса.</li>
+          <li><strong>Нет отложенной отправки, меток и календаря.</strong> Задержка отправки — окно отмены не более минуты, сообщение живёт ровно в одной папке, а CalDAV и CardDAV нет.</li>
+        </ul>
+      </div>
+      <div>
+        <p class="note">
+          <strong>Один сервер, одна база данных.</strong> SQLite подходит для одного небольшого сервера; MySQL или PostgreSQL
+          — для развёртываний, которым нужна внешняя база. Хосты только с IPv4 и только с IPv6 работают оба, а
+          доставка на семейство адресов, которого у хоста нет, завершается обычной временной ошибкой.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="security">
+  <div class="container">
+    <div class="section-head">
+      <h2>Безопасность по умолчанию</h2>
+      <p>Что сервер делает с паролями, TLS и первым запуском. iMail в бете: версии могут меняться несовместимо, поэтому перед обновлением делайте резервную копию <code>config/</code>.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></div>
+        <h3>Пароли и сессии</h3>
+        <p>Пароли хранятся как PBKDF2-хеши с солью и должны быть не короче восьми символов. Для смены нужен текущий пароль, после чего завершаются все существующие сессии; ящик также может выйти на других устройствах без смены пароля. Bearer-токены MCP/API хранятся только как хеши, несут выбранные области и необязательный срок действия и перестают работать, если выключен аккаунт или серверный переключатель. Двухфакторного входа нет.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
+        <h3>Настройки TLS</h3>
+        <p>Только TLS 1.2 и 1.3, а IMAP никогда не обслуживается без TLS. Исходящая доставка проверяет сертификат удалённого сервера и завершается с ошибкой, а не откатывается на открытый текст.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-key"/></svg></div>
+        <h3>Первый запуск и секреты</h3>
+        <p><code>config/config.json</code> создаётся с режимом <code>0600</code> внутри каталога <code>config/</code> с режимом <code>0700</code>, а база SQLite остаётся с <code>0600</code>. Мастер настройки существует только до первой успешной инициализации, а его API требует одноразовый токен, напечатанный в журнале контейнера, поэтому завершайте его в доверенной сети и не добавляйте <code>config/</code> в систему контроля версий.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
+        <h3>Неудачные входы ограничены</h3>
+        <p>Пять неудач с одного адреса за пятнадцать минут блокируют этот адрес на пятнадцать минут — для SMTP, IMAP, POP3 и веб-входа. Аккаунт блокируется, только когда неудачи продолжают приходить с нескольких адресов, поэтому один злоумышленник не может запереть владельца. Администратор может отключить ограничитель.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-key"/></svg></div>
+        <h3>Почта ждёт в очереди</h3>
+        <p>Каждое исходящее сообщение, включая копию в локальный ящик, записывается в долговечную очередь до принятия и повторяется до 72 часов. Консоль показывает, что ждёт и что не удалось; неудачное сообщение можно повторить вручную. Фильтра содержимого на выходе нет.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
+        <h3>Сообщение об уязвимости</h3>
+        <p>Используйте вкладку <strong>Security</strong> и <strong>Report a vulnerability</strong> на <a href="https://github.com/noelbennettz/imail">GitHub</a>. Если формы нет, откройте issue с заголовком «Security contact request» без технических деталей. <a href="https://github.com/noelbennettz/imail/blob/main/SECURITY.md">SECURITY.md</a> перечисляет поддерживаемые версии и область действия; гарантий времени ответа нет.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section id="specs">
+  <div class="container">
+    <div class="section-head">
+      <h2>Технические детали</h2>
+      <p>Что работает, что слушает и что хранит. Операторам: <a href="https://github.com/noelbennettz/imail/blob/main/DOCS.md">DOCS.md</a> — справочник по ключам конфигурации, доставке и повторам, резервным копиям и диагностике.</p>
+    </div>
+    <dl class="specs">
+      <div class="wide"><dt>Образ</dt><dd class="mono">ghcr.io/noelbennettz/imail</dd></div>
+      <div><dt>Теги</dt><dd class="mono">latest, main, sha-&lt;commit&gt;</dd></div>
+      <div><dt>Платформы</dt><dd>linux/amd64, linux/arm64</dd></div>
+      <div><dt>Порты</dt><dd>25, 80, 110, 443, 465, 587, 993, 995</dd></div>
+      <div><dt>Состояние</dt><dd>том <code>config/</code>: конфиг, SQLite, ключ DKIM, сертификаты</dd></div>
+      <div><dt>База данных</dt><dd>SQLite по умолчанию; поддерживаются MySQL и PostgreSQL</dd></div>
+      <div><dt>API</dt><dd>MCP без состояния на <code>/mcp</code>, REST-диспетчер на <code>/api/v1/*</code>; bearer-токены с областями, выключены для аккаунта до включения</dd></div>
+      <div><dt>Языки</dt><dd>7 — английский, арабский, испанский, французский, русский, упрощённый китайский (шесть официальных языков ООН) и традиционный китайский</dd></div>
+      <div><dt>Лицензия</dt><dd>AGPL-3.0</dd></div>
+    </dl>
+  </div>
+</section>
+
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <h2>Вопросы</h2>
+      <p>Что проверить, прежде чем направлять MX-записи на новый хост.</p>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>iMail — почтовый сервер или только веб-клиент?</summary>
+        <p>И то и другое. iMail обслуживает SMTP, submission, SMTPS, IMAPS, POP3/STLS и POP3S, а также предоставляет почтовый ящик в браузере и консоль администратора. Подключиться может любой стандартный почтовый клиент; веб-интерфейс не обязателен для повседневной почты.</p>
+      </details>
+      <details>
+        <summary>Что если VPS блокирует порт 25?</summary>
+        <p>Частично. Другие почтовые серверы всегда подключаются к порту 25 (у MX-записи нет поля порта), поэтому при заблокированном входящем 25 почта из интернета не дойдёт до iMail; поставьте впереди релей или хост с открытым 25. Ваши пользователи всё ещё могут отправлять через 587, а исходящая доставка требует исходящего 25 или релея.</p>
+      </details>
+      <details>
+        <summary>Как работает вход с несколькими доменами?</summary>
+        <p>С одним доменом работают и <code>alice</code>, и <code>alice@example.com</code>. С двумя и более требуется полный адрес, потому что голое имя неоднозначно. Аккаунты глобально уникальны: <code>alice@one.example</code> и <code>alice@two.example</code> не могут сосуществовать; назовите их <code>alice</code> и <code>alice-sales</code>.</p>
+      </details>
+      <details>
+        <summary>Нужны ли сертификаты ACME?</summary>
+        <p>Нет. Можно выпускать через HTTP-01 или DNS-01, использовать токен Cloudflare или загрузить уже имеющийся сертификат — глобально или для отдельного домена. HTTP-01 и Cloudflare DNS-01 продлеваются автоматически; загруженный сертификат заменяется вручную.</p>
+      </details>
+      <details>
+        <summary>Может ли iMail работать за TLS-обратным прокси?</summary>
+        <p>Да. Установите <code>httpsEnabled</code> в <code>2</code> для режима только HTTP и позвольте прокси завершать TLS. Cookie сессий получают <code>Secure</code>, только когда HTTPS включён, поэтому прокси должен быть доверенным.</p>
+      </details>
+      <details>
+        <summary>Что нужно резервировать?</summary>
+        <p>Весь каталог <code>config/</code>: <code>config.json</code>, базу SQLite (или ваш DSN), приватный ключ DKIM и каталог сертификатов. Скопируйте его на новый хост, и сервер вернётся как был.</p>
+      </details>
+      <details>
+        <summary>Работает ли iMail на хосте только с IPv6 или только с IPv4?</summary>
+        <p>Да. Хосты только с IPv4, только с IPv6 и с обоими стеками работают; если настроенное семейство адресов отсутствует при запуске, используется другое, а причина записывается в журнал. Пункт назначения, существующий только в отсутствующем семействе, недостижим, поэтому доставка на него сообщается как временная ошибка.</p>
+      </details>
+      <details>
+        <summary>Могут ли ИИ-помощники или скрипты пользоваться ящиком?</summary>
+        <p>Да, если владелец включит это в Settings → MCP / API. Токены начинаются с <code>imail_</code>, хранятся только как хеш, несут только выбранные области (профиль аккаунта, чтение или изменение почты, отправка и так далее) и могут истекать или отзываться. Они обращаются к MCP-эндпоинту без состояния на <code>/mcp</code> и к небольшому REST-диспетчеру на <code>/api/v1/call</code>; токен всегда действует только на почтовый ящик и профиль своего владельца и никогда — на консоль администратора. Администратор может отключить всю функцию на сервере: это скрывает опцию и отклоняет существующие токены без их удаления.</p>
+      </details>
+      <details>
+        <summary>Почему iMail лицензирован под AGPL-3.0?</summary>
+        <p>Самостоятельный хостинг, форки и платная поддержка разрешены. Если вы запускаете изменённый iMail как сетевой сервис, его пользователи должны иметь возможность получить исходный код той версии, которую вы используете; это раздел 13.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="fine">
+      <strong>iMail</strong> — self-hosted почтовый сервер для ваших доменов, лицензия AGPL-3.0.
+      Self-hosted инструменты в Docker: <a href="../amneziawg-ui/">AmneziaWG Web UI</a> и
+      <a href="../flownotes/">Flow Notes</a>.
+    </p>
+    <nav aria-label="Нижняя навигация">
+      <a href="https://github.com/noelbennettz/imail">Исходный код</a>
+      <a href="https://github.com/noelbennettz/imail/blob/main/README.md">Документация</a>
+      <a href="https://github.com/noelbennettz/imail/pkgs/container/imail">Контейнер</a>
+      <a href="https://github.com/noelbennettz/imail/blob/main/LICENSE">Лицензия</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "iMail",
+  "description": "iMail — self-hosted почтовый сервер на Go в одном Docker-контейнере: SMTP, IMAPS, POP3S, веб-почта и панель администратора, сертификаты ACME и DKIM.",
+  "operatingSystem": "Linux (Docker)",
+  "applicationCategory": "UtilitiesApplication",
+  "url": "https://noelbennettz.github.io/ru/imail/",
+  "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+  "codeRepository": "https://github.com/noelbennettz/imail"
+}
+</script>
+</body>
+</html>

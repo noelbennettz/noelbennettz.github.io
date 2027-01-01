@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow Notes — Docker 自架 Markdown 筆記與網頁編輯器</title>
+<meta name="description" content="單一 Docker 容器執行的自架 Markdown 筆記伺服器：瀏覽器編輯器、搜尋、獨立帳號、垃圾桶與匯出；每則筆記都是磁碟上的純文字檔。">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://noelbennettz.github.io/zh-hant/flownotes/">
+<link rel="alternate" hreflang="en" href="https://noelbennettz.github.io/flownotes/">
+<link rel="alternate" hreflang="ru" href="https://noelbennettz.github.io/ru/flownotes/">
+<link rel="alternate" hreflang="zh-Hant" href="https://noelbennettz.github.io/zh-hant/flownotes/">
+<link rel="alternate" hreflang="x-default" href="https://noelbennettz.github.io/flownotes/">
+<link rel="icon" href="../../flownotes/assets/icon.svg" type="image/svg+xml">
+<script src="../../theme.js"></script>
+<script src="../../lang.js" defer></script>
+<link rel="stylesheet" href="../../m3.css">
+<link rel="stylesheet" href="../../flownotes/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="noelbennettz">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:title" content="Flow Notes — Docker 自架 Markdown 筆記與網頁編輯器">
+<meta property="og:description" content="單一 Docker 容器執行的自架 Markdown 筆記伺服器：瀏覽器編輯器、搜尋、獨立帳號、垃圾桶與匯出；每則筆記都是磁碟上的純文字檔。">
+<meta property="og:url" content="https://noelbennettz.github.io/zh-hant/flownotes/">
+<meta property="og:image" content="https://noelbennettz.github.io/flownotes/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Flow Notes — Docker 自架 Markdown 筆記與網頁編輯器">
+<meta name="twitter:description" content="單一 Docker 容器執行的自架 Markdown 筆記伺服器：瀏覽器編輯器、搜尋、獨立帳號、垃圾桶與匯出；每則筆記都是磁碟上的純文字檔。">
+<meta name="twitter:image" content="https://noelbennettz.github.io/flownotes/assets/og.png">
+<script src="../../flownotes/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳至主要內容</a>
+
+<svg class="visually-hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.4"/><path d="m16 16 4.2 4.2"/></symbol>
+  <symbol id="i-command" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.2 2.7-5.5 6-5.5s6 2.3 6 5.5"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17 14.8c2.4.5 4 2.4 4 5.2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.4 2.4 3.7 5.4 3.7 8.6S14.4 18.2 12 20.6c-2.4-2.4-3.7-5.4-3.7-8.6S9.6 5.8 12 3.4Z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 30 9 18l16-9 7 12"/>
+        <path d="M32 21l7-12 16 9-7 12"/>
+        <path d="M16 30 32 21l16 9-16 9Z"/>
+        <path d="M16 30v15l16 9 16-9V30"/>
+      </svg>
+      <span class="brand-name">noelbennettz</span>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <span class="brand-page">Flow Notes</span>
+    </a>
+    <nav class="nav" aria-label="主要導覽">
+      <a class="hide-sm" href="#features">功能</a>
+      <a class="hide-sm" href="#screens">截圖</a>
+      <a class="hide-sm" href="#deploy">部署</a>
+      <a class="hide-sm" href="#operators">維運</a>
+      <a class="nav-github" href="https://github.com/noelbennettz/flownotes" target="_blank" rel="noopener">GitHub ↗</a>
+      <details class="lang-menu">
+        <summary aria-label="語言：繁體中文">
+          <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>
+          <span class="lang-code" lang="zh-Hant">繁中</span>
+          <svg class="lang-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <nav class="lang-list" aria-label="語言">
+          <a href="/flownotes/" hreflang="en" lang="en">English</a>
+          <a href="/ru/flownotes/" hreflang="ru" lang="ru">Русский</a>
+          <a href="/zh-hant/flownotes/" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a>
+        </nav>
+      </details>
+      <button class="theme-toggle" type="button" aria-pressed="false">深色</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="container">
+    <div>
+      <p class="eyebrow"><span class="dot"></span>自架 · Docker · MIT</p>
+      <h1>在自己的伺服器上<br><span class="accent">寫純 Markdown 筆記。</span></h1>
+      <p class="lede">
+        Flow Notes 是自架 Markdown 筆記伺服器，以單一 Docker 容器在自己的機器
+        或伺服器上執行。每則筆記都是目錄中的 Markdown 檔案，可像其他檔案一樣
+        開啟、複製或備份；筆記可從網路上任何地方用瀏覽器編輯。不會從網際網路
+        載入任何東西：沒有 CDN、沒有網頁字型、沒有遠端圖示。
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#deploy">部署</a>
+        <a class="btn" href="https://github.com/noelbennettz/flownotes" target="_blank" rel="noopener">GitHub 原始碼 ↗</a>
+      </div>
+      <div class="pills">
+        <span class="pill">MIT</span>
+        <span class="pill">七種語言</span>
+        <span class="pill">內建搜尋</span>
+        <span class="pill">多使用者</span>
+        <span class="pill">無外部請求</span>
+      </div>
+    </div>
+    <div class="sheet">
+      <div class="sheet__bar" aria-hidden="true">
+        <span></span><span></span><span></span>
+        <div class="sheet__path">data/notes/admin/Work/2026/Project plan.md</div>
+      </div>
+      <img class="only-light" src="../../flownotes/assets/main-light.png" width="1440" height="900" alt="Flow Notes 開啟側邊欄與大綱：樹狀資料夾、標題、待辦清單，以及編輯器中的 SQL 程式碼區塊">
+      <img class="only-dark" src="../../flownotes/assets/main-dark.png" width="1440" height="900" alt="深色主題下的同一則筆記與開啟的大綱">
+    </div>
+  </div>
+</section>
+
+
+<section id="features">
+  <div class="container">
+    <div class="section-head">
+      <h2>功能</h2>
+      <p>由你的主機提供服務的核心功能。</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-file"/></svg></div>
+        <h3>純 Markdown 檔案</h3>
+        <p>每則筆記一個 Markdown 檔，側邊欄每個資料夾對應一個實際資料夾。檔案可用任何編輯器開啟、用任何工具同步，或複製到任何地方。在應用程式外變更的檔案會在幾秒內出現在瀏覽器。</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-search"/></svg></div>
+        <h3>搜尋</h3>
+        <p>搜尋標題與內文，並在結果中標示相符字詞。中文、日文與韓文以子字串比對，因此短片段就足夠。</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-command"/></svg></div>
+        <h3>Markdown 編輯器</h3>
+        <p>標題、清單、表格、引用與程式碼區塊，底層始終是 Markdown。標題大綱在筆記名稱左側的按鈕後方；其他筆記的連結會就地開啟，筆記存在時顯示藍色，不存在時顯示紅色。輸入 <code>/</code> 開啟指令選單，或貼上截圖以上傳並插入。編輯會自動儲存。</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-users"/></svg></div>
+        <h3>獨立帳號</h3>
+        <p>每個帳號有自己的筆記與圖片，看不到其他人的。管理員可建立帳號、重設密碼、限制儲存空間或結束工作階段，但不能閱讀任何人的筆記。</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-save"/></svg></div>
+        <h3>垃圾桶與匯出</h3>
+        <p>刪除的筆記會進入垃圾桶並保留指定天數，通知會提供復原。帳號的筆記可隨時匯出為 Markdown 檔案的 ZIP。</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-globe"/></svg></div>
+        <h3>離線運作</h3>
+        <p>頁面、編輯器、圖示與字型都由你的伺服器提供。七種介面語言，包括完整由右至左版面的阿拉伯文，以及淺色、深色與系統主題和六種強調色。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="container">
+    <div class="section-head">
+      <h2>截圖</h2>
+      <p>從執行中的實例以示範帳號擷取。</p>
+    </div>
+    <div class="shots">
+      <figure class="shot">
+        <img src="../../flownotes/assets/main-dark.png" width="1440" height="900" alt="深色主題：含 Personal 與 Work 資料夾的側邊欄、開啟的大綱，以及含待辦清單與 SQL 片段的筆記" loading="lazy">
+        <figcaption>深色主題、開啟大綱、同一則筆記</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="../../flownotes/assets/settings-light.png" width="1440" height="900" alt="設定頁：帳號與密碼、外觀（主題、語言與強調色）" loading="lazy">
+        <figcaption>設定：帳號、外觀、強調色</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="../../flownotes/assets/mobile-light.png" width="390" height="844" alt="手機尺寸版面：漢堡按鈕、大綱切換、路徑列與編輯器畫布" loading="lazy">
+        <figcaption>390 px 寬，抽屜關閉</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+<section id="deploy">
+  <div class="container">
+    <div class="section-head">
+      <h2>部署</h2>
+      <p>Docker 搭配 Compose，一個連接埠與一個目錄。沒有外部資料庫、郵件伺服器或需安裝的憑證。</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step__num">01</div>
+        <div>
+          <h3>啟動容器</h3>
+          <p>從原始碼建置，或在步驟 2 拉取已發布的映像。若缺少 <code>./data</code>，Docker 會建立它，entrypoint 會把它交給你的使用者 ID，因此 Markdown 檔案屬於該使用者。</p>
+          <div class="copy-wrap">
+            <button class="copy" type="button" data-copy>複製</button>
+            <pre><code>git clone https://github.com/noelbennettz/flownotes.git
+cd flownotes
+mkdir -p data
+docker compose up -d --build
+docker compose ps</code></pre>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step__num">02</div>
+        <div>
+          <h3>或拉取已發布的映像</h3>
+          <p>套件是公開的，因此 <code>docker pull</code> 不需登入，儲存庫的 Compose 檔也保留相同的磁碟區與連接埠。</p>
+          <div class="copy-wrap">
+            <button class="copy" type="button" data-copy>複製</button>
+            <pre><code>docker compose -f docker-compose.ghcr.yml up -d
+docker compose -f docker-compose.ghcr.yml logs -f flownotes</code></pre>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step__num">03</div>
+        <div>
+          <h3>建立管理員</h3>
+          <p>開啟 <code>http://your-server:8000/</code>。尚無帳號時，服務會將你導向 <code>/setup</code>；在那裡建立的帳號就是第一位管理員，其他人員從 Settings 新增。<code>docker compose ps</code> 應在幾秒內顯示 <code>healthy</code>，<code>/healthz</code> 不需登入即可回應 <code>{"ok": true}</code>。</p>
+        </div>
+      </div>
+    </div>
+    <p class="note">
+      <strong>Rootless Docker：</strong>容器使用者預設為 1000，會對應到
+      sub-uid，無法寫入屬於你的 <code>./data</code>。請在 <code>.env</code> 設定 <code>FLOWNOTES_UID=0</code>
+      與 <code>FLOWNOTES_GID=0</code>，讓容器以你自己的使用者身分寫入檔案；一般 rootful 安裝保留預設值即可。
+    </p>
+  </div>
+</section>
+
+<section id="operators">
+  <div class="container">
+    <div class="section-head">
+      <h2>維運</h2>
+      <p>執行環境、資料配置與反向代理設定。</p>
+    </div>
+    <dl class="specs specs--list">
+      <div><dt>程序</dt><dd>連接埠 8000 上的單一 Python 程序，同時提供 API 與靜態用戶端。登入節流、目錄樹快取與背景索引同步都存在記憶體中，因此除非設定 <code>FLOWNOTES_ALLOW_MULTI=1</code>，否則第二個程序會拒絕啟動。</dd></div>
+      <div><dt>資料</dt><dd><code>data/notes/&lt;account&gt;/</code> 存 Markdown，<code>data/uploads/&lt;account&gt;/</code> 存圖片，<code>index.db</code> 存帳號與搜尋索引，<code>settings.json</code> 存伺服器設定，<code>.session-secret</code> 存 cookie 金鑰，以及垃圾桶。全部都在同一個 bind mount 下。</dd></div>
+      <div><dt>備份</dt><dd>停止容器並複製 <code>data/</code>。筆記寫入是原子的，因此 <code>data/notes/</code> 也可在執行中複製；上傳期間取得的副本可能包含該張不完整圖片。</dd></div>
+      <div><dt>帳號</dt><dd>建立第一位管理員的人也會接手單一使用者配置中留下的筆記與圖片。若連接埠可被其他人連上，請事先設定 <code>FLOWNOTES_SETUP_TOKEN</code>。</dd></div>
+      <div><dt>存取</dt><dd>純 HTTP：工作階段 cookie 為 <code>HttpOnly</code> 與 <code>SameSite=Lax</code>，但非 <code>Secure</code>，因此區網位址可用。請在前方終止 TLS 並把 <code>FLOWNOTES_TRUSTED_PROXIES</code> 設為代理位址；否則每個請求看起來都來自代理，登入限制會把它們合併計算。</dd></div>
+      <div><dt>儲存</dt><dd><code>FLOWNOTES_UPLOAD_QUOTA_MB</code> 限制每個帳號的圖片；超過上限的上傳會被拒絕且不留下檔案。<code>python -m app.cli gc-uploads --apply</code> 會移除不再被任何筆記參照的圖片。</dd></div>
+      <div><dt>索引</dt><dd>搜尋索引由檔案推導，可透過 <code>POST /api/resync</code> 或刪除 <code>index.db</code> 重建。該資料庫也存有帳號，因此刪除前請先匯出筆記。</dd></div>
+      <div><dt>升級</dt><dd>拉取或重建映像並重新啟動；筆記與圖片不受影響。結構描述變更時會先寫入 <code>data/accounts-backup.json</code>，因此無論如何都請保留 <code>data/</code> 的副本。</dd></div>
+      <div><dt>移除</dt><dd><code>./data</code> 是 bind mount，因此 <code>docker compose down -v</code> 不會動到它。移除部署意味著刪除容器、映像、該目錄及你加入的任何代理設定。儲存庫的 DOCS.md 列出每條指令會刪除什麼。</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="container">
+    <div class="section-head">
+      <h2>限制</h2>
+      <p>服務不做的事，以及各項功能的限制。</p>
+    </div>
+    <ul class="checks">
+      <li><strong>單一程序與記憶體內節流。</strong> 登入失敗在記憶體中計數：每個位址與帳號五分鐘內十次，每個位址三十次。重新啟動會清除計數，且除非設定 <code>FLOWNOTES_ALLOW_MULTI=1</code>，第二個程序會拒絕啟動。</li>
+      <li><strong>多裝置編輯，非即時輸入。</strong> 同一帳號的多台裝置可同時開啟同一則筆記：可見的分頁每隔幾秒檢查筆記與側邊欄變更。儲存會合併不同位置的編輯，衝突區塊則逐字合併；只有相同字元重疊時會保留已儲存文字，並把另一方存成 <code>(conflict …)</code> 副本。沒有逐字串流、線上狀態或游標共享。</li>
+      <li><strong>管理員存取。</strong> 管理員無法開啟其他帳號的筆記。遺失的筆記需從檔案系統或備份復原。</li>
+      <li><strong>圖片存取。</strong> <code>/uploads</code> 不是公開的：圖片只提供給擁有者或管理員。單一使用者配置留下的圖片沒有擁有者資料夾，因此只有管理員能讀取。</li>
+    </ul>
+    <p class="note">
+      <strong>沒有 HTTPS。</strong> 應用程式監聽純 HTTP，映像也不含憑證、ACME 用戶端或 HSTS 標頭。
+      對外開放前請放在 TLS 代理後方；另一個選項是把發布的連接埠留在區網內。
+    </p>
+  </div>
+</section>
+
+
+<section id="specs">
+  <div class="container">
+    <div class="section-head">
+      <h2>技術細節</h2>
+      <p>部署的固定值。</p>
+    </div>
+    <dl class="specs">
+      <div><dt>映像</dt><dd class="mono">ghcr.io/noelbennettz/flownotes</dd></div>
+      <div><dt>平台</dt><dd>linux/amd64, linux/arm64</dd></div>
+      <div><dt>連接埠</dt><dd>8000</dd></div>
+      <div><dt>狀態</dt><dd><code>./data</code> bind mount：筆記、上傳、index.db、settings.json、<code>.session-secret</code>、垃圾桶</dd></div>
+      <div><dt>技術堆疊</dt><dd>Python 3.11 以上、FastAPI、SQLite FTS5、原生 JavaScript 用戶端、編輯器使用 Tiptap</dd></div>
+      <div><dt>未儲存工作</dt><dd>600 ms 自動儲存，並在瀏覽器中保留最後未儲存文字的副本直到伺服器收到</dd></div>
+      <div><dt>語言</dt><dd>7 種：英文、阿拉伯文、西班牙文、法文、俄文、簡體中文與繁體中文</dd></div>
+      <div><dt>授權</dt><dd>MIT</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <h2>常見問題</h2>
+      <p>設定與維運的常見問題。</p>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>筆記存在哪裡？</summary>
+        <p>在 <code>data/notes/&lt;account&gt;/</code>：每則筆記一個 <code>.md</code> 檔，資料夾就是實際資料夾。<code>data/index.db</code> 存帳號與搜尋索引；搜尋資料表由檔案重建，帳號資料列不會，因此刪除資料庫前請先複製。Markdown 檔案是筆記內容唯一的副本。</p>
+      </details>
+      <details>
+        <summary>網頁介面使用中時，可以在應用程式外編輯檔案嗎？</summary>
+        <p>可以。對於最後一分鐘內使用過的帳號，背景工作每兩秒比較磁碟與索引；之後搜尋會在最後一次掃描超過兩秒時自行同步索引。無論哪種方式，外部編輯不需重新啟動就會出現。若檔案在瀏覽器開啟同一則筆記時變更，可見分頁會在幾秒內察覺：乾淨的編輯器會載入新文字，儲存則會依<a href="#limits">限制</a>所述合併兩個版本。</p>
+      </details>
+      <details>
+        <summary>沒有網際網路也能運作嗎？</summary>
+        <p>頁面、樣式表、編輯器套件與每個圖示都來自你自己的伺服器，Content-Security-Policy 也只允許此來源。不會從 CDN、字型服務或圖示主機取得任何內容。</p>
+      </details>
+      <details>
+        <summary>如何重設管理員密碼？</summary>
+        <p>在伺服器上執行 <code>python -m app.cli passwd admin</code>，或 <code>docker compose exec -it flownotes python -m app.cli passwd admin</code>。它直接寫入資料庫，因此不需重新啟動，且該帳號既有的工作階段會結束。</p>
+      </details>
+      <details>
+        <summary>如何備份或搬移實例？</summary>
+        <p>複製 <code>data/</code>（筆記、上傳、<code>index.db</code> 與 <code>.session-secret</code>），並在新主機以相同目錄啟動容器。保留工作階段密鑰可讓所有人維持登入；移除只會讓大家登出。</p>
+      </details>
+      <details>
+        <summary>如何在前方加上反向代理？</summary>
+        <p>使用 Caddy 只需兩行：<code>notes.example.com { reverse_proxy 127.0.0.1:8000 }</code>。使用 nginx 則加上 <code>proxy_pass http://127.0.0.1:8000;</code> 與 <code>proxy_set_header Host $host;</code>，並把 <code>client_max_body_size</code> 提高到至少 21m，避免 20 MB 圖片上傳被拒絕。不需要 WebSocket 升級。把 <code>FLOWNOTES_TRUSTED_PROXIES</code> 設為代理位址，讓登入限制看到真實用戶端，並把發布的連接埠綁定到 <code>127.0.0.1</code>，避免純 HTTP 暴露在網路上。</p>
+      </details>
+      <details>
+        <summary>為什麼採用 MIT 授權？</summary>
+        <p>Flow Notes 使用 MIT 授權，以便被使用、修改與再散布。授權要求在副本中包含著作權與許可聲明。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="fine"><strong>Flow Notes</strong> 是自架 Markdown 筆記伺服器，授權 MIT。
+      自架 Docker 工具：<a href="../amneziawg-ui/">AmneziaWG Web UI</a> 與
+      <a href="../imail/">iMail</a>。</p>
+    <nav aria-label="頁尾導覽">
+      <a href="https://github.com/noelbennettz/flownotes">原始碼</a>
+      <a href="https://github.com/noelbennettz/flownotes/blob/master/README.md">文件</a>
+      <a href="https://github.com/noelbennettz/flownotes/pkgs/container/flownotes">容器</a>
+      <a href="https://github.com/noelbennettz/flownotes/blob/master/LICENSE">授權</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Flow Notes",
+  "description": "單一 Docker 容器執行的自架 Markdown 筆記伺服器：瀏覽器編輯器、搜尋、獨立帳號、垃圾桶與匯出；每則筆記都是磁碟上的純文字檔。",
+  "operatingSystem": "Linux (Docker)",
+  "applicationCategory": "ProductivityApplication",
+  "url": "https://noelbennettz.github.io/zh-hant/flownotes/",
+  "license": "https://opensource.org/license/mit",
+  "codeRepository": "https://github.com/noelbennettz/flownotes"
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+/* AmneziaWG Web UI — the product page in the panel's own look, on the shared
+   M3 contract (m3.css).
+
+   Seed: the tokens come from internal/panel/assets/app.css and the login page
+   — the neutral surfaces, 1px borders, the 12px card, the 52px top bar and
+   the one blue accent. No web fonts: the panel uses the system stack too.
+   Signature: the panel shell — the top-bar brand with its "web ui" pill,
+   panel cards (a head with an icon and a divider over the body) and
+   table-style specs. */
+
+/* AmneziaWG Web UI — the product page in the panel's own look, on the shared
+   skeleton (m3.css).
+
+   Seed: the tokens come from internal/panel/assets/app.css and the login page
+   — neutral surfaces, 1px borders, the 12px card and the one blue accent.
+   Signature: the panel shell — panel cards (a head with an icon and a divider
+   over the body) and table-style specs. */
+
+:root {
+  color-scheme: light;
+
+  --md-sys-color-primary: #1f5bdc;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-surface: #f7f8fa;
+  --md-sys-color-surface-container-low: #f1f3f6;
+  --md-sys-color-surface-container: #eaeef2;
+  --md-sys-color-surface-container-high: #e2e7ec;
+  --md-sys-color-on-surface: #16191d;
+  --md-sys-color-on-surface-variant: #56606b;
+  --md-sys-color-outline: #6b7682;
+  --md-sys-color-outline-variant: #d6dce4;
+
+  /* Aliases used below. */
+  --elev: var(--md-sys-color-surface-container-low);
+  --card: #ffffff;
+  --hover: var(--md-sys-color-surface-container-high);
+  --ink: var(--md-sys-color-on-surface);
+  --muted: var(--md-sys-color-on-surface-variant);
+  --rule: var(--md-sys-color-outline-variant);
+  --rule-strong: var(--md-sys-color-outline);
+  --primary: var(--md-sys-color-primary);
+  --on-primary: var(--md-sys-color-on-primary);
+  --ok: #15803d;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* The panel's #4f7cff cannot carry white text at 4.5:1, so the dark primary
+     is its lighter tint and the filled button uses dark text — the same trade
+     iMail makes for its blue. */
+  --md-sys-color-primary: #8fb3ff;
+  --md-sys-color-on-primary: #0a1a3d;
+  --md-sys-color-surface: #0f1216;
+  --md-sys-color-surface-container-low: #151a20;
+  --md-sys-color-surface-container: #1b2129;
+  --md-sys-color-surface-container-high: #232b34;
+  --md-sys-color-on-surface: #e8ecf0;
+  --md-sys-color-on-surface-variant: #a6b0bb;
+  --md-sys-color-outline: #7f8a96;
+  --md-sys-color-outline-variant: #2a323c;
+
+  --card: var(--md-sys-color-surface-container);
+  --ok: #4ade80;
+}
+
+a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+a:hover { color: var(--ink); }
+code, pre { font-family: var(--md-sys-font-mono); }
+
+/* Feature cards: the panel's card — head with icon and divider over the body */
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.card {
+  border: 1px solid var(--rule);
+  border-radius: var(--md-sys-shape-md);
+  background: var(--card);
+  overflow: hidden;
+  transition: border-color var(--md-sys-motion-short) var(--md-sys-easing-standard);
+}
+.card:hover { border-color: var(--rule-strong); }
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.card-head .icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--primary);
+}
+.card-head .icon svg { width: 15px; height: 15px; }
+.card-head h3 {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.card-body { padding: 14px 16px 16px; }
+.card-body p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+/* Split blocks */
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  align-items: start;
+}
+.split > * { min-width: 0; }
+.checks { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.checks li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 0.93rem;
+  overflow-wrap: anywhere;
+}
+.checks li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.checks strong { color: var(--ink); }
+
+.note {
+  margin: 20px 0 0;
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-radius: var(--md-sys-shape-md);
+  background: var(--elev);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.note strong { color: var(--ink); }
+
+/* Deploy steps */
+
+.steps { counter-reset: step; display: grid; gap: 14px; }
+.step {
+  counter-increment: step;
+  position: relative;
+  min-width: 0;
+  padding: 22px 24px 22px 64px;
+  border: 1px solid var(--rule);
+  border-radius: var(--md-sys-shape-md);
+  background: var(--card);
+}
+.step::before {
+  content: counter(step);
+  position: absolute;
+  left: 22px;
+  top: 22px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.step h3 { margin: 0 0 6px; font-size: 1rem; font-weight: 600; }
+.step p { margin: 0 0 12px; color: var(--muted); font-size: 0.93rem; }
+.step p:last-child { margin-bottom: 0; }
+
+/* Code */
+
+pre {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid #26262b;
+  border-radius: var(--md-sys-shape-sm);
+  background: #0f0f11;
+  color: #ededf0;
+  font-size: 0.8rem;
+  line-height: 1.65;
+  overflow-x: auto;
+  max-width: 100%;
+}
+pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+}
+.copy-wrap { position: relative; min-width: 0; padding-top: 34px; }
+.copy-wrap pre { max-width: 100%; }
+.copy {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--rule);
+  border-radius: var(--md-sys-shape-sm);
+  background: var(--card);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--md-sys-motion-short) var(--md-sys-easing-standard),
+    border-color var(--md-sys-motion-short) var(--md-sys-easing-standard),
+    color var(--md-sys-motion-short) var(--md-sys-easing-standard);
+}
+.copy:hover {
+  background: var(--hover);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.copy.ok { border-color: var(--ok); color: var(--ok); }
+
+code {
+  padding: 1px 5px;
+  border: 1px solid var(--rule);
+  border-radius: var(--md-sys-shape-xs);
+  background: var(--elev);
+  color: var(--ink);
+  font-size: 0.86em;
+  overflow-wrap: anywhere;
+}
+
+/* Technical details: table-style rows (uppercase labels, hairline dividers) */
+
+.specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 40px;
+  margin: 0;
+  padding: 4px 20px;
+  border: 1px solid var(--rule);
+  border-radius: var(--md-sys-shape-md);
+  background: var(--card);
+}
+.specs div {
+  display: grid;
+  grid-template-columns: 122px 1fr;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.specs dt {
+  padding-top: 2px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.specs dd { margin: 0; font-size: 0.9rem; overflow-wrap: anywhere; }
+.mono { font-family: var(--md-sys-font-mono); font-size: 0.82rem; }
+
+/* FAQ */
+
+.faq {
+  max-width: 880px;
+  padding: 0 22px;
+  border: 1px solid var(--rule);
+  border-radius: var(--md-sys-shape-md);
+  background: var(--card);
+}
+.faq details {
+  padding: 15px 0;
+  border-top: 1px solid var(--rule);
+}
+.faq details:first-child { border-top: 0; }
+.faq summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+";
+  color: var(--primary);
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1;
+}
+.faq details[open] summary::after { content: "−"; }
+.faq details p {
+  margin: 10px 0 2px;
+  max-width: 720px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 920px) {
+  .grid, .split, .specs { grid-template-columns: 1fr; }
+  .split { row-gap: 28px; }
+  .specs { gap: 0; padding: 4px 16px; }
+}
+@media (max-width: 560px) {
+  .step { padding: 20px 18px 20px 54px; }
+  .step::before { left: 16px; top: 20px; }
+  .faq { padding: 0 16px; }
+  .specs div { grid-template-columns: 100px 1fr; }
+}

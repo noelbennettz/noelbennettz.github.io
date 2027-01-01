@@ -1,0 +1,148 @@
+/* noelbennettz.github.io — the index of the projects, and the specimen page
+   for the shared skeleton in m3.css. Roles come from there; this file seeds
+   the neutral palette, the five row accents and lays out the list.
+
+   Signature: a clean directory list. Rows are list items, not cards: the
+   accent of each project is its number, its hover tint and its arrow. */
+
+:root {
+  color-scheme: light;
+
+  --md-sys-color-primary: #16191d;
+  --md-sys-color-on-primary: #f7f8fa;
+  --md-sys-color-surface: #f7f8fa;
+  --md-sys-color-surface-container-low: #f1f3f6;
+  --md-sys-color-surface-container: #eaeef2;
+  --md-sys-color-surface-container-high: #e2e7ec;
+  --md-sys-color-on-surface: #16191d;
+  --md-sys-color-on-surface-variant: #56606b;
+  --md-sys-color-outline: #6b7682;
+  --md-sys-color-outline-variant: #d6dce4;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --md-sys-color-primary: #e8ecf0;
+  --md-sys-color-on-primary: #16191d;
+  --md-sys-color-surface: #0f1216;
+  --md-sys-color-surface-container-low: #151a20;
+  --md-sys-color-surface-container: #1b2129;
+  --md-sys-color-surface-container-high: #232b34;
+  --md-sys-color-on-surface: #e8ecf0;
+  --md-sys-color-on-surface-variant: #a6b0bb;
+  --md-sys-color-outline: #7f8a96;
+  --md-sys-color-outline-variant: #2a323c;
+}
+
+/* The index is neutral; every project is a primary colour. The role is scoped
+   to the row, so the number, the focus ring and the hover state follow it. */
+.entry.hy2 { --md-sys-color-primary: #456b00; }
+.entry.hy2desk { --md-sys-color-primary: #33587f; }
+.entry.amnezia { --md-sys-color-primary: #9a4300; }
+.entry.imail { --md-sys-color-primary: #1a52b8; }
+.entry.flownotes { --md-sys-color-primary: #44566c; }
+:root[data-theme="dark"] .entry.hy2 { --md-sys-color-primary: #b6e34a; }
+:root[data-theme="dark"] .entry.hy2desk { --md-sys-color-primary: #a9c7fb; }
+:root[data-theme="dark"] .entry.amnezia { --md-sys-color-primary: #ff9a4d; }
+:root[data-theme="dark"] .entry.imail { --md-sys-color-primary: #7aa7ff; }
+:root[data-theme="dark"] .entry.flownotes { --md-sys-color-primary: #b9cde3; }
+
+a { color: inherit; text-decoration: none; }
+
+/* Project list: hairlines, one line of copy and three labels per row. */
+
+.list {
+  margin-bottom: 72px;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+.entry {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 260px 20px;
+  gap: 20px;
+  align-items: start;
+  padding: 22px 8px;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  transition: background-color var(--md-sys-motion-short) var(--md-sys-easing-standard);
+}
+.entry:hover {
+  background-color: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+}
+.entry:active {
+  background-color: color-mix(in srgb, var(--md-sys-color-primary) 12%, transparent);
+}
+.num {
+  padding-top: 5px;
+  color: var(--md-sys-color-primary);
+  font-family: var(--md-sys-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+.copy { min-width: 0; }
+.copy h2 {
+  margin: 0 0 3px;
+  font-size: var(--md-sys-type-title-size);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.copy p {
+  margin: 0;
+  max-width: 640px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 0.9rem;
+}
+.meta {
+  padding-top: 5px;
+  justify-self: end;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-font-mono);
+  font-size: 0.7rem;
+  line-height: 1.6;
+  text-align: right;
+}
+.arrow {
+  padding-top: 2px;
+  justify-self: end;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 1rem;
+  line-height: 1.4;
+  transition: color var(--md-sys-motion-short) var(--md-sys-easing-standard),
+    transform var(--md-sys-motion-short) var(--md-sys-easing-standard);
+}
+.entry:hover .arrow {
+  color: var(--md-sys-color-primary);
+  transform: translateX(3px);
+}
+
+/* About: the index look, one narrow column of prose. Kept here rather than in a
+   second stylesheet so it inherits the palette and the contrast checks. */
+
+.about-head { display: block; padding-bottom: 8px; }
+.prose {
+  width: min(100% - 48px, var(--md-sys-max-width));
+  margin: 8px auto 72px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+/* Paragraphs start on the same left edge as the heading, but keep a measure
+   that is comfortable to read. */
+.prose p { margin: 0 0 1.1em; max-width: 40rem; }
+.prose a {
+  color: var(--md-sys-color-on-surface);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.prose a:hover { color: var(--md-sys-color-primary); }
+
+@media (max-width: 900px) {
+  .entry { grid-template-columns: 28px minmax(0, 1fr) 20px; gap: 14px; }
+  .meta { display: none; }
+}
+@media (max-width: 560px) {
+  .prose { width: min(100% - 32px, var(--md-sys-max-width)); }
+  .entry { padding: 18px 0; }
+  .copy h2 { font-size: 1.05rem; }
+  .copy p { font-size: 0.86rem; }
+}

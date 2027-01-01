@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hy2desk — клиент Hysteria 2 для Windows, macOS и Linux</title>
+<meta name="description" content="Открытый клиент Hysteria 2 для Windows, macOS и Linux: профили из share-ссылок, локальные HTTP/SOCKS5-прокси и восстановление системного прокси.">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://noelbennettz.github.io/ru/hy2desk/">
+<link rel="alternate" hreflang="en" href="https://noelbennettz.github.io/hy2desk/">
+<link rel="alternate" hreflang="ru" href="https://noelbennettz.github.io/ru/hy2desk/">
+<link rel="alternate" hreflang="zh-Hant" href="https://noelbennettz.github.io/zh-hant/hy2desk/">
+<link rel="alternate" hreflang="x-default" href="https://noelbennettz.github.io/hy2desk/">
+<link rel="icon" href="../../hy2desk/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../hy2desk/assets/icon.png">
+<script src="../../theme.js"></script>
+<script src="../../lang.js" defer></script>
+<link rel="stylesheet" href="../../m3.css">
+<link rel="stylesheet" href="../../hy2desk/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="noelbennettz">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Hy2desk — клиент Hysteria 2 для Windows, macOS и Linux">
+<meta property="og:description" content="Открытый клиент Hysteria 2 для Windows, macOS и Linux: профили из share-ссылок, локальные HTTP/SOCKS5-прокси и восстановление системного прокси.">
+<meta property="og:url" content="https://noelbennettz.github.io/ru/hy2desk/">
+<meta property="og:image" content="https://noelbennettz.github.io/hy2desk/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hy2desk — клиент Hysteria 2 для Windows, macOS и Linux">
+<meta name="twitter:description" content="Открытый клиент Hysteria 2 для Windows, macOS и Linux: профили из share-ссылок, локальные HTTP/SOCKS5-прокси и восстановление системного прокси.">
+<meta name="twitter:image" content="https://noelbennettz.github.io/hy2desk/assets/og.png">
+<script src="../../hy2desk/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 30 9 18l16-9 7 12"/>
+        <path d="M32 21l7-12 16 9-7 12"/>
+        <path d="M16 30 32 21l16 9-16 9Z"/>
+        <path d="M16 30v15l16 9 16-9V30"/>
+      </svg>
+      <span class="brand-name">noelbennettz</span>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <span class="brand-page">Hy2desk</span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a class="hide-sm" href="#features">Возможности</a>
+      <a class="hide-sm" href="#path">Как это работает</a>
+      <a class="hide-sm" href="#screens">Экраны</a>
+      <a class="hide-sm" href="#install">Скачать</a>
+      <a class="nav-github" href="https://github.com/noelbennettz/hy2desk" target="_blank" rel="noopener">GitHub ↗</a>
+      <details class="lang-menu">
+        <summary aria-label="Язык: Русский">
+          <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>
+          <span class="lang-code" lang="ru">RU</span>
+          <svg class="lang-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <nav class="lang-list" aria-label="Язык">
+          <a href="/hy2desk/" hreflang="en" lang="en">English</a>
+          <a href="/ru/hy2desk/" hreflang="ru" lang="ru" aria-current="page">Русский</a>
+          <a href="/zh-hant/hy2desk/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+        </nav>
+      </details>
+      <button class="theme-toggle" type="button" aria-pressed="false">Тёмная</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="container">
+    <div>
+      <p class="eyebrow"><span class="dot"></span>Hysteria 2 · Windows · macOS · Linux</p>
+      <h1>Клиент Hysteria 2<br><span class="accent">для компьютера.</span></h1>
+      <p class="lede">
+        Hy2desk — клиент Hysteria 2 для Windows 10+, macOS 12+ и Linux.
+        Он подключается к серверу по share-ссылке <code>hysteria2://</code> и
+        предоставляет локальные HTTP- и SOCKS5-прокси без TUN-устройства,
+        прав администратора, аккаунта и файла конфигурации.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#install">Скачать</a>
+        <a class="btn" href="https://github.com/noelbennettz/hy2desk" target="_blank" rel="noopener">Исходный код на GitHub ↗</a>
+      </div>
+      <div class="pills">
+        <span class="pill">Windows 10+</span>
+        <span class="pill">macOS 12+</span>
+        <span class="pill">Linux x64</span>
+        <span class="pill">HTTP + SOCKS5</span>
+        <span class="pill">AGPL-3.0</span>
+        <span class="pill"><span id="release-version">0.1.0</span> · <span id="release-date">alpha</span></span>
+      </div>
+    </div>
+
+    <figure class="status-panel" aria-label="Пример экрана подключения Hy2desk">
+      <div class="status-head">
+        <span class="dot" aria-hidden="true"></span>
+        <strong>Подключено</strong>
+      </div>
+      <div class="status-sub">
+        Home
+        <span class="proxy-pill">Системный прокси задан</span>
+      </div>
+      <div class="addr-line">home.example.com:443</div>
+      <div class="metrics">
+        <span>Задержка <b>42 ms</b></span>
+        <span>Трафик <b>↑ 12 KB/s · ↓ 1.2 MB/s</b></span>
+      </div>
+      <div class="profile-row">
+        <span class="who"><span class="name">Home</span><span class="use">Используется</span></span>
+        <span class="kebab" aria-hidden="true">⋮</span>
+      </div>
+      <div class="status-actions">
+        <span class="fab primary" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
+        </span>
+        <span class="fab" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </span>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="features">
+  <div class="container">
+    <div class="section-head">
+      <h2>Возможности</h2>
+      <p>На главном экране — карточка состояния, список профилей и одна кнопка
+        питания. Адрес сервера, трафик в реальном времени и задержка скрыты,
+        пока их не включить в настройках.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <h3>Профили из share-ссылок</h3>
+        <p>Вставьте ссылку <code>hysteria2://</code> или <code>hy2://</code> либо заполните поля вручную. Диалог также читает ссылку из буфера обмена. Компактный режим скрывает адрес сервера, трафик и задержку, пока вы их не включите.</p>
+      </article>
+      <article class="card">
+        <h3>Снимок и восстановление системного прокси</h3>
+        <p>Перед подключением Hy2desk сохраняет текущий системный прокси в <code>proxy-state.json</code> и направляет HTTP на локальный релей. Снимок восстанавливается при отключении, выходе ядра, закрытии приложения или следующем запуске после сбоя. Если восстановление не удалось, в настройках остаётся строка сброса системного прокси.</p>
+      </article>
+      <article class="card">
+        <h3>Только loopback-прокси</h3>
+        <p>HTTP слушает <code>127.0.0.1:8080</code>, SOCKS5 — <code>127.0.0.1:1080</code>; при занятом порте берётся следующий свободный. Перед встроенным ядром Hysteria стоит считающий TCP-релей, поэтому трафик в реальном времени считает байты, переданные релеем.</p>
+      </article>
+      <article class="card">
+        <h3>Трей и окно</h3>
+        <p>Меню в трее нативное в Windows и macOS и GTK3 в Linux: заголовок состояния, подключить или отключить, переключение профиля с галочкой, открыть окно, настройки и выход. Повторный запуск возвращает скрытое окно, окно запоминает размер и положение.</p>
+      </article>
+      <article class="card">
+        <h3>Подсказки ошибок</h3>
+        <p>Ядро запускается с <code>lazy: true</code>, поэтому Connected означает готовность локальных слушателей. Если запрос позже не проходит, вывод ядра классифицируется в короткую подсказку (неверный пароль, ошибка TLS, заблокирован UDP, неверный хост), а сырой журнал остаётся в диагностике и очищается от секретов перед экспортом.</p>
+      </article>
+      <article class="card">
+        <h3>Без аккаунта и телеметрии</h3>
+        <p>Нет аккаунта, аналитики и проверки обновлений. Профили, пароли и настройки хранятся в вашей папке конфигурации; в POSIX папки и файлы доступны только владельцу. Интерфейс на семи языках, исходный код под AGPL-3.0.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="path">
+  <div class="container">
+    <div class="section-head">
+      <h2>Как это работает</h2>
+      <p>Hy2desk запускает официальное ядро Hysteria 2 дочерним процессом и
+        предоставляет его через два loopback-прокси. Он не перехватывает сетевой
+        интерфейс.</p>
+    </div>
+    <ol class="path">
+      <li class="hop">
+        <strong>Браузер / приложение</strong>
+        <span>Любая программа, читающая системный прокси, или приложение, которое вы сами направляете на <code>127.0.0.1</code>.</span>
+      </li>
+      <li class="hop">
+        <strong>Локальный релей</strong>
+        <span>HTTP <code>:8080</code> и SOCKS5 <code>:1080</code> принимают соединение и считают байты в обе стороны.</span>
+      </li>
+      <li class="hop">
+        <strong>Ядро Hysteria</strong>
+        <span>Официальный бинарник (<code>v2.14.1</code>) слушает случайные внутренние loopback-порты и читает сгенерированный YAML сессии.</span>
+      </li>
+      <li class="hop">
+        <strong>Hysteria 2</strong>
+        <span>QUIC-рукопожатие происходит при первом запросе; <code>lazy: true</code> откладывает его до этого момента, и ядро повторяет попытку при следующем запросе.</span>
+      </li>
+      <li class="hop">
+        <strong>Ваш сервер</strong>
+        <span>Share-ссылка задаёт хост и порт: <code>hysteria2://…@host:port</code>.</span>
+      </li>
+    </ol>
+    <p class="flow-note">
+      <strong>Без TUN-устройства, виртуального адаптера и прав администратора.</strong> Приложения, игнорирующие настройки прокси,
+      не проксируются. SOCKS5 UDP associate обходит считающий релей, поэтому UDP не входит в трафик в реальном времени.
+    </p>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="container">
+    <div class="section-head">
+      <h2>Экраны</h2>
+      <p>Главный экран и экран настроек. Редактирование профиля, диагностика,
+        «о программе» и лицензии — в одном клике.</p>
+    </div>
+    <div class="shots">
+      <figure>
+        <div class="shot-frame">
+          <img src="../../hy2desk/assets/home.png" width="430" height="640" loading="lazy" alt="Главный экран Hy2desk: карточка Connected с профилем Home над списком Profiles, где Home отмечен In use, а кнопки питания и добавления — внизу справа.">
+        </div>
+        <figcaption>Главный экран: карточка состояния, список профилей, кнопка питания и кнопка добавления.</figcaption>
+      </figure>
+      <figure>
+        <div class="shot-frame">
+          <img src="../../hy2desk/assets/settings.png" width="430" height="640" loading="lazy" alt="Экран настроек Hy2desk: переключатели Display для адреса сервера, трафика и проверки задержки при запуске, тема и язык, затем раздел System proxy.">
+        </div>
+        <figcaption>Настройки: переключатели отображения, тема и язык, затем системный прокси и общие параметры.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="container">
+    <div class="section-head">
+      <h2>Скачивание и установка</h2>
+      <p>Собирается CI на каждой платформе из этого репозитория. Сборки пока не
+        подписаны кодом, поэтому Windows и macOS при первом запуске просят
+        однократное подтверждение.</p>
+    </div>
+    <div class="release">
+      <div class="meta">
+        <span class="version">HY2DESK <strong id="release-version-2">0.1.0</strong></span>
+        <span class="sub">Windows · macOS · Linux · ядро v2.14.1 в комплекте</span>
+      </div>
+      <a class="btn" href="https://github.com/noelbennettz/hy2desk/releases">Все релизы</a>
+    </div>
+    <div class="downloads">
+      <a class="download" href="https://github.com/noelbennettz/hy2desk/releases" data-asset="windows">
+        <strong>Windows x64</strong>
+        <span>Установщик MSI</span>
+      </a>
+      <a class="download" href="https://github.com/noelbennettz/hy2desk/releases" data-asset="mac-arm">
+        <strong>macOS Apple Silicon</strong>
+        <span>arm64 DMG</span>
+      </a>
+      <a class="download" href="https://github.com/noelbennettz/hy2desk/releases" data-asset="mac-x64">
+        <strong>macOS Intel</strong>
+        <span>x64 DMG</span>
+      </a>
+      <a class="download" href="https://github.com/noelbennettz/hy2desk/releases" data-asset="linux">
+        <strong>Linux x64</strong>
+        <span>Пакет DEB</span>
+      </a>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="num">01</span>
+        <h3>Скачайте</h3>
+        <p>Возьмите пакет для своей системы. В каждом релизе рядом с установщиками лежат <code>SHA256SUMS.txt</code> и <code>BUILD-INFO.txt</code>.</p>
+      </div>
+      <div class="step">
+        <span class="num">02</span>
+        <h3>Установите</h3>
+        <p>В Windows при запросе SmartScreen выберите «Подробнее» → «Выполнить в любом случае». В macOS нажмите на приложение правой кнопкой и выберите «Открыть». В Debian/Ubuntu выполните <code>sudo apt install ./hy2desk_…deb</code>.</p>
+      </div>
+      <div class="step">
+        <span class="num">03</span>
+        <h3>Добавьте профиль</h3>
+        <p>Откройте приложение, нажмите + и вставьте <code>hysteria2://</code>-ссылку сервера. Открытие ссылки из браузера или другого приложения тоже открывает диалог импорта, пока без подключения.</p>
+      </div>
+      <div class="step">
+        <span class="num">04</span>
+        <h3>Подключитесь</h3>
+        <p>Нажмите кнопку питания. При запуске приложение по умолчанию переподключается к последнему выбранному профилю; отключите Connect automatically on launch в Settings → General, если хотите стартовать без подключения.</p>
+      </div>
+    </div>
+    <p class="note">
+      <strong>Сборки без подписи.</strong> Подписи кода пока нет. Проверьте загрузку по
+      <code>SHA256SUMS.txt</code> перед установкой; при первом запуске Windows SmartScreen и
+      macOS Gatekeeper требуют однократного подтверждения «выполнить в любом случае» / «Открыть»
+      через контекстное меню, как описано выше.
+    </p>
+    <p class="note">
+      <strong>Контрольные суммы.</strong> В каталоге загрузки выполните
+      <code>sha256sum -c SHA256SUMS.txt --ignore-missing</code> (или <code>shasum -a 256 -c</code> в
+      macOS). <code>BUILD-INFO.txt</code> записывает тег, коммит и версию встроенного ядра.
+    </p>
+  </div>
+</section>
+
+<section id="specs">
+  <div class="container">
+    <div class="section-head">
+      <h2>Характеристики</h2>
+    </div>
+    <dl class="specs">
+      <div><dt>Пакет</dt><dd><code>us.leaf3stones.hy2desk</code></dd></div>
+      <div><dt>Версия</dt><dd><span id="release-version-3">0.1.0</span>, git-тег / версия релиза</dd></div>
+      <div><dt>Требуется</dt><dd>Windows 10+ x64; macOS 12+ (arm64 или x64); Linux x64 с GNOME или KDE для автоматического прокси</dd></div>
+      <div><dt>Ядро</dt><dd>Официальное ядро Hysteria 2 <code>v2.14.1</code>, закреплено по SHA-256 для каждой платформы в <code>core/core.properties</code> и повторно проверяется при распаковке</dd></div>
+      <div><dt>Локальный HTTP-прокси</dt><dd><code>127.0.0.1:8080</code> по умолчанию; при занятом порте — следующий свободный; только loopback, без аутентификации</dd></div>
+      <div><dt>Локальный SOCKS5</dt><dd><code>127.0.0.1:1080</code> по умолчанию; только loopback; UDP associate обходит считающий релей</dd></div>
+      <div><dt>Системный прокси</dt><dd>Windows: параметры интернета HKCU + широковещательное сообщение WinINET; macOS: <code>networksetup</code> для каждой службы; Linux: GNOME <code>gsettings</code> или KDE <code>kioslaverc</code>; снимок в <code>proxy-state.json</code></dd></div>
+      <div><dt>Интеграция с рабочим столом</dt><dd>Нативное меню в трее (GTK3 в Linux), один экземпляр, ссылки <code>hysteria2://</code>/<code>hy2://</code>, необязательный запуск при входе, уведомления при сбоях, запоминание границ окна</dd></div>
+      <div><dt>Данные</dt><dd><code>profiles.json</code>, <code>settings.json</code>, <code>proxy-state.json</code> и <code>logs/</code> в папке конфигурации пользователя; YAML сессии — в папке кеша (0600 в POSIX)</dd></div>
+      <div><dt>Языки</dt><dd>7 языков: английский, арабский, испанский, французский, русский, упрощённый и традиционный китайский</dd></div>
+      <div><dt>Стек</dt><dd>Kotlin + Compose Multiplatform (Material 3), JNA для широковещательного сообщения о прокси в Windows и меню GTK в Linux</dd></div>
+      <div><dt>Лицензия</dt><dd>AGPL-3.0 для Hy2desk; встроенное ядро Hysteria сохраняет лицензию MIT</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <h2>Частые вопросы</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Это бесплатно?</summary>
+        <p>Да. Hy2desk — свободное ПО под AGPL-3.0; исходный код, скрипты сборки и release-workflow находятся в репозитории. Вы платите только за собственный сервер, если он у вас есть.</p>
+      </details>
+      <details>
+        <summary>Нужны ли права администратора или TUN-устройство?</summary>
+        <p>Нет. Hy2desk запускает ядро обычным дочерним процессом, предоставляет loopback-прокси HTTP и SOCKS5 и направляет системный HTTP-прокси на релей. Через туннель идут только программы, учитывающие настройки прокси; приложение не перехватывает весь трафик машины.</p>
+      </details>
+      <details>
+        <summary>Есть ли версия для Android?</summary>
+        <p>Да. <a href="../Hy2droid/">Hy2droid</a> — приложение для Android; оно использует тот же протокол, модель профилей и построитель YAML Hysteria 2, а для полного туннеля задействует VPN-сервис Android. Hy2desk — настольное приложение, работающее только через прокси, без root и прав администратора.</p>
+      </details>
+      <details>
+        <summary>Почему локальный прокси без пароля?</summary>
+        <p>Браузеры, использующие системный прокси, не могут ответить на запрос пароля 407 в автоматическом сценарии. Слушатели привязаны только к <code>127.0.0.1</code>, поэтому другие машины до них не достучатся; любой локальный процесс с доступом к loopback может пользоваться туннелем, пока он подключён.</p>
+      </details>
+      <details>
+        <summary>Что означает Connected?</summary>
+        <p>Ядро запущено с <code>lazy: true</code>, и его локальные слушатели принимают соединения. Настоящее QUIC-рукопожатие происходит при первом запросе браузера, поэтому неверный пароль или заблокированный UDP-порт проявляются понятной подсказкой после первого запроса, а не при включении питания.</p>
+      </details>
+      <details>
+        <summary>Почему системный прокси не применяется в Linux?</summary>
+        <p>Автоматическое изменение прокси поддерживает GNOME (<code>gsettings</code>) и KDE (<code>kioslaverc</code>). Остальные окружения считаются неподдерживаемыми; в настройках всё равно показывается loopback-адрес с кнопкой копирования, и прокси можно настроить в приложении вручную.</p>
+      </details>
+      <details>
+        <summary>Есть ли версия для iOS или другие протоколы?</summary>
+        <p>Нет. Hy2desk поддерживает Windows, macOS и Linux; <a href="../Hy2droid/">Hy2droid</a> — Android. Оба поддерживают только Hysteria 2: без Hysteria 1, TUIC, VLESS, подписок, правил и раздельного туннелирования.</p>
+      </details>
+      <details>
+        <summary>Собирает ли оно данные или проверяет обновления?</summary>
+        <p>Нет телеметрии, отчётов о сбоях, аккаунта и автоматической проверки обновлений. Сетевой трафик идёт только на ваш сервер Hysteria 2 (и через него — к цели <code>generate_204</code> при проверке задержки). Новые версии скачиваются вручную из Releases.</p>
+      </details>
+      <details>
+        <summary>Где хранятся профили и пароли?</summary>
+        <p>В <code>profiles.json</code> в папке конфигурации пользователя, в открытом виде; в POSIX папка и файлы ограничены вашим пользователем. Облачной синхронизации нет; чтобы перенести профили, скопируйте <code>profiles.json</code>. YAML-файлы сессий удаляются при отключении, а устаревшие — при следующем запуске.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="fine">
+      <strong>Hy2desk</strong> — независимый настольный клиент протокола
+      <a href="https://v2.hysteria.network/">Hysteria 2</a>.
+      Не связан с проектом Hysteria или apernet. Построен на официальном
+      ядре Hysteria 2. Версия для Android: <a href="../Hy2droid/">Hy2droid</a>.
+    </p>
+    <nav aria-label="Нижняя навигация">
+      <a href="https://github.com/noelbennettz/hy2desk" target="_blank" rel="noopener">Исходный код ↗</a>
+      <a href="https://github.com/noelbennettz/hy2desk/blob/main/LICENSE" target="_blank" rel="noopener">Лицензия ↗</a>
+      <a href="https://github.com/noelbennettz/hy2desk/issues" target="_blank" rel="noopener">Проблемы ↗</a>
+      <a href="https://github.com/noelbennettz/hy2desk/releases" target="_blank" rel="noopener">Релизы ↗</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Hy2desk",
+  "description": "Открытый клиент Hysteria 2 для Windows, macOS и Linux: профили из share-ссылок, локальные HTTP/SOCKS5-прокси и восстановление системного прокси.",
+  "operatingSystem": "Windows 10+, macOS 12+, Linux x64",
+  "applicationCategory": "UtilitiesApplication",
+  "url": "https://noelbennettz.github.io/ru/hy2desk/",
+  "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+  "codeRepository": "https://github.com/noelbennettz/hy2desk"
+}
+</script>
+</body>
+</html>

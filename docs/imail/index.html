@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iMail — self-hosted mail server for your own domains</title>
+<meta name="description" content="iMail is a self-hosted Go mail server in one Docker container: SMTP, IMAPS, POP3S, webmail and admin console, with ACME certificates and DKIM.">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://noelbennettz.github.io/imail/">
+<link rel="alternate" hreflang="en" href="https://noelbennettz.github.io/imail/">
+<link rel="alternate" hreflang="ru" href="https://noelbennettz.github.io/ru/imail/">
+<link rel="alternate" hreflang="zh-Hant" href="https://noelbennettz.github.io/zh-hant/imail/">
+<link rel="alternate" hreflang="x-default" href="https://noelbennettz.github.io/imail/">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<script src="../theme.js"></script>
+<script src="../lang.js" defer></script>
+<link rel="stylesheet" href="../m3.css">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="noelbennettz">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="iMail — self-hosted mail server for your own domains">
+<meta property="og:description" content="iMail is a self-hosted Go mail server in one Docker container: SMTP, IMAPS, POP3S, webmail and admin console, with ACME certificates and DKIM.">
+<meta property="og:url" content="https://noelbennettz.github.io/imail/">
+<meta property="og:image" content="https://noelbennettz.github.io/imail/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="iMail — self-hosted mail server for your own domains">
+<meta name="twitter:description" content="iMail is a self-hosted Go mail server in one Docker container: SMTP, IMAPS, POP3S, webmail and admin console, with ACME certificates and DKIM.">
+<meta name="twitter:image" content="https://noelbennettz.github.io/imail/assets/og.png">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="visually-hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.2 2.7-5.5 6-5.5s6 2.3 6 5.5"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17 14.8c2.4.5 4 2.4 4 5.2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 30 9 18l16-9 7 12"/>
+        <path d="M32 21l7-12 16 9-7 12"/>
+        <path d="M16 30 32 21l16 9-16 9Z"/>
+        <path d="M16 30v15l16 9 16-9V30"/>
+      </svg>
+      <span class="brand-name">noelbennettz</span>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <span class="brand-page">iMail</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-sm" href="#features">Features</a>
+      <a class="hide-sm" href="#dns">DNS &amp; TLS</a>
+      <a class="hide-sm" href="#deploy">Deploy</a>
+      <a class="nav-github" href="https://github.com/noelbennettz/imail" target="_blank" rel="noopener">GitHub ↗</a>
+      <details class="lang-menu">
+        <summary aria-label="Language: English">
+          <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>
+          <span class="lang-code" lang="en">EN</span>
+          <svg class="lang-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <nav class="lang-list" aria-label="Language">
+          <a href="/imail/" hreflang="en" lang="en" aria-current="page">English</a>
+          <a href="/ru/imail/" hreflang="ru" lang="ru">Русский</a>
+          <a href="/zh-hant/imail/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+        </nav>
+      </details>
+      <button class="theme-toggle" type="button" aria-pressed="false">Dark</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="container">
+    <div>
+      <p class="eyebrow"><span class="dot"></span>Self-hosted · Docker · AGPL-3.0</p>
+      <h1>A mail server for<br><span class="accent">your own domain.</span></h1>
+      <p class="lede">
+        iMail is a self-hosted mail server that receives mail from other servers,
+        sends mail for your users, and provides a web mailbox and an
+        administration console for every mailbox. One Docker container and one
+        binary; no separate web server, PHP runtime or reverse proxy is required. Configuration, mail database, signing key and
+        certificates sit in one <code>config/</code> folder, so a backup is a
+        folder copy.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#deploy">Deploy</a>
+        <a class="btn" href="https://github.com/noelbennettz/imail" target="_blank" rel="noopener">Source on GitHub ↗</a>
+      </div>
+      <div class="pills">
+        <span class="pill">Status: beta</span>
+        <span class="pill">SMTP · IMAPS · POP3S</span>
+        <span class="pill">IPv4 + IPv6</span>
+        <span class="pill">7 UI languages</span>
+        <span class="pill">SQLite default</span>
+        <span class="pill">AGPL-3.0</span>
+      </div>
+    </div>
+    <div class="hero-shot">
+      <img src="assets/login.png" width="1440" height="900" alt="iMail sign-in page: a blue brand panel with an orbit mark beside the sign-in card">
+    </div>
+  </div>
+</section>
+
+
+<section id="features">
+  <div class="container">
+    <div class="section-head">
+      <h2>What it does</h2>
+      <p>Protocols, mailbox, administration and certificates, all in the same container.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-server"/></svg></div>
+        <h3>Works with standard mail clients</h3>
+        <p>Any standard desktop or mobile mail client can connect directly: SMTP on 25 with STARTTLS for incoming mail, submission on 587 for sending, IMAPS on 993 and POP3S on 995 for reading, POP3 on 110 with STLS required before login. The web interface uses 80 and 443.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-users"/></svg></div>
+        <h3>A mailbox in the browser</h3>
+        <p>Folders, search over the whole mailbox, conversations grouped by message headers, reply, reply-all and forward, and drafts kept on the server so they continue on another device. A signature, stars, print and <code>.eml</code> export. A message can be taken back for ten seconds after sending; junk can be reported or released in one click; a folder exports as mbox or takes <code>.eml</code> files back.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-db"/></svg></div>
+        <h3>Domains, users and quotas</h3>
+        <p>One primary domain plus additional ones, a storage quota per mailbox, and a console for users, domains, DNS records and certificates. A mailbox can also opt into scoped MCP/API tokens so an AI assistant or script acts as that account, and an administrator can switch token access off for the whole server. Seven interface languages, chosen from the browser: the six official UN languages plus Traditional Chinese.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-key"/></svg></div>
+        <h3>Certificate management</h3>
+        <p>TLS mail and HTTPS need a certificate that names your server. iMail can obtain one over ACME (HTTP-01, or DNS-01 with manual records or a Cloudflare token) and renews those two flows itself; you can also upload a PEM pair, and each domain can have its own.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
+        <h3>Email authentication and junk filtering</h3>
+        <p>Outgoing mail is signed with DKIM, so receiving servers can verify the sending domain. Incoming mail is checked against SPF and the sender domain's DMARC policy: when a domain asks for <code>p=reject</code> or <code>p=quarantine</code> and both checks fail, the message goes to Junk with the reason shown. A mailbox can block or allow a sender, and that choice outranks what the server measured. There is no content scoring and no antivirus; put a content filter in front if you need them.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-mail"/></svg></div>
+        <h3>One data directory</h3>
+        <p>SQLite by default; MySQL and PostgreSQL for larger installs. Configuration, database, signing key and certificates live under <code>config/</code>, so a backup is a directory copy and a migration is the same copy to a new host.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section id="deploy">
+  <div class="container">
+    <div class="section-head">
+      <h2>Deploy on a VPS</h2>
+      <p>A host with Docker and Compose, a public IPv4 and/or IPv6 address, and a domain whose DNS you control. Port 25 has to work in both directions and port 80 has to answer for the certificate; check your provider's policy first.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>Clone and create the data directory</h3>
+        <p>The <code>config/</code> directory holds the whole server state: configuration, SQLite database, signing key and TLS material. Back it up and keep it out of version control.</p>
+        <div class="copy-wrap">
+          <button class="copy" type="button" data-copy>Copy</button>
+          <pre><code>git clone https://github.com/noelbennettz/imail.git
+cd imail
+mkdir -p config</code></pre>
+        </div>
+      </div>
+      <div class="step">
+        <h3>Start the published image</h3>
+        <p>This pulls <code>ghcr.io/noelbennettz/imail:latest</code> and publishes the eight mail and web ports. The addresses, ports and the <code>./config</code> path are parameters you can change: <code>docker-compose.example.yml</code> in the repository carries every one of them with a comment, and DOCS.md explains what each does.</p>
+        <div class="copy-wrap">
+          <button class="copy" type="button" data-copy>Copy</button>
+          <pre><code>docker compose -f docker-compose.ghcr.yml up -d
+docker compose -f docker-compose.ghcr.yml logs -f imail</code></pre>
+        </div>
+      </div>
+      <div class="step">
+        <h3>Finish the setup wizard</h3>
+        <p>Open <code>http://your-server-ip/</code> and enter the setup token the container printed at startup: run <code>docker compose logs imail</code> and copy the 24-character token from the line beginning <code>***  Setup token:</code>. The wizard then asks for the database, the administrator account, your domains, the DNS records and TLS.</p>
+        <p>The token exists only during the first run and stops a stranger from finishing setup first. It encrypts nothing, so the administrator password crosses the network in clear text: finish the wizard over an SSH tunnel, a VPN or the machine's console.</p>
+      </div>
+    </div>
+    <p class="note">
+      <strong>Check port 25 first.</strong> Many VPS providers block outbound
+      TCP 25; receiving works, but delivery to other mail servers does not until they lift it.
+      On rootless Docker, publish high host ports instead (<code>8080:80</code>, <code>18443:443</code>, …)
+      because ports below 1024 cannot be bound.
+    </p>
+  </div>
+</section>
+
+
+<section id="dns">
+  <div class="container">
+    <div class="section-head">
+      <h2>DNS records and TLS</h2>
+      <p>Three DNS records decide whether other servers trust your mail: <strong>SPF</strong> lists the hosts allowed to send for your domain, <strong>DKIM</strong> publishes a key that signs each outgoing message, and <strong>DMARC</strong> tells receivers what to do when one of the two checks fails. The setup wizard writes the exact values for every domain; the list below is their shape.</p>
+    </div>
+    <div class="split">
+      <div>
+        <ul class="checks">
+          <li><strong>A and AAAA for the mail host.</strong> Add the families the server actually has, and MX, SPF, DKIM and DMARC for every domain that receives mail.</li>
+          <li><strong>PTR is set at the VPS, not in your zone.</strong> Point reverse DNS at <code>smtp.example.com</code> so receivers can confirm the sending host.</li>
+          <li><strong>TLS covers every hostname clients use.</strong> Usually the apex plus <code>smtp.</code>, <code>imap.</code>, <code>pop.</code> and the web domain.</li>
+          <li><strong>Certificate options.</strong> HTTP-01, DNS-01 (manual or a Cloudflare token), or an upload. HTTP-01 and Cloudflare renew automatically.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="copy-wrap">
+          <button class="copy" type="button" data-copy>Copy</button>
+          <pre><code>@                  A/AAAA  203.0.113.10 / 2001:db8::10
+mail               A/AAAA  same address
+smtp               A/AAAA  same address
+@                  MX      10 smtp.example.com.
+@                  TXT     "v=spf1 a mx ~all"
+default._domainkey TXT     "&lt;from the setup wizard&gt;"
+_dmarc             TXT     "v=DMARC1; p=quarantine; rua=mailto:postmaster@example.com"</code></pre>
+        </div>
+        <p class="note">
+          <strong>Propagation takes longer than the wizard.</strong> Check with <code>dig +short MX example.com</code>,
+          the DKIM TXT record, <code>_dmarc</code>, and <code>dig -x &lt;server-ip&gt;</code> before blaming the server.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="limits">
+  <div class="container">
+    <div class="section-head">
+      <h2>Limits</h2>
+      <p>Constraints to check before moving an MX record.</p>
+    </div>
+    <div class="split">
+      <div>
+        <ul class="checks">
+          <li><strong>Port 25 decides whether mail flows.</strong> Remote servers connect only to port 25 (an MX record has no port field), and outbound 25 is needed to send. Many providers block one or both; a listener on another port helps only the clients you configure yourself.</li>
+          <li><strong>Account names are unique across domains.</strong> <code>alice@one.example</code> and <code>alice@two.example</code> cannot coexist; create <code>alice</code> and <code>alice-sales</code> instead.</li>
+          <li><strong>TLS needs the hostname clients use.</strong> SNI is checked strictly, so every name a client connects to must be in the certificate. Behind a reverse proxy, preserve SNI and the public hostname.</li>
+          <li><strong>Not every certificate renews itself.</strong> HTTP-01 and Cloudflare DNS-01 do; manual DNS-01 records and uploaded certificates you replace by hand.</li>
+          <li><strong>Aliases live in the configuration file.</strong> One address can deliver to several mailboxes and a domain can have a catch-all, but both are edited as JSON rather than in the admin console; a mailbox can then send from its own alias.</li>
+          <li><strong>No scheduled send, labels or calendar.</strong> The send delay is an undo window of at most a minute, a message lives in exactly one folder, and there is no CalDAV or CardDAV.</li>
+        </ul>
+      </div>
+      <div>
+        <p class="note">
+          <strong>One server, one database.</strong> SQLite suits a single small server; MySQL or PostgreSQL
+          are for deployments that need an external database. IPv4-only and IPv6-only hosts both work, and
+          delivery to an address family the host does not have fails as an ordinary temporary error.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="security">
+  <div class="container">
+    <div class="section-head">
+      <h2>Security defaults</h2>
+      <p>What the server does with passwords, TLS and the first run. iMail is in beta: versions may change incompatibly, so back up <code>config/</code> before upgrading.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></div>
+        <h3>Passwords and sessions</h3>
+        <p>Passwords are stored as salted PBKDF2 hashes and must be at least eight characters. Changing one requires the current password and then signs out every existing session; a mailbox can also sign out its other devices without changing the password. MCP/API bearer tokens are stored only as hashes, carry chosen scopes and an optional expiry, and stop working while either the account or the server switch is off. There is no two-factor login.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
+        <h3>TLS settings</h3>
+        <p>TLS 1.2 and 1.3 only, and IMAP is never served without TLS. Outbound delivery verifies the remote certificate and fails instead of falling back to plaintext.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-key"/></svg></div>
+        <h3>First run and secrets</h3>
+        <p><code>config/config.json</code> is written with mode <code>0600</code> inside a <code>0700</code> <code>config/</code> directory, and the SQLite database stays at <code>0600</code>. The setup wizard exists only before the first successful initialisation, and its API requires the one-time token printed in the container log, so finish it on a trusted network and keep <code>config/</code> out of version control.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
+        <h3>Failed sign-ins are limited</h3>
+        <p>Five failures from one address within fifteen minutes block that address for fifteen minutes, across SMTP, IMAP, POP3 and the web login. An account is blocked only when failures keep arriving from several addresses, so one attacker cannot lock its owner out. An administrator can switch the limiter off.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-key"/></svg></div>
+        <h3>Mail waits in a queue</h3>
+        <p>Every outgoing message, including the copy to a local mailbox, is written to a durable queue before it is accepted and is retried for up to 72 hours. The console shows what is waiting and what failed; a failed message can be retried by hand. There is no content filter on the way out.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
+        <h3>Reporting a vulnerability</h3>
+        <p>Use the <strong>Security</strong> tab and <strong>Report a vulnerability</strong> on <a href="https://github.com/noelbennettz/imail">GitHub</a>. If that form is unavailable, open an issue titled “Security contact request” with no technical details. <a href="https://github.com/noelbennettz/imail/blob/main/SECURITY.md">SECURITY.md</a> lists the supported versions and what is in scope; there is no response-time guarantee.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section id="specs">
+  <div class="container">
+    <div class="section-head">
+      <h2>Technical details</h2>
+      <p>What runs, what it listens on, and what it stores. Operators: <a href="https://github.com/noelbennettz/imail/blob/main/DOCS.md">DOCS.md</a> is the reference for configuration keys, delivery and retry behaviour, backups and troubleshooting.</p>
+    </div>
+    <dl class="specs">
+      <div class="wide"><dt>Image</dt><dd class="mono">ghcr.io/noelbennettz/imail</dd></div>
+      <div><dt>Tags</dt><dd class="mono">latest, main, sha-&lt;commit&gt;</dd></div>
+      <div><dt>Platforms</dt><dd>linux/amd64, linux/arm64</dd></div>
+      <div><dt>Ports</dt><dd>25, 80, 110, 443, 465, 587, 993, 995</dd></div>
+      <div><dt>State</dt><dd><code>config/</code> volume: config, SQLite, DKIM key, certificates</dd></div>
+      <div><dt>Database</dt><dd>SQLite default; MySQL and PostgreSQL supported</dd></div>
+      <div><dt>API</dt><dd>Stateless MCP at <code>/mcp</code>, REST dispatcher at <code>/api/v1/*</code>; scoped bearer tokens, off per account until enabled</dd></div>
+      <div><dt>Languages</dt><dd>7 — English, Arabic, Spanish, French, Russian, Simplified Chinese (the six official UN languages) and Traditional Chinese</dd></div>
+      <div><dt>License</dt><dd>AGPL-3.0</dd></div>
+    </dl>
+  </div>
+</section>
+
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <h2>Questions</h2>
+      <p>What to check before pointing MX records at a new host.</p>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Is iMail a mail server or only a webmail client?</summary>
+        <p>Both. iMail handles SMTP, submission, SMTPS, IMAPS, POP3/STLS and POP3S, and also serves a browser mailbox and an admin console. Any standard mail client can connect; the web interface is not required for day-to-day mail.</p>
+      </details>
+      <details>
+        <summary>What if the VPS blocks port 25?</summary>
+        <p>Partly. Other mail servers always connect to port 25 (an MX record has no port field), so if inbound 25 is blocked, mail from the internet cannot reach iMail; put a relay or a host with 25 open in front. Your own users can still submit on 587, and outbound delivery needs outbound 25 or a relay.</p>
+      </details>
+      <details>
+        <summary>How does login work with multiple domains?</summary>
+        <p>With one domain, <code>alice</code> and <code>alice@example.com</code> both work. With two or more, the full address is required because the bare name would be ambiguous. Accounts are globally unique: <code>alice@one.example</code> and <code>alice@two.example</code> cannot coexist; name them <code>alice</code> and <code>alice-sales</code>.</p>
+      </details>
+      <details>
+        <summary>Are ACME certificates required?</summary>
+        <p>No. You can issue over HTTP-01 or DNS-01, use a Cloudflare token, or upload a certificate you already have, globally or per domain. HTTP-01 and Cloudflare DNS-01 renew automatically; an uploaded certificate you replace by hand.</p>
+      </details>
+      <details>
+        <summary>Can iMail run behind a TLS reverse proxy?</summary>
+        <p>Yes. Set <code>httpsEnabled</code> to <code>2</code> for HTTP-only mode and let the proxy terminate TLS. Session cookies only get <code>Secure</code> when HTTPS is enabled, so the proxy must be trusted.</p>
+      </details>
+      <details>
+        <summary>What needs to be backed up?</summary>
+        <p>The whole <code>config/</code> directory: <code>config.json</code>, the SQLite database (or your DSN), the DKIM private key and the certificate directory. Copy it to a new host and the server comes back as it was.</p>
+      </details>
+      <details>
+        <summary>Does iMail work on an IPv6-only or IPv4-only host?</summary>
+        <p>Yes. IPv4-only, IPv6-only and dual-stack hosts all work; if the configured address family is missing at startup, the other one is used and the reason is logged. A destination that exists only on the missing family cannot be reached, so delivery to it is reported as a temporary failure.</p>
+      </details>
+      <details>
+        <summary>Can AI assistants or scripts use a mailbox?</summary>
+        <p>Yes, once the owner opts in under Settings → MCP / API. Tokens start with <code>imail_</code>, are stored only as a hash, carry only the chosen scopes (account profile, read or change mail, send, and so on) and can expire or be revoked. They reach a stateless MCP endpoint on <code>/mcp</code> and a small REST dispatcher on <code>/api/v1/call</code>; a token always acts only on its owner's own mailbox and profile, never the admin console. An administrator can turn the whole feature off server-wide, which hides the option and rejects existing tokens without deleting them.</p>
+      </details>
+      <details>
+        <summary>Why is iMail licensed under AGPL-3.0?</summary>
+        <p>Self-hosting, forking and paid support are fine. If you run a modified iMail as a network service, its users must be able to get the source of the version you run; that is section 13.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="fine">
+      <strong>iMail</strong> is a self-hosted mail server for your own domains, licensed AGPL-3.0.
+      Self-hosted Docker tools: <a href="https://noelbennettz.github.io/amneziawg-ui/">AmneziaWG Web UI</a> and
+      <a href="https://noelbennettz.github.io/flownotes/">Flow Notes</a>.
+    </p>
+    <nav aria-label="Footer">
+      <a href="https://github.com/noelbennettz/imail">Source</a>
+      <a href="https://github.com/noelbennettz/imail/blob/main/README.md">Docs</a>
+      <a href="https://github.com/noelbennettz/imail/pkgs/container/imail">Container</a>
+      <a href="https://github.com/noelbennettz/imail/blob/main/LICENSE">License</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "iMail",
+  "description": "iMail is a self-hosted Go mail server in one Docker container: SMTP, IMAPS, POP3S, webmail and admin console, with ACME certificates and DKIM.",
+  "operatingSystem": "Linux (Docker)",
+  "applicationCategory": "UtilitiesApplication",
+  "url": "https://noelbennettz.github.io/imail/",
+  "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+  "codeRepository": "https://github.com/noelbennettz/imail"
+}
+</script>
+</body>
+</html>
+

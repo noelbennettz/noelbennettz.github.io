@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AmneziaWG Web UI — self-hosted AmneziaWG VPN panel in Docker</title>
+<meta name="description" content="Self-hosted AmneziaWG 3.1 VPN management panel in one Docker image: servers, clients, QR and vpn:// links, live traffic, existing-server import and built-in TLS.">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://noelbennettz.github.io/amneziawg-ui/">
+<link rel="alternate" hreflang="en" href="https://noelbennettz.github.io/amneziawg-ui/">
+<link rel="alternate" hreflang="ru" href="https://noelbennettz.github.io/ru/amneziawg-ui/">
+<link rel="alternate" hreflang="zh-Hant" href="https://noelbennettz.github.io/zh-hant/amneziawg-ui/">
+<link rel="alternate" hreflang="x-default" href="https://noelbennettz.github.io/amneziawg-ui/">
+<link rel="icon" href="assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<script src="../theme.js"></script>
+<script src="../lang.js" defer></script>
+<link rel="stylesheet" href="../m3.css">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="noelbennettz">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="AmneziaWG Web UI — self-hosted AmneziaWG VPN panel in Docker">
+<meta property="og:description" content="Self-hosted AmneziaWG 3.1 VPN management panel in one Docker image: servers, clients, QR and vpn:// links, live traffic, existing-server import and built-in TLS.">
+<meta property="og:url" content="https://noelbennettz.github.io/amneziawg-ui/">
+<meta property="og:image" content="https://noelbennettz.github.io/amneziawg-ui/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AmneziaWG Web UI — self-hosted AmneziaWG VPN panel in Docker">
+<meta name="twitter:description" content="Self-hosted AmneziaWG 3.1 VPN management panel in one Docker image: servers, clients, QR and vpn:// links, live traffic, existing-server import and built-in TLS.">
+<meta name="twitter:image" content="https://noelbennettz.github.io/amneziawg-ui/assets/og.png">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="visually-hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+  <symbol id="i-import" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10m0 0-4-4m4 4 4-4"/><path d="M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.2 2.7-5.5 6-5.5s6 2.3 6 5.5"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17 14.8c2.4.5 4 2.4 4 5.2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-5 3 3 4-6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 4l-4 16"/></symbol>
+  <symbol id="i-fleet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1.5"/><rect x="3" y="16" width="6" height="5" rx="1.5"/><rect x="15" y="16" width="6" height="5" rx="1.5"/><path d="M12 8v4M12 12H6v4m6-4h6v4"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 30 9 18l16-9 7 12"/>
+        <path d="M32 21l7-12 16 9-7 12"/>
+        <path d="M16 30 32 21l16 9-16 9Z"/>
+        <path d="M16 30v15l16 9 16-9V30"/>
+      </svg>
+      <span class="brand-name">noelbennettz</span>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <span class="brand-page">AmneziaWG Web UI</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-sm" href="#features">What it does</a>
+      <a class="hide-sm" href="#requirements">Requirements</a>
+      <a class="hide-sm" href="#deploy">Install</a>
+      <a class="nav-github" href="https://github.com/noelbennettz/amneziawg-ui" target="_blank" rel="noopener">GitHub ↗</a>
+      <details class="lang-menu">
+        <summary aria-label="Language: English">
+          <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>
+          <span class="lang-code" lang="en">EN</span>
+          <svg class="lang-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <nav class="lang-list" aria-label="Language">
+          <a href="/amneziawg-ui/" hreflang="en" lang="en" aria-current="page">English</a>
+          <a href="/ru/amneziawg-ui/" hreflang="ru" lang="ru">Русский</a>
+          <a href="/zh-hant/amneziawg-ui/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+        </nav>
+      </details>
+      <button class="theme-toggle" type="button" aria-pressed="false">Dark</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="container">
+    <div>
+      <p class="eyebrow"><span class="dot"></span>AmneziaWG 3.1 · Docker · AGPL-3.0</p>
+      <h1>AmneziaWG VPN,<br><span class="accent">managed in a browser.</span></h1>
+      <p class="lede">
+        AmneziaWG Web UI is a self-hosted Docker panel that runs a VPN server
+        you administer from a browser.
+        AmneziaWG is WireGuard with the traffic disguised, so networks that
+        filter VPNs let it through. Create a server, add users, and send each
+        one a <code>.conf</code> file, a QR code or a <code>vpn://</code> link;
+        traffic and handshakes appear as they happen. A server you already run
+        elsewhere moves here by pasting its <code>.conf</code>, so the devices
+        already connected keep working.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#deploy">Install</a>
+        <a class="btn" href="https://github.com/noelbennettz/amneziawg-ui" target="_blank" rel="noopener">Source on GitHub ↗</a>
+      </div>
+      <div class="pills">
+        <span class="pill">AmneziaWG 3.1</span>
+        <span class="pill">IPv4 + IPv6</span>
+        <span class="pill">6 UI languages</span>
+        <span class="pill">amd64 + arm64</span>
+      </div>
+    </div>
+    <div class="hero-shot">
+      <img src="assets/dashboard.png" width="1380" height="874" alt="AmneziaWG Web UI: a sidebar with Overview, Servers, Clients, Users and the settings pages, and an overview with four figures - servers running, clients, the clients that need attention and the public address new configs dial - over a traffic chart">
+    </div>
+  </div>
+</section>
+
+
+<section id="features">
+  <div class="container">
+    <div class="section-head">
+      <h2>What the panel does</h2>
+      <p>Servers, clients, exports and traffic for AmneziaWG, in one browser tab.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-box"/></svg></span><h3>One container</h3></div>
+        <div class="card-body"><p>One image of about 14 MB. There is no separate web server, process supervisor or database to run beside it.</p></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><h3>AmneziaWG 3.1, on by default</h3></div>
+        <div class="card-body"><p>No reduced mode to pick: header protection, random trailers, disabled cookies, junk packets and padding are generated for every server and copied into each client config. The protocol build behind them is pinned in the image.</p></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-server"/></svg></span><h3>Several servers per host</h3></div>
+        <div class="card-body"><p>Each server has its own port, address range, MTU, DNS and obfuscation settings. Edit them in the panel; they come back after a restart. By default the clients use the server itself as DNS, so no public resolver has to be reachable from every network.</p></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-import"/></svg></span><h3>Bring an existing server over</h3></div>
+        <div class="card-body"><p>Paste a server <code>.conf</code> from another installation and it becomes a server here with the same private key, addresses, port and obfuscation parameters; every <code>[Peer]</code> becomes a client. Configs already on phones and laptops keep working because the parameters are copied rather than regenerated.</p></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-users"/></svg></span><h3>Clients with a limit</h3></div>
+        <div class="card-body"><p>Add, edit, suspend or schedule clients, and give each one a traffic allowance, an expiry, or both; the panel suspends it when either is reached. Each row shows what remains; the list can be filtered and ordered, with clients needing attention shown first.</p></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><h3>Live traffic</h3></div>
+        <div class="card-body"><p>Traffic over the last five minutes, each client's usage against its allowance, the last handshake per peer and every server's state, refreshed automatically while the panel is open.</p></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><h3>Logins with roles</h3></div>
+        <div class="card-body"><p>The built-in first administrator can add accounts under <strong>Users</strong>: super administrators with the same powers, selected functions, server administrators, editors of selected server configurations, or view-only accounts, each optionally limited to chosen servers. Every API call is checked against that account's role and scope. Account management and backups stay with super administrators, and panel settings and the audit log need an unrestricted account. Optional audit logging records sign-ins, changes and refused permissions, and scripts keep using <code>curl -u</code>.</p></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-code"/></svg></span><h3>REST API and MCP</h3></div>
+        <div class="card-body"><p>Everything the UI does is an HTTP endpoint behind the same login, so provisioning and monitoring can be scripted. Agents can call the same operations as MCP tools at <code>POST /mcp</code>; every tool checks the signed-in account's permissions and server scope.</p></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-fleet"/></svg></span><h3>Ready for a small fleet</h3></div>
+        <div class="card-body"><p>For several panels managed from one place: turn push on and give the installation the panel's HTTPS address and the token it issued. It registers itself, reports its servers and clients every minute, and runs the commands sent back, so a box behind NAT can be changed without publishing a port. One join key per box is enough for a batch: the installation enrols itself and the panel replaces the join key with a credential stored on the box's volume. Alternatively, turn the controller on and let a panel call in directly with the address and the token. Either way the token is a separate credential with a fixed scope: settings, the audit log and backups remain out of reach, and a central panel never needs the admin password. <a href="https://github.com/noelbennettz/amneziawg-controller">AmneziaWG Controller</a> is that panel.</p></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-globe"/></svg></span><h3>IPv4 and IPv6</h3></div>
+        <div class="card-body"><p>The panel listens on both stacks, and every server also gets an IPv6 range. A client endpoint and its DNS list accept either family, and the built-in DNS proxy answers on both tunnel addresses.</p></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-gear"/></svg></span><h3>More in the sidebar</h3></div>
+        <div class="card-body"><p>One webhook, called when a client expires, exhausts its traffic allowance or a server stops on its own. An encrypted backup you can restore from, a <code>.zip</code> of every client to hand out, and a page that checks the tunnel, the firewall and the detected address and says what to do about each.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="requirements">
+  <div class="container">
+    <div class="section-head">
+      <h2>Requirements</h2>
+      <p>A Linux host with Docker and Compose.</p>
+    </div>
+    <div class="split">
+      <ul class="checks">
+        <li><strong>Docker Engine and Compose.</strong> The compose files use <code>env_file.required</code> and <code>!reset</code>, so Compose has to know both.</li>
+        <li><strong><code>/dev/net/tun</code> and <code>NET_ADMIN</code>.</strong> <code>amneziawg-go</code> runs in userspace, so there is no kernel module to load and no <code>SYS_MODULE</code> to grant.</li>
+        <li><strong>A public IPv4 address.</strong> IPv6 is optional per server; the next section says what a bridge network cannot do.</li>
+        <li><strong>Two host ports.</strong> <code>54845/tcp</code> for the panel and one UDP port per server, <code>54844/udp</code> by default. Each server keeps a port of its own: publish a range (<code>54844-54864:54844-54864/udp</code>) if you plan to run more than one, because a port the host does not publish is unreachable. The create form says so whenever the port it holds is not the published default.</li>
+      </ul>
+      <div>
+        <div class="copy-wrap">
+          <button class="copy" type="button" data-copy>Copy</button>
+          <pre><code>docker --version
+docker compose version
+ls -l /dev/net/tun</code></pre>
+        </div>
+      </div>
+    </div>
+    <p class="note">
+      <strong>State is a volume.</strong> Servers, client configs,
+      <code>web_config.json</code>, the built-in administrator's credential
+      (<code>admin.hash</code>, plus <code>admin.user</code> when a login name
+      was chosen) and any additional accounts (<code>users.json</code>) live in
+      <code>/etc/amnezia</code>. Back that volume up and the panel moves to
+      another host as it is.
+    </p>
+  </div>
+</section>
+
+
+<section id="deploy">
+  <div class="container">
+    <div class="section-head">
+      <h2>Install</h2>
+      <p>A Linux host with Docker and Compose. The panel ends up on port 54845.</p>
+    </div>
+    <p class="note">
+      <strong>The first start has no password: it prints a one-time link.</strong>
+      The log carries a <code>/setup?token=…</code> line, and nothing else opens
+      until the credential is set there: a password of 12 characters or more,
+      and the login name as well when <code>WEB_UI_USER</code> does not name
+      one. The page stores the password's argon2id hash in
+      <code>/etc/amnezia/admin.hash</code>, and the name, when it asked for one,
+      in <code>/etc/amnezia/admin.user</code>. This is the built-in first super
+      administrator; further accounts are created under <strong>Users</strong>
+      after signing in and kept in <code>/etc/amnezia/users.json</code>. The
+      link works once and expires an hour after it is printed; restarting the
+      container prints a new one. Or set <code>WEB_UI_PASSWORD</code> to a hash
+      of your own and skip the page.
+    </p>
+    <div class="steps">
+      <div class="step">
+        <h3>Optionally: set your own password</h3>
+        <p>To skip the <code>/setup</code> page, hash a password with the image. It reads the password from stdin and prints an argon2id hash, never the password.</p>
+        <div class="copy-wrap">
+          <button class="copy" type="button" data-copy>Copy</button>
+          <pre><code>printf '%s' 'your-password' | docker run --rm -i ghcr.io/noelbennettz/amneziawg-ui:latest api hash-password</code></pre>
+        </div>
+      </div>
+      <div class="step">
+        <h3>Save this as docker-compose.yml</h3>
+        <p>Put the hash from step 1 into <code>WEB_UI_PASSWORD</code>, writing every <code>$</code> of it as <code>$$</code>. The parameters most likely to change are ports and the volume; binding the panel to <code>127.0.0.1</code> keeps it reachable only from the host. Every key is explained in <a href="https://github.com/noelbennettz/amneziawg-ui/blob/main/DOCS.md#compose-parameters">DOCS.md</a>, and the same file ships fully commented as <code>docker-compose.example.yml</code>.</p>
+        <div class="copy-wrap">
+          <button class="copy" type="button" data-copy>Copy</button>
+          <pre><code>services:
+  app:
+    image: ghcr.io/noelbennettz/amneziawg-ui:latest
+    restart: unless-stopped
+    ports:
+      # Bind the panel to one address. Recommended: a TLS proxy on this host
+      # reaches 127.0.0.1, and the port stays closed to everything else.
+      # - "127.0.0.1:54845:54845/tcp"
+      - "54845:54845/tcp"   # panel
+      - "54844:54844/udp"   # first VPN server
+    environment:
+      WEB_UI_PORT: "54845"
+      # The built-in first super administrator's name. Remove this line and the
+      # first-run page asks for one instead, and keeps it in admin.user.
+      WEB_UI_USER: "admin"
+      # optional: every $ of the hash written as $$
+      # WEB_UI_PASSWORD: "$$argon2id$$v=19$$m=19456,t=2,p=1$$&lt;salt&gt;$$&lt;hash&gt;"
+      # optional, built-in TLS: a certificate of your own, or Let's Encrypt
+      # WEB_UI_TLS_MODE: "acme"
+      # WEB_UI_TLS_DOMAIN: "vpn.example.com"
+      # WEB_UI_TLS_MODE: "cert"
+      # WEB_UI_TLS_CERT: "/etc/amnezia/tls/fullchain.pem"
+      # WEB_UI_TLS_KEY: "/etc/amnezia/tls/privkey.pem"
+    volumes:
+      - data:/etc/amnezia
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun
+    sysctls:
+      net.ipv4.ip_forward: "1"
+      net.ipv4.conf.all.src_valid_mark: "1"
+      net.ipv6.conf.all.disable_ipv6: "0"
+      net.ipv6.conf.all.forwarding: "1"
+      net.ipv6.conf.default.forwarding: "1"
+
+volumes:
+  data:</code></pre>
+        </div>
+      </div>
+      <div class="step">
+        <h3>Start it and finish the first run</h3>
+        <p>Open the printed link on the panel's own address and choose a password, plus a login name unless <code>WEB_UI_USER</code> names one (the compose file above sets <code>admin</code>). Sign in with those credentials. With <code>WEB_UI_PASSWORD</code> set there is no first run: go straight to the login page.</p>
+        <div class="copy-wrap">
+          <button class="copy" type="button" data-copy>Copy</button>
+          <pre><code>docker compose up -d
+docker compose ps                 # expected: Up ... (healthy)
+docker compose logs app | grep -A5 'first start'   # the /setup link
+curl -s localhost:54845/status    # expected: Container Uptime: 0d 0h 0m 3s</code></pre>
+        </div>
+        <p>If the container restarts instead of staying up, <code>docker compose logs app</code> names the reason: a port already in use, or a host without <code>/dev/net/tun</code>.</p>
+        <p>The empty Servers page states the three steps, and its button opens the create dialog. <strong>Create server → Add client</strong> produces the <code>.conf</code>, QR code and <code>vpn://</code> link; a client that imports one shows a handshake and traffic within seconds. A server that already exists elsewhere comes in through <strong>Import a server</strong>, in the same dialog.</p>
+        <p>To add other people, open <strong>Users</strong> in the sidebar: add an account, choose a role (super administrator, selected functions, server administrator, selected server configurations or view only) and optionally limit it to chosen servers. Every account signs in at the same login page.</p>
+      </div>
+    </div>
+    <p class="note">
+      <strong>TLS is the panel's own, or a proxy's.</strong> Off by default;
+      the <a href="#security">section below</a> has both routes and the two
+      settings a proxy needs.
+    </p>
+  </div>
+</section>
+
+<section id="ipv6">
+  <div class="container">
+    <div class="section-head">
+      <h2>IPv4 and IPv6</h2>
+      <p>The panel and every tunnel are dual-stack. Whether clients get IPv6 <em>internet</em> depends on the Docker network.</p>
+    </div>
+    <div class="split">
+      <div>
+        <ul class="checks">
+          <li><strong>Both stacks by default.</strong> The panel listens on <code>0.0.0.0</code> and <code>[::]</code>, and a client config accepts an IPv4 or IPv6 endpoint and DNS resolvers of either family.</li>
+          <li><strong>Each server gets a ULA /64 and NAT6.</strong> The firewall script decides per family and only writes forwarding and masquerade rules when that family has a default route and a routable source.</li>
+          <li><strong>By default a bridge network has no IPv6 uplink.</strong> Docker gives the container a unique local address at best, so clients get an IPv6 tunnel and no IPv6 egress; <code>nat6.state</code> reads <code>ula-only</code>.</li>
+          <li><strong>Three ways to give clients IPv6.</strong> Add a global prefix to the default network; give the service its own IPv6 network (compose can create it, or you create it with <code>docker network create</code> and mark it external); or run with host networking. <code>nat6.state</code> then reads <code>ok</code>.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="copy-wrap">
+          <button class="copy" type="button" data-copy>Copy</button>
+          <pre><code># Option 1: compose creates the network (named &lt;project&gt;_awg6)
+services:
+  app:
+    networks: [awg6]
+
+networks:
+  awg6:
+    enable_ipv6: true
+    ipam:
+      config:
+        - subnet: 2001:db8:1::/64
+
+# Option 2: create it first, then reference it as external
+#   docker network create --ipv6 --subnet=2001:db8:1::/64 awg6
+# networks:
+#   awg6:
+#     external: true</code></pre>
+        </div>
+        <div class="copy-wrap">
+          <button class="copy" type="button" data-copy>Copy</button>
+          <pre><code># or give the default network a global prefix
+networks:
+  default:
+    enable_ipv6: true
+    ipam:
+      config:
+        - subnet: 2001:db8:1::/64</code></pre>
+        </div>
+        <div class="copy-wrap">
+          <button class="copy" type="button" data-copy>Copy</button>
+          <pre><code># or host networking
+docker compose \
+  -f docker-compose.yml \
+  -f docker-compose.host.yml up -d
+
+# and on the host, once:
+sysctl -w net.ipv4.ip_forward=1 \
+         net.ipv6.conf.all.forwarding=1 \
+         net.ipv6.conf.default.forwarding=1</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="security">
+  <div class="container">
+    <div class="section-head">
+      <h2>Before you expose it</h2>
+      <p>TLS is off by default; the changes needed on a public host are listed below.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><h3>The first run sets the password</h3></div>
+        <div class="card-body"><p>A fresh volume has no password: the panel serves one page and prints a <code>/setup?token=…</code> link that works once, for an hour. The page keeps the password's argon2id hash in <code>/etc/amnezia/admin.hash</code>, and the login name in <code>/etc/amnezia/admin.user</code> when it had to ask for one. That is the built-in super administrator; additional accounts are created under <strong>Users</strong> and stored as argon2id hashes in <code>/etc/amnezia/users.json</code> (mode <code>0600</code>), with a role, a permission list and an optional server scope. Editing or disabling an account ends its sessions immediately. <code>docker compose exec app api reset-password</code> replaces the built-in password, leaves a name behind if none was ever chosen, and also finishes a first run nobody completed. Failed sign-ins are limited per address, <code>WEB_UI_TOTP_SECRET</code> adds a second factor for every account, and changing the built-in password or the TOTP secret ends all sessions.</p></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Least privilege</h3></div>
+        <div class="card-body"><p>The container is root inside its own network namespace, which is what creating the tunnel and writing iptables rules needs there. Outside that namespace it holds two grants only: <code>NET_ADMIN</code> and <code>/dev/net/tun</code>. It cannot load kernel modules (<code>SYS_MODULE</code> is not granted), and it sees the host's network only if you switch to host networking yourself.</p></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="icon"><svg aria-hidden="true"><use href="#i-terminal"/></svg></span><h3>TLS, in the panel or in front</h3></div>
+        <div class="card-body"><p>The panel terminates TLS itself when asked: <code>WEB_UI_TLS_MODE=acme</code> obtains and renews a Let's Encrypt certificate over TLS-ALPN-01 on its own port, <code>WEB_UI_TLS_MODE=cert</code> serves a pair from disk and reloads it when the files change. Either way cookies are marked <code>Secure</code> and HSTS goes out. With a TLS-terminating proxy instead, leave the mode off and set <code>WEB_UI_SECURE_COOKIE=true</code>. <code>WEB_UI_AUDIT_LOG</code> writes one JSON line per login and change.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="specs">
+  <div class="container">
+    <div class="section-head">
+      <h2>Specifications</h2>
+      <p>Ports, platforms, and where the data lives. Every version the image ships is in the <code>Dockerfile</code> and in <a href="https://github.com/noelbennettz/amneziawg-ui/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>.</p>
+    </div>
+    <dl class="specs">
+      <div><dt>Image</dt><dd class="mono">ghcr.io/noelbennettz/amneziawg-ui</dd></div>
+      <div><dt>Tags</dt><dd class="mono">latest, YYYY.MM.DD</dd></div>
+      <div><dt>Platforms</dt><dd>linux/amd64, linux/arm64</dd></div>
+      <div><dt>Size</dt><dd>~14 MB compressed image</dd></div>
+      <div><dt>Backend</dt><dd>Go (the version <code>go.mod</code> names), Fiber</dd></div>
+      <div><dt>Front end</dt><dd>Hand-written HTML, CSS and ES modules in the binary; no Node, no framework, no build step</dd></div>
+      <div><dt>Ports</dt><dd><code>54845/tcp</code> panel, <code>54844/udp</code> default VPN server</dd></div>
+      <div><dt>Protocol</dt><dd>AmneziaWG 3.1 — header protection, random trailers, cookies disabled</dd></div>
+      <div><dt>TLS</dt><dd>Off by default; the panel serves a certificate of its own or a Let's Encrypt one (TLS-ALPN-01), with a minimum of 1.2 or 1.3</dd></div>
+      <div><dt>DNS</dt><dd>Clients use the server's tunnel address by default; queries go to the resolver in <code>/etc/resolv.conf</code> and are cached for the lifetime their records allow, with popular answers refreshed in the background near expiry</dd></div>
+      <div><dt>State</dt><dd><code>/etc/amnezia</code> volume — <code>web_config.json</code>, server configs, <code>admin.hash</code>/<code>admin.user</code>, <code>users.json</code>, <code>session.key</code></dd></div>
+      <div><dt>Host needs</dt><dd>Docker + Compose, <code>/dev/net/tun</code>, <code>NET_ADMIN</code></dd></div>
+      <div><dt>Languages</dt><dd>6 — English, Spanish, French, Russian, Simplified Chinese and Traditional Chinese</dd></div>
+      <div><dt>License</dt><dd>AGPL-3.0</dd></div>
+      <div><dt>Origins</dt><dd>Started from <a href="https://github.com/mycelium-mesh/amneziawg-ui">mycelium-mesh/amneziawg-ui</a> (Apache-2.0), rewritten since</dd></div>
+    </dl>
+  </div>
+</section>
+
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <h2>FAQ</h2>
+      <p>The questions that come up while installing and running it.</p>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>How is AmneziaWG different from WireGuard?</summary>
+        <p>Same cryptography and speed, different packet format. Junk packets, padding and altered header values keep network filters from recognising the protocol, and header protection encrypts the 16-byte header that identifies it. AmneziaWG 3.1 is the current generation, and the panel enables all of it for every server; the protocol build it comes from is pinned in the image.</p>
+      </details>
+      <details>
+        <summary>Which client apps work?</summary>
+        <p>Two clients are verified with the panel: <a href="https://amnezia.org/" target="_blank" rel="noopener">AmneziaVPN</a> on Windows, macOS, Linux, Android and iOS, and <a href="https://wgtunnel.com/" target="_blank" rel="noopener">WG Tunnel</a> on Android. In AmneziaVPN, paste the <code>vpn://</code> link or scan the QR code; the link carries the protocol version the app reads. A client build that predates <code>RandomTrailers</code> and <code>DisableCookies</code> does not know those two keys; clear both in the server form for it, and the rest of the parameters stay compatible. Other clients compatible with AmneziaWG 3.1 may also work.</p>
+      </details>
+      <details>
+        <summary>Is this the same as the AmneziaVPN app?</summary>
+        <p>No. AmneziaVPN is the client people install on a phone or a laptop; this is the server side you host yourself, and it hands those clients their configs. What it needs is a Linux host with a public address and Docker.</p>
+      </details>
+      <details>
+        <summary>How do I change the panel password?</summary>
+        <p>Run <code>docker compose exec app api reset-password</code> to generate a new password for the built-in first administrator in place, or hash a password of your own with the image and put the <code>$argon2id$…</code> result in <code>WEB_UI_PASSWORD</code>, every <code>$</code> written as <code>$$</code>. Either way every session the panel issued ends at once. Additional accounts change their own password from <strong>Users</strong>, or a super administrator resets one there; resetting one ends only that account's sessions.</p>
+      </details>
+      <details>
+        <summary>How do I add another administrator or a read-only account?</summary>
+        <p>Sign in as a super administrator, open <strong>Users</strong> and choose <strong>New user</strong>. Pick a role: <strong>Super administrator</strong> has the same powers as the built-in first administrator; <strong>Selected functions</strong> grants only the non-administrative permissions you tick; <strong>Server administrator</strong> manages servers and clients but not panel settings, backups or accounts; <strong>Selected server configurations</strong> edits only the servers you choose and cannot create or delete servers; <strong>View only</strong> can read but change nothing. Account management and backup permissions are reserved to super administrators; a selected-functions account cannot be granted them. Any role except super administrator can optionally be limited to selected servers, and the selected-server-configurations role requires it; a server-scoped account cannot reach the installation-wide settings or audit-log routes. The account signs in at the same login page with its own username and password. <a href="https://github.com/noelbennettz/amneziawg-ui/blob/main/DOCS.md#additional-accounts-and-permissions">DOCS.md</a> has the full permission table and API.</p>
+      </details>
+      <details>
+        <summary>Do I need HTTPS?</summary>
+        <p>For anything reachable from the internet, yes. The panel can terminate TLS itself: <code>WEB_UI_TLS_MODE=acme</code> with <code>WEB_UI_TLS_DOMAIN</code> obtains and renews a Let's Encrypt certificate over TLS-ALPN-01 on the panel's own port, so no port 80 and no proxy are involved; it needs the domain to resolve to this host, and the cache sits on the volume so a restart does not request a new certificate. <code>WEB_UI_TLS_MODE=cert</code> with <code>WEB_UI_TLS_CERT</code>/<code>WEB_UI_TLS_KEY</code> serves a pair you already have and picks up a renewal without a restart. To terminate TLS in a proxy instead, leave the mode off, publish the port on the host loopback if the proxy is local, and set <code>WEB_UI_SECURE_COOKIE=true</code> or forward <code>X-Forwarded-Proto: https</code>. If the proxy overwrites <code>X-Forwarded-For</code> with the client's address, set <code>WEB_UI_TRUST_PROXY=true</code> so login rate limiting and the audit log see the client instead of the proxy.</p>
+      </details>
+      <details>
+        <summary>Can I move a server from another installation here?</summary>
+        <p>Yes: <strong>Import a server</strong> in the create dialog, or <code>POST /api/servers/import</code>. The interface keeps its private key, addresses, port, MTU and obfuscation parameters, and every <code>[Peer]</code> becomes a client. Two caveats: an imported peer has no private key on this panel, so its <code>.conf</code> cannot be shown again, and the source config has to carry a <code>HeaderProtectionKey</code>; one written before header protection existed is refused rather than re-rolled, because its clients would stop matching.</p>
+      </details>
+      <details>
+        <summary>Why do clients have IPv6 but no IPv6 internet?</summary>
+        <p>Because a Docker bridge gives the container only a unique local address, so NAT6 has nothing routable to translate to; <code>nat6.state</code> reads <code>ula-only</code>. The <a href="#ipv6">IPv4 and IPv6 section</a> has the three ways to fix it.</p>
+      </details>
+      <details>
+        <summary>Do clients need a public DNS server?</summary>
+        <p>No. A new server answers its clients' queries on its own tunnel address and forwards them to whatever resolver the container already uses (<code>/etc/resolv.conf</code>), so nothing has to be reachable from the client's network. Answers are kept for the lifetime their DNS records allow and expire at their TTL; popular answers are refreshed in the background just before expiry, and identical questions that arrive together share one lookup. A slow resolver is tried alongside the next one, so a page load does not become a round trip per name or stall on one nameserver. Clear the create form's DNS switch to hand out a list of your own instead; a config already imported has to be downloaded again after that change.</p>
+      </details>
+      <details>
+        <summary>How do I update or move it?</summary>
+        <p>Update with <code>docker compose pull</code> then <code>docker compose up -d</code>. The package keeps only the newest build, so save the image you run now (<code>docker save</code>) if an upgrade has to wait. To move, copy the <code>/etc/amnezia</code> volume to the new host and start the container there.</p>
+      </details>
+      <details>
+        <summary>Does it run on a small VPS or ARM?</summary>
+        <p>The image is published for <code>amd64</code> and <code>arm64</code>, and the tunnel runs in userspace, so there is no kernel module to match against the host.</p>
+      </details>
+      <details>
+        <summary>What does the AGPL mean here?</summary>
+        <p>Self-hosting, forking and selling support are all fine. If you run a modified panel as a network service, its users must be able to get the source of the version you run; that is section 13.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="fine">
+      <strong>AmneziaWG Web UI</strong> is an independent, self-hosted panel for the
+      AmneziaWG protocol. It is not affiliated with the Amnezia project.
+      Source, full documentation and security notes live in the repository.
+      Self-hosted Docker tools: <a href="https://noelbennettz.github.io/imail/">iMail</a> and
+      <a href="https://noelbennettz.github.io/flownotes/">Flow Notes</a>.
+    </p>
+    <nav aria-label="Footer">
+      <a href="https://github.com/noelbennettz/amneziawg-ui">Source</a>
+      <a href="https://github.com/noelbennettz/amneziawg-ui/blob/main/DOCS.md">Docs</a>
+      <a href="https://github.com/noelbennettz/amneziawg-ui/blob/main/SECURITY.md">Security</a>
+      <a href="https://github.com/noelbennettz/amneziawg-ui/pkgs/container/amneziawg-ui">Container</a>
+      <a href="https://github.com/noelbennettz/amneziawg-ui/issues">Issues</a>
+      <a href="https://github.com/noelbennettz/amneziawg-ui/blob/main/LICENSE">License</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AmneziaWG Web UI",
+  "description": "Self-hosted AmneziaWG 3.1 VPN management panel in one Docker image: servers, clients, QR and vpn:// links, live traffic, existing-server import and built-in TLS.",
+  "operatingSystem": "Linux (Docker)",
+  "applicationCategory": "UtilitiesApplication",
+  "url": "https://noelbennettz.github.io/amneziawg-ui/",
+  "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+  "codeRepository": "https://github.com/noelbennettz/amneziawg-ui"
+}
+</script>
+</body>
+</html>
+

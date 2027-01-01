@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hy2desk — Windows、macOS 與 Linux 的 Hysteria 2 用戶端</title>
+<meta name="description" content="開源 Hysteria 2 桌面用戶端，支援 Windows、macOS 與 Linux：分享連結設定檔、本機 HTTP/SOCKS5 代理，以及系統代理還原。">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://noelbennettz.github.io/zh-hant/hy2desk/">
+<link rel="alternate" hreflang="en" href="https://noelbennettz.github.io/hy2desk/">
+<link rel="alternate" hreflang="ru" href="https://noelbennettz.github.io/ru/hy2desk/">
+<link rel="alternate" hreflang="zh-Hant" href="https://noelbennettz.github.io/zh-hant/hy2desk/">
+<link rel="alternate" hreflang="x-default" href="https://noelbennettz.github.io/hy2desk/">
+<link rel="icon" href="../../hy2desk/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../hy2desk/assets/icon.png">
+<script src="../../theme.js"></script>
+<script src="../../lang.js" defer></script>
+<link rel="stylesheet" href="../../m3.css">
+<link rel="stylesheet" href="../../hy2desk/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="noelbennettz">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:title" content="Hy2desk — Windows、macOS 與 Linux 的 Hysteria 2 用戶端">
+<meta property="og:description" content="開源 Hysteria 2 桌面用戶端，支援 Windows、macOS 與 Linux：分享連結設定檔、本機 HTTP/SOCKS5 代理，以及系統代理還原。">
+<meta property="og:url" content="https://noelbennettz.github.io/zh-hant/hy2desk/">
+<meta property="og:image" content="https://noelbennettz.github.io/hy2desk/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hy2desk — Windows、macOS 與 Linux 的 Hysteria 2 用戶端">
+<meta name="twitter:description" content="開源 Hysteria 2 桌面用戶端，支援 Windows、macOS 與 Linux：分享連結設定檔、本機 HTTP/SOCKS5 代理，以及系統代理還原。">
+<meta name="twitter:image" content="https://noelbennettz.github.io/hy2desk/assets/og.png">
+<script src="../../hy2desk/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳至主要內容</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 30 9 18l16-9 7 12"/>
+        <path d="M32 21l7-12 16 9-7 12"/>
+        <path d="M16 30 32 21l16 9-16 9Z"/>
+        <path d="M16 30v15l16 9 16-9V30"/>
+      </svg>
+      <span class="brand-name">noelbennettz</span>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <span class="brand-page">Hy2desk</span>
+    </a>
+    <nav class="nav" aria-label="主要導覽">
+      <a class="hide-sm" href="#features">功能</a>
+      <a class="hide-sm" href="#path">運作方式</a>
+      <a class="hide-sm" href="#screens">畫面</a>
+      <a class="hide-sm" href="#install">下載</a>
+      <a class="nav-github" href="https://github.com/noelbennettz/hy2desk" target="_blank" rel="noopener">GitHub ↗</a>
+      <details class="lang-menu">
+        <summary aria-label="語言：繁體中文">
+          <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>
+          <span class="lang-code" lang="zh-Hant">繁中</span>
+          <svg class="lang-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <nav class="lang-list" aria-label="語言">
+          <a href="/hy2desk/" hreflang="en" lang="en">English</a>
+          <a href="/ru/hy2desk/" hreflang="ru" lang="ru">Русский</a>
+          <a href="/zh-hant/hy2desk/" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a>
+        </nav>
+      </details>
+      <button class="theme-toggle" type="button" aria-pressed="false">深色</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="container">
+    <div>
+      <p class="eyebrow"><span class="dot"></span>Hysteria 2 · Windows · macOS · Linux</p>
+      <h1>Hysteria 2 用戶端<br><span class="accent">桌面版。</span></h1>
+      <p class="lede">
+        Hy2desk 是適用於 Windows 10+、macOS 12+ 與 Linux 的 Hysteria 2 用戶端。
+        它透過 <code>hysteria2://</code> 分享連結連線到伺服器，並提供本機 HTTP 與
+        SOCKS5 代理，不需要 TUN 裝置、管理員權限、帳號或設定檔。
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#install">下載</a>
+        <a class="btn" href="https://github.com/noelbennettz/hy2desk" target="_blank" rel="noopener">GitHub 原始碼 ↗</a>
+      </div>
+      <div class="pills">
+        <span class="pill">Windows 10+</span>
+        <span class="pill">macOS 12+</span>
+        <span class="pill">Linux x64</span>
+        <span class="pill">HTTP + SOCKS5</span>
+        <span class="pill">AGPL-3.0</span>
+        <span class="pill"><span id="release-version">0.1.0</span> · <span id="release-date">alpha</span></span>
+      </div>
+    </div>
+
+    <figure class="status-panel" aria-label="Hy2desk 連線畫面範例">
+      <div class="status-head">
+        <span class="dot" aria-hidden="true"></span>
+        <strong>已連線</strong>
+      </div>
+      <div class="status-sub">
+        Home
+        <span class="proxy-pill">系統代理已設定</span>
+      </div>
+      <div class="addr-line">home.example.com:443</div>
+      <div class="metrics">
+        <span>延遲 <b>42 ms</b></span>
+        <span>即時流量 <b>↑ 12 KB/s · ↓ 1.2 MB/s</b></span>
+      </div>
+      <div class="profile-row">
+        <span class="who"><span class="name">Home</span><span class="use">使用中</span></span>
+        <span class="kebab" aria-hidden="true">⋮</span>
+      </div>
+      <div class="status-actions">
+        <span class="fab primary" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
+        </span>
+        <span class="fab" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </span>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="features">
+  <div class="container">
+    <div class="section-head">
+      <h2>功能</h2>
+      <p>主畫面顯示狀態卡、設定檔清單與一個電源按鈕。伺服器位址、即時流量與
+        延遲詳細資料會隱藏，直到在 Settings 中啟用。</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <h3>分享連結設定檔</h3>
+        <p>貼上 <code>hysteria2://</code> 或 <code>hy2://</code> 連結，或手動填寫欄位。對話框也會讀取剪貼簿中已有的連結。精簡模式會隱藏伺服器位址、即時流量與延遲結果，直到你開啟。</p>
+      </article>
+      <article class="card">
+        <h3>系統代理快照與還原</h3>
+        <p>連線前，Hy2desk 會把目前的系統代理快照到 <code>proxy-state.json</code>，並將 HTTP 指向本機中繼。中斷連線、核心結束、結束程式或當機後下次啟動時會還原快照。若還原失敗，Settings 會保留 Reset system proxy 列。</p>
+      </article>
+      <article class="card">
+        <h3>僅限 Loopback 代理</h3>
+        <p>HTTP 監聽 <code>127.0.0.1:8080</code>，SOCKS5 監聽 <code>127.0.0.1:1080</code>，連接埠被占用時改用下一個可用埠。內建 Hysteria 核心前面有一個計數 TCP 中繼，因此即時流量計數的是中繼轉送的位元組。</p>
+      </article>
+      <article class="card">
+        <h3>系統匣與視窗</h3>
+        <p>系統匣選單在 Windows 與 macOS 為原生、在 Linux 為 GTK3：狀態標題、連線或中斷連線、附勾選的切換設定檔、開啟視窗、設定與結束。再次啟動會叫回隱藏的視窗，視窗會記住大小與位置。</p>
+      </article>
+      <article class="card">
+        <h3>錯誤提示</h3>
+        <p>核心以 <code>lazy: true</code> 執行，因此 Connected 代表本機監聽器已就緒。若之後 request 失敗，核心輸出會分類成簡短提示（密碼錯誤、TLS 失敗、UDP 被封鎖、主機錯誤），原始日誌留在診斷中，匯出前會去識別化。</p>
+      </article>
+      <article class="card">
+        <h3>無帳號與遙測</h3>
+        <p>沒有帳號、分析或更新檢查。設定檔、密碼與設定留在你自己的設定資料夾；在 POSIX 上資料夾與檔案僅限擁有者存取。介面提供七種語言，原始碼為 AGPL-3.0。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="path">
+  <div class="container">
+    <div class="section-head">
+      <h2>運作方式</h2>
+      <p>Hy2desk 以子程序執行官方 Hysteria 2 核心，並透過兩個 loopback 代理
+        提供服務。它不會接管網路介面。</p>
+    </div>
+    <ol class="path">
+      <li class="hop">
+        <strong>瀏覽器／應用程式</strong>
+        <span>任何讀取系統代理的程式，或你自行指向 <code>127.0.0.1</code> 的應用程式。</span>
+      </li>
+      <li class="hop">
+        <strong>本機中繼</strong>
+        <span>HTTP <code>:8080</code> 與 SOCKS5 <code>:1080</code> 接受連線並計算雙向位元組。</span>
+      </li>
+      <li class="hop">
+        <strong>Hysteria 核心</strong>
+        <span>官方二進位檔（<code>v2.14.1</code>）監聽隨機的內部 loopback 連接埠，並讀取產生的工作階段 YAML。</span>
+      </li>
+      <li class="hop">
+        <strong>Hysteria 2</strong>
+        <span>QUIC 握手發生在第一次 request；<code>lazy: true</code> 會延後到那時，核心會在下次 request 重試。</span>
+      </li>
+      <li class="hop">
+        <strong>你的伺服器</strong>
+        <span>分享連結指定主機與連接埠：<code>hysteria2://…@host:port</code>。</span>
+      </li>
+    </ol>
+    <p class="flow-note">
+      <strong>沒有 TUN 裝置、虛擬介面卡或管理員權限。</strong>忽略代理設定的應用程式不會被代理。
+      SOCKS5 UDP associate 會繞過計數中繼，因此 UDP 不計入即時流量。
+    </p>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="container">
+    <div class="section-head">
+      <h2>畫面</h2>
+      <p>主畫面與設定畫面。編輯設定檔、診斷、關於與授權都只差一次點擊。</p>
+    </div>
+    <div class="shots">
+      <figure>
+        <div class="shot-frame">
+          <img src="../../hy2desk/assets/home.png" width="430" height="640" loading="lazy" alt="Hy2desk 主畫面：顯示 Connected 狀態卡與設定檔名稱 Home，下方 Profiles 清單中的 Home 標示為 In use，右下角有電源與新增按鈕。">
+        </div>
+        <figcaption>主畫面：狀態卡、設定檔清單、電源按鈕與新增按鈕。</figcaption>
+      </figure>
+      <figure>
+        <div class="shot-frame">
+          <img src="../../hy2desk/assets/settings.png" width="430" height="640" loading="lazy" alt="Hy2desk 設定畫面：Display 開關包含伺服器位址、即時流量與啟動延遲測試，接著是主題與語言，然後是 System proxy 區塊。">
+        </div>
+        <figcaption>設定：顯示開關、主題與語言，接著是系統代理與一般選項。</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="container">
+    <div class="section-head">
+      <h2>下載與安裝</h2>
+      <p>由 CI 從此儲存庫在各平台建置。版本尚未進行程式碼簽署，因此 Windows
+        與 macOS 第一次啟動時會顯示一次性確認。</p>
+    </div>
+    <div class="release">
+      <div class="meta">
+        <span class="version">HY2DESK <strong id="release-version-2">0.1.0</strong></span>
+        <span class="sub">Windows · macOS · Linux · 內建核心 v2.14.1</span>
+      </div>
+      <a class="btn" href="https://github.com/noelbennettz/hy2desk/releases">所有版本</a>
+    </div>
+    <div class="downloads">
+      <a class="download" href="https://github.com/noelbennettz/hy2desk/releases" data-asset="windows">
+        <strong>Windows x64</strong>
+        <span>MSI 安裝程式</span>
+      </a>
+      <a class="download" href="https://github.com/noelbennettz/hy2desk/releases" data-asset="mac-arm">
+        <strong>macOS Apple Silicon</strong>
+        <span>arm64 DMG</span>
+      </a>
+      <a class="download" href="https://github.com/noelbennettz/hy2desk/releases" data-asset="mac-x64">
+        <strong>macOS Intel</strong>
+        <span>x64 DMG</span>
+      </a>
+      <a class="download" href="https://github.com/noelbennettz/hy2desk/releases" data-asset="linux">
+        <strong>Linux x64</strong>
+        <span>DEB 套件</span>
+      </a>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="num">01</span>
+        <h3>下載</h3>
+        <p>選擇適合你系統的套件。每個版本也會在安裝程式旁附上 <code>SHA256SUMS.txt</code> 與 <code>BUILD-INFO.txt</code>。</p>
+      </div>
+      <div class="step">
+        <span class="num">02</span>
+        <h3>安裝</h3>
+        <p>Windows 若 SmartScreen 詢問，選擇「更多資訊」→「仍要執行」。macOS 請在應用程式上按右鍵並選擇「打開」。Debian/Ubuntu 執行 <code>sudo apt install ./hy2desk_…deb</code>。</p>
+      </div>
+      <div class="step">
+        <span class="num">03</span>
+        <h3>新增設定檔</h3>
+        <p>開啟應用程式，按 + 並貼上伺服器的 <code>hysteria2://</code> 連結。從瀏覽器或其他應用程式開啟連結也會開啟匯入對話框，但尚不會連線。</p>
+      </div>
+      <div class="step">
+        <span class="num">04</span>
+        <h3>連線</h3>
+        <p>按下電源按鈕。啟動時預設會重新連線到上次選用的設定檔；若希望啟動時保持中斷，請在 Settings → General 關閉 Connect automatically on launch。</p>
+      </div>
+    </div>
+    <p class="note">
+      <strong>未簽署版本。</strong>目前沒有程式碼簽署。安裝前請用
+      <code>SHA256SUMS.txt</code> 驗證下載；第一次啟動時，Windows SmartScreen 與
+      macOS Gatekeeper 需要上述一次性「仍要執行」／右鍵「打開」確認。
+    </p>
+    <p class="note">
+      <strong>校驗碼。</strong>在下載目錄執行
+      <code>sha256sum -c SHA256SUMS.txt --ignore-missing</code>（macOS 用 <code>shasum -a 256 -c</code>）。
+      <code>BUILD-INFO.txt</code> 記錄標籤、提交與內建核心版本。
+    </p>
+  </div>
+</section>
+
+<section id="specs">
+  <div class="container">
+    <div class="section-head">
+      <h2>規格</h2>
+    </div>
+    <dl class="specs">
+      <div><dt>套件</dt><dd><code>us.leaf3stones.hy2desk</code></dd></div>
+      <div><dt>版本</dt><dd><span id="release-version-3">0.1.0</span>，git 標籤／版本</dd></div>
+      <div><dt>需求</dt><dd>Windows 10+ x64；macOS 12+（arm64 或 x64）；Linux x64，需 GNOME 或 KDE 以自動設定代理</dd></div>
+      <div><dt>核心</dt><dd>官方 Hysteria 2 核心 <code>v2.14.1</code>，在各平台的 <code>core/core.properties</code> 以 SHA-256 鎖定，並在解壓縮時再次驗證</dd></div>
+      <div><dt>本機 HTTP 代理</dt><dd>預設 <code>127.0.0.1:8080</code>；被占用時使用下一個可用埠；僅限 loopback，無驗證</dd></div>
+      <div><dt>本機 SOCKS5</dt><dd>預設 <code>127.0.0.1:1080</code>；僅限 loopback；UDP associate 會繞過計數中繼</dd></div>
+      <div><dt>系統代理</dt><dd>Windows：HKCU Internet Settings + WinINET 廣播；macOS：每個服務使用 <code>networksetup</code>；Linux：GNOME <code>gsettings</code> 或 KDE <code>kioslaverc</code>；快照存於 <code>proxy-state.json</code></dd></div>
+      <div><dt>桌面整合</dt><dd>原生系統匣選單（Linux 為 GTK3）、單一實例、<code>hysteria2://</code>／<code>hy2://</code> 連結、可選登入時啟動、失敗通知、記住視窗邊界</dd></div>
+      <div><dt>資料</dt><dd>使用者設定資料夾中的 <code>profiles.json</code>、<code>settings.json</code>、<code>proxy-state.json</code> 與 <code>logs/</code>；工作階段 YAML 在快取資料夾（POSIX 權限 0600）</dd></div>
+      <div><dt>語言</dt><dd>7 種語言：英文、阿拉伯文、西班牙文、法文、俄文、簡體中文與繁體中文</dd></div>
+      <div><dt>技術堆疊</dt><dd>Kotlin + Compose Multiplatform（Material 3），Windows 代理廣播與 Linux GTK 選單使用 JNA</dd></div>
+      <div><dt>授權</dt><dd>Hy2desk 為 AGPL-3.0；內建的 Hysteria 核心保留 MIT 授權</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <h2>常見問題</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>免費嗎？</summary>
+        <p>是。Hy2desk 是 AGPL-3.0 的自由軟體；原始碼、建置腳本與版本發布流程都在儲存庫中。若你自行架設伺服器，只需負擔伺服器費用。</p>
+      </details>
+      <details>
+        <summary>需要管理員權限或 TUN 裝置嗎？</summary>
+        <p>不需要。Hy2desk 以一般子程序執行核心，提供 loopback HTTP 與 SOCKS5 代理，並把系統 HTTP 代理指向中繼。只有遵循代理設定的程式會使用通道；它不會接管整台機器的流量。</p>
+      </details>
+      <details>
+        <summary>有 Android 版嗎？</summary>
+        <p>有。<a href="../Hy2droid/">Hy2droid</a> 是 Android 應用程式；兩者共用協定、設定檔模型與 Hysteria 2 YAML 建構器，Hy2droid 使用 Android 的 VPN 服務建立完整通道。Hy2desk 是桌面應用程式，僅使用代理，不需要 root 或管理員權限。</p>
+      </details>
+      <details>
+        <summary>為什麼本機代理沒有密碼保護？</summary>
+        <p>使用系統代理的瀏覽器無法在自動流程中回應 407 密碼提示。監聽器只綁定 <code>127.0.0.1</code>，其他機器無法連線；任何能存取 loopback 的本機程序都能在連線期間使用通道。</p>
+      </details>
+      <details>
+        <summary>Connected 代表什麼？</summary>
+        <p>核心以 <code>lazy: true</code> 啟動，本機監聽器正在接受連線。真正的 QUIC 握手發生在瀏覽器第一次 request，因此密碼錯誤或 UDP 連接埠被封鎖，會在第一次 request 後以白話提示出現，而不是在開啟電源時。</p>
+      </details>
+      <details>
+        <summary>為什麼 Linux 上系統代理無法套用？</summary>
+        <p>自動代理變更涵蓋 GNOME（<code>gsettings</code>）與 KDE（<code>kioslaverc</code>）。其他桌面環境會回報不支援；Settings 仍會顯示 loopback 位址與複製按鈕，你可以手動在該應用程式設定代理。</p>
+      </details>
+      <details>
+        <summary>有 iOS 版或其他協定嗎？</summary>
+        <p>沒有。Hy2desk 涵蓋 Windows、macOS 與 Linux；<a href="../Hy2droid/">Hy2droid</a> 涵蓋 Android。兩者都僅支援 Hysteria 2：沒有 Hysteria 1、TUIC、VLESS、訂閱、規則或分割通道。</p>
+      </details>
+      <details>
+        <summary>會收集資料或檢查更新嗎？</summary>
+        <p>沒有遙測、當機回報、帳號或自動更新檢查。網路流量只送往你的 Hysteria 2 伺服器（測試延遲時也經由它到 <code>generate_204</code> 目標）。新版本需從 Releases 手動下載。</p>
+      </details>
+      <details>
+        <summary>設定檔與密碼存在哪裡？</summary>
+        <p>存在使用者設定資料夾的 <code>profiles.json</code>，以純文字儲存；在 POSIX 上設定資料夾與檔案僅限你的使用者存取。沒有雲端同步；複製 <code>profiles.json</code> 即可搬移。工作階段 YAML 會在中斷連線時刪除，過期的會在下次啟動時移除。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="fine">
+      <strong>Hy2desk</strong> 是獨立的 <a href="https://v2.hysteria.network/">Hysteria 2</a>
+      協定桌面用戶端，與 Hysteria 專案或 apernet 無關。建構於官方 Hysteria 2 核心。
+      Android 夥伴：<a href="../Hy2droid/">Hy2droid</a>。
+    </p>
+    <nav aria-label="頁尾導覽">
+      <a href="https://github.com/noelbennettz/hy2desk" target="_blank" rel="noopener">原始碼 ↗</a>
+      <a href="https://github.com/noelbennettz/hy2desk/blob/main/LICENSE" target="_blank" rel="noopener">授權 ↗</a>
+      <a href="https://github.com/noelbennettz/hy2desk/issues" target="_blank" rel="noopener">問題 ↗</a>
+      <a href="https://github.com/noelbennettz/hy2desk/releases" target="_blank" rel="noopener">版本發布 ↗</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Hy2desk",
+  "description": "開源 Hysteria 2 桌面用戶端，支援 Windows、macOS 與 Linux：分享連結設定檔、本機 HTTP/SOCKS5 代理，以及系統代理還原。",
+  "operatingSystem": "Windows 10+, macOS 12+, Linux x64",
+  "applicationCategory": "UtilitiesApplication",
+  "url": "https://noelbennettz.github.io/zh-hant/hy2desk/",
+  "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+  "codeRepository": "https://github.com/noelbennettz/hy2desk"
+}
+</script>
+</body>
+</html>

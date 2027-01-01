@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iMail — 自架郵件伺服器，管理自己的網域</title>
+<meta name="description" content="以 Go 編寫的自架郵件伺服器，單一 Docker 容器提供 SMTP、IMAPS、POP3S、網頁信箱與管理介面，支援 ACME 憑證與 DKIM。">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://noelbennettz.github.io/zh-hant/imail/">
+<link rel="alternate" hreflang="en" href="https://noelbennettz.github.io/imail/">
+<link rel="alternate" hreflang="ru" href="https://noelbennettz.github.io/ru/imail/">
+<link rel="alternate" hreflang="zh-Hant" href="https://noelbennettz.github.io/zh-hant/imail/">
+<link rel="alternate" hreflang="x-default" href="https://noelbennettz.github.io/imail/">
+<link rel="icon" href="../../imail/assets/icon.svg" type="image/svg+xml">
+<script src="../../theme.js"></script>
+<script src="../../lang.js" defer></script>
+<link rel="stylesheet" href="../../m3.css">
+<link rel="stylesheet" href="../../imail/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="noelbennettz">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:title" content="iMail — 自架郵件伺服器，管理自己的網域">
+<meta property="og:description" content="以 Go 編寫的自架郵件伺服器，單一 Docker 容器提供 SMTP、IMAPS、POP3S、網頁信箱與管理介面，支援 ACME 憑證與 DKIM。">
+<meta property="og:url" content="https://noelbennettz.github.io/zh-hant/imail/">
+<meta property="og:image" content="https://noelbennettz.github.io/imail/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="iMail — 自架郵件伺服器，管理自己的網域">
+<meta name="twitter:description" content="以 Go 編寫的自架郵件伺服器，單一 Docker 容器提供 SMTP、IMAPS、POP3S、網頁信箱與管理介面，支援 ACME 憑證與 DKIM。">
+<meta name="twitter:image" content="https://noelbennettz.github.io/imail/assets/og.png">
+<script src="../../imail/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳至主要內容</a>
+
+<svg class="visually-hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.2 2.7-5.5 6-5.5s6 2.3 6 5.5"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17 14.8c2.4.5 4 2.4 4 5.2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 30 9 18l16-9 7 12"/>
+        <path d="M32 21l7-12 16 9-7 12"/>
+        <path d="M16 30 32 21l16 9-16 9Z"/>
+        <path d="M16 30v15l16 9 16-9V30"/>
+      </svg>
+      <span class="brand-name">noelbennettz</span>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <span class="brand-page">iMail</span>
+    </a>
+    <nav class="nav" aria-label="主要導覽">
+      <a class="hide-sm" href="#features">功能</a>
+      <a class="hide-sm" href="#dns">DNS 與 TLS</a>
+      <a class="hide-sm" href="#deploy">部署</a>
+      <a class="nav-github" href="https://github.com/noelbennettz/imail" target="_blank" rel="noopener">GitHub ↗</a>
+      <details class="lang-menu">
+        <summary aria-label="語言：繁體中文">
+          <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>
+          <span class="lang-code" lang="zh-Hant">繁中</span>
+          <svg class="lang-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <nav class="lang-list" aria-label="語言">
+          <a href="/imail/" hreflang="en" lang="en">English</a>
+          <a href="/ru/imail/" hreflang="ru" lang="ru">Русский</a>
+          <a href="/zh-hant/imail/" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a>
+        </nav>
+      </details>
+      <button class="theme-toggle" type="button" aria-pressed="false">深色</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="container">
+    <div>
+      <p class="eyebrow"><span class="dot"></span>自架 · Docker · AGPL-3.0</p>
+      <h1>為你的網域而生的<br><span class="accent">郵件伺服器。</span></h1>
+      <p class="lede">
+        iMail 是自架郵件伺服器，負責接收其他伺服器寄來的郵件、為你的使用者寄信，
+        並為每個信箱提供網頁信箱與管理主控台。一個 Docker 容器與一個二進位檔；
+        不需要另備網頁伺服器、PHP 執行環境或反向代理。設定、郵件資料庫、簽署金鑰
+        與憑證都在同一個 <code>config/</code> 資料夾，因此備份就是複製資料夾。
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#deploy">部署</a>
+        <a class="btn" href="https://github.com/noelbennettz/imail" target="_blank" rel="noopener">GitHub 原始碼 ↗</a>
+      </div>
+      <div class="pills">
+        <span class="pill">狀態：beta</span>
+        <span class="pill">SMTP · IMAPS · POP3S</span>
+        <span class="pill">IPv4 + IPv6</span>
+        <span class="pill">7 種介面語言</span>
+        <span class="pill">預設 SQLite</span>
+        <span class="pill">AGPL-3.0</span>
+      </div>
+    </div>
+    <div class="hero-shot">
+      <img src="../../imail/assets/login.png" width="1440" height="900" alt="iMail 登入頁：藍色品牌面板上有軌道標誌，旁邊是登入卡片">
+    </div>
+  </div>
+</section>
+
+
+<section id="features">
+  <div class="container">
+    <div class="section-head">
+      <h2>功能</h2>
+      <p>協定、信箱、管理與憑證，全都在同一個容器裡。</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-server"/></svg></div>
+        <h3>相容標準郵件用戶端</h3>
+        <p>任何標準桌面或行動郵件用戶端都能直接連線：25 埠 SMTP 搭配 STARTTLS 收信、587 埠 submission 寄信、993 埠 IMAPS 與 995 埠 POP3S 讀信、110 埠 POP3 登入前強制 STLS。網頁介面使用 80 與 443。</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-users"/></svg></div>
+        <h3>瀏覽器裡的信箱</h3>
+        <p>資料夾、搜尋整個信箱、依郵件標頭分組的對話、回覆、全部回覆與轉寄，草稿存在伺服器上，可在另一台裝置繼續。簽名、星號、列印與 <code>.eml</code> 匯出。寄出後十秒內可收回訊息；垃圾郵件可一鍵檢舉或放行；資料夾可匯出為 mbox 或匯入 <code>.eml</code> 檔案。</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-db"/></svg></div>
+        <h3>網域、使用者與配額</h3>
+        <p>一個主要網域加上其他網域、每個信箱的儲存配額，以及使用者、網域、DNS 記錄與憑證的主控台。信箱也可以選擇啟用限定範圍的 MCP／API 權杖，讓 AI 助理或腳本以該帳號身分行動，管理員可為整台伺服器關閉權杖存取。七種介面語言，由瀏覽器選擇：聯合國六種官方語言加上繁體中文。</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-key"/></svg></div>
+        <h3>憑證管理</h3>
+        <p>TLS 郵件與 HTTPS 需要包含伺服器名稱的憑證。iMail 可透過 ACME 取得（HTTP-01，或手動記錄／Cloudflare 權杖的 DNS-01），並自動更新這兩種流程；也可以上傳 PEM 憑證對，每個網域可有自己的憑證。</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
+        <h3>郵件驗證與垃圾郵件過濾</h3>
+        <p>寄出郵件以 DKIM 簽署，讓接收伺服器驗證寄件網域。收到郵件會依 SPF 與寄件網域的 DMARC 政策檢查：當網域要求 <code>p=reject</code> 或 <code>p=quarantine</code> 且兩項檢查都失敗時，郵件會進到 Junk 並顯示原因。信箱可封鎖或允許寄件者，該選擇優先於伺服器量測的結果。沒有內容評分與防毒；若需要，請在前面加上內容過濾器。</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-mail"/></svg></div>
+        <h3>單一資料目錄</h3>
+        <p>預設 SQLite；較大安裝可使用 MySQL 與 PostgreSQL。設定、資料庫、簽署金鑰與憑證都在 <code>config/</code> 下，因此備份就是複製目錄，搬移也是把同一份複製到新主機。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section id="deploy">
+  <div class="container">
+    <div class="section-head">
+      <h2>在 VPS 上部署</h2>
+      <p>具備 Docker 與 Compose 的主機、公開 IPv4 和／或 IPv6 位址，以及你掌控 DNS 的網域。25 埠必須雙向可用，80 埠必須能回應以取得憑證；先確認你的供應商政策。</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>複製儲存庫並建立資料目錄</h3>
+        <p><code>config/</code> 目錄保存整個伺服器狀態：設定、SQLite 資料庫、簽署金鑰與 TLS 材料。請備份並排除在版本控制之外。</p>
+        <div class="copy-wrap">
+          <button class="copy" type="button" data-copy>複製</button>
+          <pre><code>git clone https://github.com/noelbennettz/imail.git
+cd imail
+mkdir -p config</code></pre>
+        </div>
+      </div>
+      <div class="step">
+        <h3>啟動已發布的映像</h3>
+        <p>這會拉取 <code>ghcr.io/noelbennettz/imail:latest</code> 並發布八個郵件與網頁連接埠。位址、連接埠與 <code>./config</code> 路徑都是可變更的參數：儲存庫中的 <code>docker-compose.example.yml</code> 為每個參數附有註解，DOCS.md 則說明各自的作用。</p>
+        <div class="copy-wrap">
+          <button class="copy" type="button" data-copy>複製</button>
+          <pre><code>docker compose -f docker-compose.ghcr.yml up -d
+docker compose -f docker-compose.ghcr.yml logs -f imail</code></pre>
+        </div>
+      </div>
+      <div class="step">
+        <h3>完成設定精靈</h3>
+        <p>開啟 <code>http://your-server-ip/</code> 並輸入容器啟動時印出的設定權杖：執行 <code>docker compose logs imail</code>，從開頭為 <code>***  Setup token:</code> 的那行複製 24 字元權杖。精靈接著會詢問資料庫、管理員帳號、你的網域、DNS 記錄與 TLS。</p>
+        <p>權杖只在第一次執行期間存在，可避免陌生人搶先完成設定。它不加密任何內容，因此管理員密碼會以明文經過網路：請透過 SSH 通道、VPN 或機器主控台完成精靈。</p>
+      </div>
+    </div>
+    <p class="note">
+      <strong>先檢查 25 埠。</strong>許多 VPS 供應商封鎖對外 TCP 25；收信可用，但無法寄到其他郵件伺服器，
+      直到對方解除封鎖。在 rootless Docker 上請改為發布較高的主機連接埠（<code>8080:80</code>、<code>18443:443</code>…），
+      因為低於 1024 的連接埠無法綁定。
+    </p>
+  </div>
+</section>
+
+
+<section id="dns">
+  <div class="container">
+    <div class="section-head">
+      <h2>DNS 記錄與 TLS</h2>
+      <p>三筆 DNS 記錄決定其他伺服器是否信任你的郵件：<strong>SPF</strong> 列出可代表你的網域寄信的伺服器，<strong>DKIM</strong> 公布用於簽署每封寄出郵件的金鑰，<strong>DMARC</strong> 告訴接收端當兩項檢查之一失敗時該怎麼做。設定精靈會為每個網域寫入確切值；下方只是格式範例。</p>
+    </div>
+    <div class="split">
+      <div>
+        <ul class="checks">
+          <li><strong>郵件主機的 A 與 AAAA。</strong> 加入伺服器實際具備的位址族，以及每個收信網域的 MX、SPF、DKIM 與 DMARC。</li>
+          <li><strong>PTR 在 VPS 設定，不在你的區域檔。</strong> 把反向 DNS 指向 <code>smtp.example.com</code>，讓接收端確認寄件主機。</li>
+          <li><strong>TLS 涵蓋用戶端使用的每個主機名稱。</strong> 通常是裸網域加上 <code>smtp.</code>、<code>imap.</code>、<code>pop.</code> 與網頁網域。</li>
+          <li><strong>憑證選項。</strong> HTTP-01、DNS-01（手動或 Cloudflare 權杖）或上傳。HTTP-01 與 Cloudflare 會自動更新。</li>
+        </ul>
+      </div>
+      <div>
+        <div class="copy-wrap">
+          <button class="copy" type="button" data-copy>複製</button>
+          <pre><code>@                  A/AAAA  203.0.113.10 / 2001:db8::10
+mail               A/AAAA  same address
+smtp               A/AAAA  same address
+@                  MX      10 smtp.example.com.
+@                  TXT     "v=spf1 a mx ~all"
+default._domainkey TXT     "&lt;from the setup wizard&gt;"
+_dmarc             TXT     "v=DMARC1; p=quarantine; rua=mailto:postmaster@example.com"</code></pre>
+        </div>
+        <p class="note">
+          <strong>傳播比精靈慢。</strong>在怪罪伺服器之前，先用 <code>dig +short MX example.com</code>
+          檢查 DKIM TXT 記錄、<code>_dmarc</code> 與 <code>dig -x &lt;server-ip&gt;</code>。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="limits">
+  <div class="container">
+    <div class="section-head">
+      <h2>限制</h2>
+      <p>搬移 MX 記錄前應確認的限制。</p>
+    </div>
+    <div class="split">
+      <div>
+        <ul class="checks">
+          <li><strong>25 埠決定郵件是否流通。</strong> 遠端伺服器只連 25 埠（MX 記錄沒有連接埠欄位），寄出也需要對外 25。許多供應商封鎖其中一個或兩者；監聽其他連接埠只對你自己設定的用戶端有幫助。</li>
+          <li><strong>帳號名稱在所有網域間唯一。</strong> <code>alice@one.example</code> 與 <code>alice@two.example</code> 無法並存；請建立 <code>alice</code> 與 <code>alice-sales</code>。</li>
+          <li><strong>TLS 需要用戶端使用的主機名稱。</strong> SNI 會嚴格檢查，因此用戶端連線的每個名稱都必須在憑證中。在反向代理後方請保留 SNI 與公開主機名稱。</li>
+          <li><strong>不是每種憑證都會自動更新。</strong> HTTP-01 與 Cloudflare DNS-01 會；手動 DNS-01 記錄與上傳的憑證需自行替換。</li>
+          <li><strong>別名位於設定檔。</strong> 一個位址可投遞到多個信箱，網域也可有 catch-all，但兩者都以 JSON 編輯而非在管理主控台；信箱之後可以從自己的別名寄信。</li>
+          <li><strong>沒有排程寄送、標籤或行事曆。</strong> 寄送延遲是最多一分鐘的復原視窗，郵件只存在於一個資料夾，也沒有 CalDAV 或 CardDAV。</li>
+        </ul>
+      </div>
+      <div>
+        <p class="note">
+          <strong>一台伺服器，一個資料庫。</strong> SQLite 適合單一小型伺服器；MySQL 或 PostgreSQL
+          用於需要外部資料庫的部署。僅 IPv4 與僅 IPv6 的主機都可運作，
+          投遞到主機不具備的位址族會以一般暫時性錯誤失敗。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="security">
+  <div class="container">
+    <div class="section-head">
+      <h2>預設安全設定</h2>
+      <p>伺服器如何處理密碼、TLS 與第一次執行。iMail 仍在 beta：版本可能不相容地變更，升級前請備份 <code>config/</code>。</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></div>
+        <h3>密碼與工作階段</h3>
+        <p>密碼以加鹽 PBKDF2 雜湊儲存，至少八個字元。變更密碼需要目前密碼，之後會登出所有既有工作階段；信箱也可在不變更密碼的情況下登出其他裝置。MCP／API bearer 權杖只以雜湊儲存，帶有所選範圍與可選到期時間，帳號或伺服器開關關閉時即停止運作。沒有兩步驟登入。</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
+        <h3>TLS 設定</h3>
+        <p>僅 TLS 1.2 與 1.3，且 IMAP 絕不在沒有 TLS 的情況下提供。對外投遞會驗證遠端憑證，失敗時直接失敗而不退回明文。</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-key"/></svg></div>
+        <h3>第一次執行與密鑰</h3>
+        <p><code>config/config.json</code> 以模式 <code>0600</code> 寫入 <code>0700</code> 的 <code>config/</code> 目錄，SQLite 資料庫維持 <code>0600</code>。設定精靈只在第一次成功初始化前存在，其 API 需要容器日誌印出的一次性權杖，因此請在可信網路完成，並把 <code>config/</code> 排除在版本控制之外。</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
+        <h3>登入失敗會受限</h3>
+        <p>同一來源位址十五分鐘內五次失敗，會封鎖該位址十五分鐘，涵蓋 SMTP、IMAP、POP3 與網頁登入。只有當失敗持續來自多個位址時才會封鎖帳號，因此單一攻擊者無法把擁有者鎖在門外。管理員可關閉限制器。</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-key"/></svg></div>
+        <h3>郵件在佇列中等待</h3>
+        <p>每封寄出郵件（包括給本機信箱的副本）在接受前都會先寫入持久佇列，並重試最多 72 小時。主控台顯示等待中與失敗的郵件；失敗的郵件可手動重試。對外沒有內容過濾。</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
+        <h3>回報漏洞</h3>
+        <p>請使用 <a href="https://github.com/noelbennettz/imail">GitHub</a> 上的 <strong>Security</strong> 分頁與 <strong>Report a vulnerability</strong>。若無法使用該表單，請開一個標題為「Security contact request」的 issue，不要附技術細節。<a href="https://github.com/noelbennettz/imail/blob/main/SECURITY.md">SECURITY.md</a> 列出支援版本與範圍；沒有回應時間保證。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section id="specs">
+  <div class="container">
+    <div class="section-head">
+      <h2>技術細節</h2>
+      <p>執行什麼、監聽什麼、儲存什麼。維運人員：<a href="https://github.com/noelbennettz/imail/blob/main/DOCS.md">DOCS.md</a> 是設定鍵、投遞與重試行為、備份與疑難排解的參考。</p>
+    </div>
+    <dl class="specs">
+      <div class="wide"><dt>映像</dt><dd class="mono">ghcr.io/noelbennettz/imail</dd></div>
+      <div><dt>標籤</dt><dd class="mono">latest, main, sha-&lt;commit&gt;</dd></div>
+      <div><dt>平台</dt><dd>linux/amd64, linux/arm64</dd></div>
+      <div><dt>連接埠</dt><dd>25, 80, 110, 443, 465, 587, 993, 995</dd></div>
+      <div><dt>狀態</dt><dd><code>config/</code> 磁碟區：設定、SQLite、DKIM 金鑰、憑證</dd></div>
+      <div><dt>資料庫</dt><dd>預設 SQLite；支援 MySQL 與 PostgreSQL</dd></div>
+      <div><dt>API</dt><dd>無狀態 MCP 位於 <code>/mcp</code>，REST 分派器位於 <code>/api/v1/*</code>；限定範圍的 bearer 權杖，每個帳號預設關閉直到啟用</dd></div>
+      <div><dt>語言</dt><dd>7 種 — 英文、阿拉伯文、西班牙文、法文、俄文、簡體中文（聯合國六種官方語言）與繁體中文</dd></div>
+      <div><dt>授權</dt><dd>AGPL-3.0</dd></div>
+    </dl>
+  </div>
+</section>
+
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <h2>常見問題</h2>
+      <p>把 MX 記錄指向新主機前要確認的事。</p>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>iMail 是郵件伺服器還是只有網頁信箱？</summary>
+        <p>兩者都是。iMail 處理 SMTP、submission、SMTPS、IMAPS、POP3/STLS 與 POP3S，也提供瀏覽器信箱與管理主控台。任何標準郵件用戶端都能連線；日常郵件不需要網頁介面。</p>
+      </details>
+      <details>
+        <summary>如果 VPS 封鎖 25 埠怎麼辦？</summary>
+        <p>部分可用。其他郵件伺服器一定連 25 埠（MX 記錄沒有連接埠欄位），因此若對內 25 被封鎖，網際網路的郵件無法到達 iMail；請在前面放中繼或具備開放 25 的主機。你自己的使用者仍可透過 587 提交，對外投遞需要對外 25 或中繼。</p>
+      </details>
+      <details>
+        <summary>多網域時如何登入？</summary>
+        <p>只有一個網域時，<code>alice</code> 與 <code>alice@example.com</code> 都可用。有兩個以上網域時必須使用完整位址，因為裸名稱會有歧義。帳號全域唯一：<code>alice@one.example</code> 與 <code>alice@two.example</code> 無法並存；請命名為 <code>alice</code> 與 <code>alice-sales</code>。</p>
+      </details>
+      <details>
+        <summary>一定要用 ACME 憑證嗎？</summary>
+        <p>不用。可用 HTTP-01 或 DNS-01 簽發、使用 Cloudflare 權杖，或上傳既有憑證，可全域或按網域設定。HTTP-01 與 Cloudflare DNS-01 會自動更新；上傳的憑證需自行替換。</p>
+      </details>
+      <details>
+        <summary>iMail 可以放在 TLS 反向代理後面嗎？</summary>
+        <p>可以。把 <code>httpsEnabled</code> 設為 <code>2</code> 使用純 HTTP 模式，讓代理終止 TLS。工作階段 cookie 只在啟用 HTTPS 時加上 <code>Secure</code>，因此代理必須可信。</p>
+      </details>
+      <details>
+        <summary>需要備份什麼？</summary>
+        <p>整個 <code>config/</code> 目錄：<code>config.json</code>、SQLite 資料庫（或你的 DSN）、DKIM 私密金鑰與憑證目錄。複製到新主機，伺服器就會原樣恢復。</p>
+      </details>
+      <details>
+        <summary>iMail 能在僅 IPv6 或僅 IPv4 的主機上執行嗎？</summary>
+        <p>可以。僅 IPv4、僅 IPv6 與雙堆疊主機都可運作；若設定的位址族在啟動時不存在，會改用另一種並記錄原因。只存在於缺少位址族的目的地無法到達，因此投遞會回報暫時性失敗。</p>
+      </details>
+      <details>
+        <summary>AI 助理或腳本可以使用信箱嗎？</summary>
+        <p>可以，只要擁有者在 Settings → MCP / API 中啟用。權杖以 <code>imail_</code> 開頭、只以雜湊儲存、只帶所選範圍（帳號設定檔、讀取或變更郵件、寄信等），並可到期或撤銷。它們可存取位於 <code>/mcp</code> 的無狀態 MCP 端點與位於 <code>/api/v1/call</code> 的小型 REST 分派器；權杖永遠只能作用於擁有者自己的信箱與設定檔，絕不能進入管理主控台。管理員可在全伺服器關閉整個功能，這會隱藏選項並拒絕既有權杖但不刪除它們。</p>
+      </details>
+      <details>
+        <summary>為什麼 iMail 採用 AGPL-3.0？</summary>
+        <p>自架、分支與付費支援都可以。若你把修改過的 iMail 當作網路服務執行，其使用者必須能取得你所執行版本的原始碼；這就是第 13 條。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="fine">
+      <strong>iMail</strong> 是自架郵件伺服器，管理自己的網域，授權 AGPL-3.0。
+      自架 Docker 工具：<a href="../amneziawg-ui/">AmneziaWG Web UI</a> 與
+      <a href="../flownotes/">Flow Notes</a>。
+    </p>
+    <nav aria-label="頁尾導覽">
+      <a href="https://github.com/noelbennettz/imail">原始碼</a>
+      <a href="https://github.com/noelbennettz/imail/blob/main/README.md">文件</a>
+      <a href="https://github.com/noelbennettz/imail/pkgs/container/imail">容器</a>
+      <a href="https://github.com/noelbennettz/imail/blob/main/LICENSE">授權</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "iMail",
+  "description": "以 Go 編寫的自架郵件伺服器，單一 Docker 容器提供 SMTP、IMAPS、POP3S、網頁信箱與管理介面，支援 ACME 憑證與 DKIM。",
+  "operatingSystem": "Linux (Docker)",
+  "applicationCategory": "UtilitiesApplication",
+  "url": "https://noelbennettz.github.io/zh-hant/imail/",
+  "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+  "codeRepository": "https://github.com/noelbennettz/imail"
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hy2droid — Android 版 Hysteria 2 用戶端</title>
+<meta name="description" content="以 Kotlin 開發的開源 Hysteria 2 Android 用戶端（AGPL-3.0）。匯入連結或 QR 碼即可建立完整 IPv4/IPv6 通道；不需 root，也不依賴 Google Play 服務。">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://noelbennettz.github.io/zh-hant/Hy2droid/">
+<link rel="alternate" hreflang="en" href="https://noelbennettz.github.io/Hy2droid/">
+<link rel="alternate" hreflang="ru" href="https://noelbennettz.github.io/ru/Hy2droid/">
+<link rel="alternate" hreflang="zh-Hant" href="https://noelbennettz.github.io/zh-hant/Hy2droid/">
+<link rel="alternate" hreflang="x-default" href="https://noelbennettz.github.io/Hy2droid/">
+<link rel="icon" href="../../Hy2droid/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../Hy2droid/assets/icon.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="../../Hy2droid/assets/icon.png">
+<script src="../../theme.js"></script>
+<script src="../../lang.js" defer></script>
+<link rel="stylesheet" href="../../m3.css">
+<link rel="stylesheet" href="../../Hy2droid/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="noelbennettz">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:title" content="Hy2droid — Android 版 Hysteria 2 用戶端">
+<meta property="og:description" content="以 Kotlin 開發的開源 Hysteria 2 Android 用戶端（AGPL-3.0）。匯入連結或 QR 碼即可建立完整 IPv4/IPv6 通道；不需 root，也不依賴 Google Play 服務。">
+<meta property="og:url" content="https://noelbennettz.github.io/zh-hant/Hy2droid/">
+<meta property="og:image" content="https://noelbennettz.github.io/Hy2droid/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hy2droid — Android 版 Hysteria 2 用戶端">
+<meta name="twitter:description" content="以 Kotlin 開發的開源 Hysteria 2 Android 用戶端（AGPL-3.0）。匯入連結或 QR 碼即可建立完整 IPv4/IPv6 通道；不需 root，也不依賴 Google Play 服務。">
+<meta name="twitter:image" content="https://noelbennettz.github.io/Hy2droid/assets/og.png">
+<script src="../../Hy2droid/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳至主要內容</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 30 9 18l16-9 7 12"/>
+        <path d="M32 21l7-12 16 9-7 12"/>
+        <path d="M16 30 32 21l16 9-16 9Z"/>
+        <path d="M16 30v15l16 9 16-9V30"/>
+      </svg>
+      <span class="brand-name">noelbennettz</span>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <span class="brand-page">Hy2droid</span>
+    </a>
+    <nav class="nav" aria-label="主要導覽">
+      <a class="hide-sm" href="#features">功能</a>
+      <a class="hide-sm" href="#ipv6">位址</a>
+      <a class="hide-sm" href="#install">安裝</a>
+      <a class="nav-github" href="https://github.com/noelbennettz/Hy2droid" target="_blank" rel="noopener">GitHub ↗</a>
+      <details class="lang-menu">
+        <summary aria-label="語言：繁體中文">
+          <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>
+          <span class="lang-code" lang="zh-Hant">繁中</span>
+          <svg class="lang-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <nav class="lang-list" aria-label="語言">
+          <a href="/Hy2droid/" hreflang="en" lang="en">English</a>
+          <a href="/ru/Hy2droid/" hreflang="ru" lang="ru">Русский</a>
+          <a href="/zh-hant/Hy2droid/" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a>
+        </nav>
+      </details>
+      <button class="theme-toggle" type="button" aria-pressed="false">深色</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="container">
+    <div>
+      <p class="eyebrow"><span class="dot"></span>Hysteria 2 · Android 11+ · 免 root</p>
+      <h1>Hysteria 2 用戶端<br><span class="accent">Android 版。</span></h1>
+      <p class="lede">
+        Hy2droid 是 Android 上的 Hysteria 2 用戶端；Hysteria 2 是一種代理協定，
+        用於封鎖或限制流量的網路。應用程式只負責用戶端：伺服器位址以伺服器
+        管理者提供的 <code>hysteria2://</code> 分享連結或 QR 碼傳入。連線後，
+        應用程式的流量會經由該伺服器轉送。需要 Android 11 以上，不需要 root、
+        Google 帳號或設定檔。
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/noelbennettz/Hy2droid/releases/latest/download/app-arm64-v8a-release.apk" data-asset="arm64">
+          下載 APK
+        </a>
+        <a class="btn" href="https://github.com/noelbennettz/Hy2droid" target="_blank" rel="noopener">GitHub 原始碼 ↗</a>
+      </div>
+      <div class="pills">
+        <span class="pill">Android 11+</span>
+        <span class="pill">IPv4 + IPv6</span>
+        <span class="pill">免 root</span>
+        <span class="pill">AGPL-3.0</span>
+        <span class="pill"><span id="release-version">latest</span> · <span id="release-date">releases</span></span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <figure class="route">
+        <figcaption>
+          <span>流量路徑</span>
+          <span>從應用程式到伺服器</span>
+        </figcaption>
+        <ol>
+          <li>
+            <strong>你的應用程式</strong>
+            <span>未排除於 VPN 的應用程式都會把流量送到 Android 的 VPN 服務。</span>
+          </li>
+          <li>
+            <strong>Hy2droid</strong>
+            <span>透過 Hysteria 2 經 IPv4 或 IPv6 送往伺服器。</span>
+          </li>
+          <li>
+            <strong>你的伺服器</strong>
+            <span>位址來自分享連結，例如 <code>hysteria2://…@203.0.113.7:443</code> 或 QR 碼；不需要設定檔。</span>
+          </li>
+        </ol>
+        <p class="route-foot">目的地看到的是伺服器位址，不是手機位址。</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="container">
+    <div class="section-head">
+      <h2>功能</h2>
+      <p>新增伺服器即可連線。主畫面顯示連線狀態與目前選用的設定檔；開啟
+        Live traffic 後也會顯示流量計數。連線失敗時，狀態卡片會指出失敗的步驟。</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <h3>新增伺服器</h3>
+        <p>貼上 <code>hysteria2://</code> 連結、用相機掃描 QR 碼（掃描不使用網路），或在瀏覽器開啟連結以傳給應用程式。每個儲存的伺服器都是一個設定檔。連線中切換設定檔會重建通道。</p>
+      </article>
+      <article class="card">
+        <h3>IPv4 與 IPv6</h3>
+        <p>連線同時承載兩種位址。伺服器欄位接受主機名稱或位址，連接埠另有獨立欄位。</p>
+      </article>
+      <article class="card">
+        <h3>選擇應用程式</h3>
+        <p>勾選要繞過 VPN 的應用程式。Android 13 以上可讓區域網路流量留在 VPN 之外，供印表機、NAS 與投放使用。</p>
+      </article>
+      <article class="card">
+        <h3>分割路由</h3>
+        <p>清單中的網域與 IP 範圍直接連線，其餘經由 Hysteria；通道內使用同一個路由模組。預設關閉；直連清單涵蓋中國大陸、伊朗與俄羅斯。</p>
+      </article>
+      <article class="card">
+        <h3>錯誤詳情</h3>
+        <p>連線失敗時，狀態卡片會指出失敗步驟：名稱解析、TLS、密碼或無回應。診斷功能提供連線測試與去識別化的日誌匯出。</p>
+      </article>
+      <article class="card">
+        <h3>無帳號、無追蹤</h3>
+        <p>新增的伺服器存放在應用程式的私人儲存空間。沒有帳號、分析、當機回報或更新檢查。</p>
+      </article>
+      <article class="card">
+        <h3>已知限制</h3>
+        <p>僅支援 Hysteria 2。一個伺服器對應一個分享連結；沒有訂閱 URL 與內建更新器，新版本請從 Releases 取得。應用程式預設封鎖 QUIC（UDP 443，HTTP/3 使用）；可在 Settings → Blocked traffic 變更。伺服器位址與 IPv6 見下文。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="container">
+    <div class="section-head">
+      <h2>畫面</h2>
+      <p>主要畫面為顯示連線狀態與已儲存伺服器的主畫面，以及齒輪按鈕後的 Settings。</p>
+    </div>
+    <div class="shots">
+      <figure>
+        <img src="../../Hy2droid/assets/screenshots/s1.png" width="1080" height="2400" loading="lazy" alt="主畫面：顯示 Connected 狀態卡與設定檔名稱 Home，下方 Profiles 清單中的 Home 標示為 In use，延遲讀數 973 ms；右下角有電源與新增設定檔按鈕。">
+        <figcaption>主畫面：通道是否已建立、使用哪個伺服器，以及伺服器回應所需時間。</figcaption>
+      </figure>
+      <figure>
+        <img src="../../Hy2droid/assets/screenshots/s2.png" width="1080" height="2400" loading="lazy" alt="Settings 畫面，以全大寫標籤分組的圓角卡片：Appearance 包含 Dynamic color、Show server address 與 Live traffic；Network 包含 Split tunneling、Blocked traffic、Bypass local network、Split routing 與 Tunnel MTU，Advanced 為收合狀態。">
+        <figcaption>設定：外觀與網路選項的分組卡片，網路選項於下次連線時生效。</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="ipv6">
+  <div class="container">
+    <div class="section-head">
+      <h2>伺服器位址</h2>
+      <p>伺服器欄位接受主機名稱、IPv4 或 IPv6 位址，旁邊是獨立的連接埠欄位
+        （預設 443）。</p>
+    </div>
+    <div class="callout">
+      <div>
+        <div class="bracket">
+          <code>2001:db8::1</code>
+          <span>IPv6 位址可直接作為伺服器位址</span>
+        </div>
+        <p class="note">
+          <strong>應用程式內不需要方括號。</strong> 伺服器與連接埠是分開的欄位，
+          因此裸 IPv6 位址不會有歧義。帶方括號位址的分享連結也會以相同方式解析。
+        </p>
+      </div>
+      <ul class="checks">
+        <li><strong>位址與名稱。</strong> 主機名稱由系統解析器解析；IPv4 或 IPv6 位址直接使用。兩種位址族都可連到伺服器：只有 AAAA 的節點走 IPv6，只有 A 的節點走 IPv4。</li>
+        <li><strong>同時有兩種記錄的名稱會使用 IPv4。</strong> 內建用戶端會要求 IPv4 位址，不會退回 IPv6。若 IPv4 不可用，請輸入 IPv6 位址或只有 AAAA 的名稱。</li>
+        <li><strong>網路必須能到達該位址族。</strong> 僅 IPv6 的伺服器需要手機目前網路支援 IPv6。若無聲失敗，請檢查診斷匯出。</li>
+        <li><strong>DNS 使用實際解析器。</strong> 查詢會轉送至推送的解析器（或你指定的解析器），因此 A 與 AAAA 都能正常解析。只有 IPv6 的網站會在手機目前網路具備 IPv6 時載入。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<section id="install">
+  <div class="container">
+    <div class="section-head">
+      <h2>從 Releases 安裝</h2>
+      <p>由 CI 從此儲存庫建置的已簽署 APK；不需要商店帳號。</p>
+    </div>
+    <div class="release">
+      <div class="meta">
+        <span class="version">HY2DROID <strong id="release-version-2">latest</strong></span>
+        <span class="sub">Android 11+ · 建議 arm64 · 已簽署版本</span>
+      </div>
+      <div class="assets">
+        <a class="btn btn-primary" href="https://github.com/noelbennettz/Hy2droid/releases/latest/download/app-arm64-v8a-release.apk" data-asset="arm64">arm64-v8a</a>
+        <a class="btn" href="https://github.com/noelbennettz/Hy2droid/releases/latest/download/app-universal-release.apk" data-asset="universal">Universal</a>
+        <a class="btn" href="https://github.com/noelbennettz/Hy2droid/releases">所有版本</a>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>下載</h3>
+        <p>多數近期手機請用 arm64-v8a。Universal APK 較大，可在所有支援的 ABI 上執行；32 位元 ARM 與 x86 版本在版本發布頁。</p>
+      </div>
+      <div class="step">
+        <h3>允許安裝</h3>
+        <p>Android 會詢問一次是否允許瀏覽器或檔案管理器安裝未知應用程式。之後可撤銷此權限。</p>
+      </div>
+      <div class="step">
+        <h3>新增設定檔</h3>
+        <p>開啟應用程式，點 +，貼上分享連結或掃描其 QR 碼。應用程式不會上傳設定檔。</p>
+      </div>
+      <div class="step">
+        <h3>連線</h3>
+        <p>接受 VPN 提示（每個應用程式只出現一次）。在 Android 17 上，連線到區域網路位址的節點也會要求「附近裝置」權限；若拒絕，對話框會連結到應用程式設定頁，授予後可重新連線。</p>
+        <p>安裝後應用程式會開啟空白主畫面。連線後狀態卡片與通知顯示相同狀態。失敗時狀態卡片會指出失敗步驟。</p>
+      </div>
+    </div>
+    <p class="note">
+      <strong>安裝前先檢查檔案。</strong>每個版本都會在 APK 旁發布
+      <code>SHA256SUMS.txt</code>。在下載目錄執行
+      <code>sha256sum -c SHA256SUMS.txt --ignore-missing</code>（會略過未下載的拆分檔），
+      再執行 <code>apksigner verify --print-certs app-arm64-v8a-release.apk</code>，
+      並比對 <code>Signer #1 certificate SHA-256 digest</code> 與下方值。
+    </p>
+    <p class="note">
+      <strong>Debug 與 release 使用不同金鑰。</strong> Android 不會用其中一種更新另一種；
+      請先解除安裝 debug 版本。Release 簽署憑證 SHA-256：
+      <span class="mono">af:9c:2f:a9:ac:ff:cd:5a:f4:d0:a2:d7:92:4e:c4:51:85:11:8a:df:37:ee:eb:a3:8e:4d:da:54:7d:d4:bf:9b</span>
+    </p>
+  </div>
+</section>
+
+<section id="specs">
+  <div class="container">
+    <div class="section-head">
+      <h2>技術細節</h2>
+      <p>APK 包含什麼、請求哪些權限，以及如何確認檔案由 CI 建置。</p>
+    </div>
+    <dl class="specs">
+      <div><dt>套件</dt><dd class="mono">us.leaf3stones.hy2droid</dd></div>
+      <div><dt>版本</dt><dd><span id="release-version-3">latest</span> — git 標籤；版本代碼由它推導</dd></div>
+      <div><dt>需求</dt><dd>Android 11 (API 30) 以上</dd></div>
+      <div><dt>目標</dt><dd>API 37；因沒有 API 37 系統映像，instrumentation 測試在 API 30 與 36 模擬器上執行</dd></div>
+      <div><dt>ABI</dt><dd>arm64-v8a, armeabi-v7a, x86_64, x86 (+ universal)</dd></div>
+      <div><dt>核心</dt><dd>官方 Hysteria 2 Go 二進位檔，依版本與各 ABI 的 SHA-256 鎖定</dd></div>
+      <div><dt>通道</dt><dd>Android <code>VpnService</code>、IPv4 + IPv6，TUN 橋接到核心的本機 SOCKS5 監聽器（開啟 split router 時經由它）；loopback 監聽器需要每次工作階段的憑證</dd></div>
+      <div><dt>橋接</dt><dd><code>libtun2socks.so</code>：hev-socks5-tunnel 加上兩個修補（封鎖連接埠規則、JNI 名稱），已提交並鎖定雜湊</dd></div>
+      <div><dt>路由</dt><dd><code>libhy2router.so</code>：Go 分割路由模組（SOCKS5 TCP/UDP、DNS 攔截、網域與 IP 直連清單），已提交並鎖定雜湊；原始碼在 <code>router/</code></dd></div>
+      <div><dt>頁面大小</dt><dd>原生程式庫在 64 位元 ABI 上以 16 KB 對齊載入，因此 Android 15+ 在 16 KB 頁面裝置上可原樣映射</dd></div>
+      <div><dt>資料</dt><dd>設定檔與設定存在應用程式私人儲存空間；沒有帳號、分析、當機回報或更新檢查</dd></div>
+      <div><dt>語言</dt><dd>7 種 — 英文、阿拉伯文、西班牙文、法文、俄文、簡體中文（聯合國六種官方語言）與繁體中文</dd></div>
+      <div><dt>授權</dt><dd>應用程式為 AGPL-3.0；內建核心（MIT）、橋接（MIT）與網域清單資料（MIT）列於應用程式內</dd></div>
+    </dl>
+    <p class="note">
+      <strong>權限。</strong><code>INTERNET</code>（通道與延遲測試）、
+      <code>ACCESS_NETWORK_STATE</code>（網路切換）、<code>CAMERA</code>
+      （QR 掃描器，僅在開啟時使用）、<code>POST_NOTIFICATIONS</code>、
+      <code>FOREGROUND_SERVICE</code> 與 <code>FOREGROUND_SERVICE_SPECIAL_USE</code>
+      （作用中的 VPN 所需通知），以及 Android 17+ 的 <code>ACCESS_LOCAL_NETWORK</code>，
+      於連線到區域網路位址的節點時請求。沒有其他權限。
+    </p>
+    <ul class="checks">
+      <li><strong>校驗碼。</strong><code>SHA256SUMS.txt</code> 隨每個版本發布；<code>sha256sum -c SHA256SUMS.txt --ignore-missing</code> 只檢查你實際下載的拆分檔。</li>
+      <li><strong>簽章。</strong><code>apksigner verify --print-certs</code> 會印出 <code>af:9c:2f:…:bf:9b</code>（完整值見安裝章節）。每個 APK 與 bundle 都由同一把金鑰簽署。</li>
+      <li><strong>來源證明。</strong>Workflow 會證明每個 APK 與 AAB：<code>gh attestation verify &lt;file&gt; --repo noelbennettz/Hy2droid</code>。版本中的 <code>BUILD-INFO.txt</code> 記錄提交、版本與版本代碼、內建核心、每個 <code>libtun2socks.so</code> 與 <code>libhy2router.so</code> 的 SHA-256，以及簽署憑證。</li>
+      <li><strong>元件清單。</strong>每個版本都附有從 APK 本身產生的 SPDX 2.3 SBOM（<code>hy2droid-&lt;version&gt;.spdx.json</code>）。</li>
+      <li><strong>建置可重現性。</strong>核心、橋接、路由與相依套件版本都已鎖定並驗證雜湊，但 Gradle 會把建置時間寫入 ZIP 項目，因此同一提交的兩次建置在簽署前就不同。輸入已鎖定、建置已證明；APK 位元組不可重現。</li>
+      <li><strong>Loopback 隔離。</strong>核心的本機 SOCKS5 與 HTTP 監聽器、分割路由的 SOCKS5 監聽器可在裝置 loopback 上連線。每次連線會產生全新憑證並寫入私人且於中斷時刪除的工作階段設定；其他應用程式無法連線。</li>
+      <li><strong>詳細資料在哪裡。</strong><a href="https://github.com/noelbennettz/Hy2droid/blob/main/DOCS.md">DOCS.md</a> 涵蓋每項設定與內部運作；<a href="https://github.com/noelbennettz/Hy2droid/blob/main/SECURITY.md">SECURITY.md</a> 說明漏洞回報的範圍，以及應用程式不防禦哪些情況。</li>
+    </ul>
+  </div>
+</section>
+
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <h2>常見問題</h2>
+      <p>需求、下載與已知限制。</p>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>免費嗎？</summary>
+        <p>是。Hy2droid 是 AGPL-3.0 的自由軟體。原始碼、建置腳本與版本發布流程都在儲存庫中。唯一的成本是你自行提供的伺服器。</p>
+      </details>
+      <details>
+        <summary>支援僅 IPv4 與僅 IPv6 的伺服器嗎？</summary>
+        <p>支援，只要手機目前網路能到達該位址族。IPv6 位址可直接填入伺服器欄位，只有 AAAA 的名稱也可用；同時發布兩種記錄的名稱，用戶端會使用 IPv4（見<a href="#ipv6">伺服器位址</a>）。</p>
+      </details>
+      <details>
+        <summary>該下載哪個 APK？</summary>
+        <p><strong>arm64-v8a</strong> 適用多數近年手機。<strong>armeabi-v7a</strong> 用於 32 位元裝置，<strong>x86_64</strong> 用於模擬器與 x86 平板，<strong>universal</strong> 可在所有支援的 ABI 上執行但較大。</p>
+      </details>
+      <details>
+        <summary>Android 顯示「App not installed」怎麼辦？</summary>
+        <p>通常是下載不完整，或舊版本由不同金鑰簽署。請從版本發布頁重新下載；必要時先解除安裝舊版本（debug APK 無法由 release APK 更新）。</p>
+      </details>
+      <details>
+        <summary>分割路由做什麼？</summary>
+        <p>Settings → Network → Split routing 會在通道引擎與 Hysteria 核心之間放入一個路由模組。它攔截 53 埠的 DNS，比對所選直連清單（中國大陸、伊朗或俄羅斯的網域後綴與 IPv4/IPv6 範圍），將符合的流量經底層網路直接送出，其餘則經 Hysteria。直連清單中的名稱由底層網路的 DNS 解析；其他名稱經核心解析，若代理查詢失敗則退回本機解析器。系統 Private DNS 啟用時，應用程式會在連線時要求確認；此時只套用 IP 規則與最終路由。清單資料來自 v2fly domain-list-community（MIT）與 RIR 統計檔。</p>
+      </details>
+      <details>
+        <summary>需要 root 或 Google Play 服務嗎？</summary>
+        <p>都不需要。它使用 Android 內建的 VPN 服務（<code>VpnService</code>），因此在沒有 Google Play 服務的 ROM 上也能運作。QR 掃描器在本機使用 CameraX 與 ZXing；不涉及網路服務。</p>
+      </details>
+      <details>
+        <summary>上架 Google Play 了嗎？</summary>
+        <p>沒有。每個版本都是 GitHub Releases 上的已簽署 APK；安裝時需要為下載用的瀏覽器或檔案管理器一次性允許「安裝未知應用程式」。</p>
+      </details>
+      <details>
+        <summary>支援 Hysteria 1 或其他協定嗎？</summary>
+        <p>僅 Hysteria 2。設定檔只包含分享連結所帶的值；它不是通用的代理設定。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="fine">
+      <strong>Hy2droid</strong> 是獨立的 <a href="https://v2.hysteria.network/">Hysteria 2</a>
+      協定用戶端，與 Hysteria 專案或 apernet 無關。建構於官方 Go 核心與
+      <a href="https://github.com/heiher/hev-socks5-tunnel">hev-socks5-tunnel</a>。
+      桌面版夥伴：<a href="../hy2desk/">Hy2desk</a>。
+    </p>
+    <nav aria-label="頁尾導覽">
+      <a href="https://github.com/noelbennettz/Hy2droid">原始碼</a>
+      <a href="https://github.com/noelbennettz/Hy2droid/blob/main/LICENSE">授權</a>
+      <a href="https://github.com/noelbennettz/Hy2droid/issues">問題</a>
+      <a href="https://github.com/noelbennettz/Hy2droid/releases">版本發布</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Hy2droid",
+  "description": "以 Kotlin 開發的開源 Hysteria 2 Android 用戶端（AGPL-3.0）。匯入連結或 QR 碼即可建立完整 IPv4/IPv6 通道；不需 root，也不依賴 Google Play 服務。",
+  "operatingSystem": "Android 11+",
+  "applicationCategory": "UtilitiesApplication",
+  "url": "https://noelbennettz.github.io/zh-hant/Hy2droid/",
+  "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+  "codeRepository": "https://github.com/noelbennettz/Hy2droid"
+}
+</script>
+</body>
+</html>

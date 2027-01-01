@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hy2droid — a Hysteria 2 client for Android</title>
+<meta name="description" content="Open-source Hysteria 2 client for Android, written in Kotlin and licensed AGPL-3.0. Import a link or QR code for a full IPv4/IPv6 tunnel; no root, no Google Play Services.">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://noelbennettz.github.io/Hy2droid/">
+<link rel="alternate" hreflang="en" href="https://noelbennettz.github.io/Hy2droid/">
+<link rel="alternate" hreflang="ru" href="https://noelbennettz.github.io/ru/Hy2droid/">
+<link rel="alternate" hreflang="zh-Hant" href="https://noelbennettz.github.io/zh-hant/Hy2droid/">
+<link rel="alternate" hreflang="x-default" href="https://noelbennettz.github.io/Hy2droid/">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<script src="../theme.js"></script>
+<script src="../lang.js" defer></script>
+<link rel="stylesheet" href="../m3.css">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="noelbennettz">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Hy2droid — a Hysteria 2 client for Android">
+<meta property="og:description" content="Open-source Hysteria 2 client for Android, written in Kotlin and licensed AGPL-3.0. Import a link or QR code for a full IPv4/IPv6 tunnel; no root, no Google Play Services.">
+<meta property="og:url" content="https://noelbennettz.github.io/Hy2droid/">
+<meta property="og:image" content="https://noelbennettz.github.io/Hy2droid/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hy2droid — a Hysteria 2 client for Android">
+<meta name="twitter:description" content="Open-source Hysteria 2 client for Android, written in Kotlin and licensed AGPL-3.0. Import a link or QR code for a full IPv4/IPv6 tunnel; no root, no Google Play Services.">
+<meta name="twitter:image" content="https://noelbennettz.github.io/Hy2droid/assets/og.png">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 30 9 18l16-9 7 12"/>
+        <path d="M32 21l7-12 16 9-7 12"/>
+        <path d="M16 30 32 21l16 9-16 9Z"/>
+        <path d="M16 30v15l16 9 16-9V30"/>
+      </svg>
+      <span class="brand-name">noelbennettz</span>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <span class="brand-page">Hy2droid</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-sm" href="#features">Features</a>
+      <a class="hide-sm" href="#ipv6">Addresses</a>
+      <a class="hide-sm" href="#install">Install</a>
+      <a class="nav-github" href="https://github.com/noelbennettz/Hy2droid" target="_blank" rel="noopener">GitHub ↗</a>
+      <details class="lang-menu">
+        <summary aria-label="Language: English">
+          <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>
+          <span class="lang-code" lang="en">EN</span>
+          <svg class="lang-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <nav class="lang-list" aria-label="Language">
+          <a href="/Hy2droid/" hreflang="en" lang="en" aria-current="page">English</a>
+          <a href="/ru/Hy2droid/" hreflang="ru" lang="ru">Русский</a>
+          <a href="/zh-hant/Hy2droid/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+        </nav>
+      </details>
+      <button class="theme-toggle" type="button" aria-pressed="false">Dark</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="container">
+    <div>
+      <p class="eyebrow"><span class="dot"></span>Hysteria 2 · Android 11+ · no root</p>
+      <h1>Hysteria 2 client<br><span class="accent">for Android.</span></h1>
+      <p class="lede">
+        Hy2droid is an Android client for Hysteria 2, a proxy protocol used on
+        networks that block or throttle traffic. The app is the client side only:
+        the server address comes as a <code>hysteria2://</code> share link or QR
+        code from the server operator. When connected, app traffic is routed
+        through that server. It requires Android 11 or newer and does not need
+        root, a Google account or a configuration file.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/noelbennettz/Hy2droid/releases/latest/download/app-arm64-v8a-release.apk" data-asset="arm64">
+          Download APK
+        </a>
+        <a class="btn" href="https://github.com/noelbennettz/Hy2droid" target="_blank" rel="noopener">Source on GitHub ↗</a>
+      </div>
+      <div class="pills">
+        <span class="pill">Android 11+</span>
+        <span class="pill">IPv4 + IPv6</span>
+        <span class="pill">No root</span>
+        <span class="pill">AGPL-3.0</span>
+        <span class="pill"><span id="release-version">latest</span> · <span id="release-date">releases</span></span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <figure class="route">
+        <figcaption>
+          <span>Traffic path</span>
+          <span>from an app to the server</span>
+        </figcaption>
+        <ol>
+          <li>
+            <strong>Your apps</strong>
+            <span>Every app not excluded from the VPN sends its traffic to Android's VPN service.</span>
+          </li>
+          <li>
+            <strong>Hy2droid</strong>
+            <span>Sends it to the server over Hysteria 2, using IPv4 or IPv6.</span>
+          </li>
+          <li>
+            <strong>Your server</strong>
+            <span>The address is a share link such as <code>hysteria2://…@203.0.113.7:443</code> or a QR code; no configuration file is needed.</span>
+          </li>
+        </ol>
+        <p class="route-foot">Destinations see the server's address, not the phone's.</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="container">
+    <div class="section-head">
+      <h2>What it does</h2>
+      <p>Add a server and connect. The home screen shows the connection state
+        and the selected profile, and when Live traffic is enabled, transfer
+        counts. When a connection fails, the status card names the failed step.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <h3>Add a server</h3>
+        <p>Paste a <code>hysteria2://</code> link, scan a QR code with the camera (no network is used for scanning), or open a link in the browser to pass it to the app. Each saved server is a profile. Switching profiles while connected rebuilds the tunnel.</p>
+      </article>
+      <article class="card">
+        <h3>IPv4 and IPv6</h3>
+        <p>The connection carries both kinds of address. The server field takes a hostname or an address, and the port has its own field.</p>
+      </article>
+      <article class="card">
+        <h3>Choose apps</h3>
+        <p>Select apps that bypass the VPN. On Android 13 and newer, local-network traffic can stay outside the VPN for printers, NAS devices and casting.</p>
+      </article>
+      <article class="card">
+        <h3>Split routing</h3>
+        <p>Send listed domains and IP ranges direct and everything else through Hysteria, using one router module inside the tunnel. Off by default; direct lists cover China mainland, Iran and Russia.</p>
+      </article>
+      <article class="card">
+        <h3>Error details</h3>
+        <p>When a connection fails, the status card names the failed step: name resolution, TLS, password, or no response. Diagnostics provides a connectivity test and a redacted log export.</p>
+      </article>
+      <article class="card">
+        <h3>No account, no tracking</h3>
+        <p>Servers you add stay in the app's private storage. There is no account, no analytics, no crash reporting and no update check.</p>
+      </article>
+      <article class="card">
+        <h3>Known limits</h3>
+        <p>Hysteria 2 only. One server is one share link; there are no subscription URLs and no in-app updater, so new versions come from Releases. The app blocks QUIC (UDP port 443, used by HTTP/3) by default; Settings → Blocked traffic changes that. Server addresses and IPv6 are covered below.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="container">
+    <div class="section-head">
+      <h2>Screens</h2>
+      <p>The main screens are the home screen with the connection state and saved
+        servers, and Settings behind the gear button.</p>
+    </div>
+    <div class="shots">
+      <figure>
+        <img src="assets/screenshots/s1.png" width="1080" height="2400" loading="lazy" alt="Home screen: a Connected status card naming the profile Home, above a Profiles list where Home is marked In use with a 973 ms latency reading, and the power and add-profile buttons at the bottom right.">
+        <figcaption>Home: whether the tunnel is up, which server it uses, and how long that server takes to answer.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/screenshots/s2.png" width="1080" height="2400" loading="lazy" alt="Settings screen in grouped rounded cards under uppercase labels: Appearance with Dynamic color, Show server address and Live traffic; Network with Split tunneling, Blocked traffic, Bypass local network, Split routing and Tunnel MTU, with Advanced collapsed.">
+        <figcaption>Settings: grouped cards for appearance and the network options that take effect on the next connect.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="ipv6">
+  <div class="container">
+    <div class="section-head">
+      <h2>Server addresses</h2>
+      <p>A server field that takes a hostname, an IPv4 address or an IPv6 address,
+        next to a separate port field (default 443).</p>
+    </div>
+    <div class="callout">
+      <div>
+        <div class="bracket">
+          <code>2001:db8::1</code>
+          <span>an IPv6 literal is a valid server address</span>
+        </div>
+        <p class="note">
+          <strong>Brackets are not needed in the app.</strong> The server and port are
+          separate fields, so a bare IPv6 address is unambiguous. A share link with a
+          bracketed address is parsed the same way.
+        </p>
+      </div>
+      <ul class="checks">
+        <li><strong>Literals and names.</strong> A hostname is resolved with the system resolver; an IPv4 or IPv6 literal is used as given. Both families reach the server: an AAAA-only node is reached over IPv6, an A-only one over IPv4.</li>
+        <li><strong>A name with both records uses IPv4.</strong> The bundled client requests the IPv4 address without falling back to IPv6. If IPv4 is unavailable, enter the IPv6 address or an AAAA-only name.</li>
+        <li><strong>The network must reach that family.</strong> An IPv6-only server requires IPv6 on the phone's current network. For silent failures, check the diagnostic export.</li>
+        <li><strong>DNS uses real resolvers.</strong> Queries are forwarded to the pushed resolvers (or your own), so A and AAAA both resolve normally. An IPv6-only website loads when the phone's current network has IPv6.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<section id="install">
+  <div class="container">
+    <div class="section-head">
+      <h2>Install from Releases</h2>
+      <p>Signed APKs built by CI from this repository; no store account is involved.</p>
+    </div>
+    <div class="release">
+      <div class="meta">
+        <span class="version">HY2DROID <strong id="release-version-2">latest</strong></span>
+        <span class="sub">Android 11+ · arm64 recommended · signed release</span>
+      </div>
+      <div class="assets">
+        <a class="btn btn-primary" href="https://github.com/noelbennettz/Hy2droid/releases/latest/download/app-arm64-v8a-release.apk" data-asset="arm64">arm64-v8a</a>
+        <a class="btn" href="https://github.com/noelbennettz/Hy2droid/releases/latest/download/app-universal-release.apk" data-asset="universal">Universal</a>
+        <a class="btn" href="https://github.com/noelbennettz/Hy2droid/releases">All releases</a>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>Download</h3>
+        <p>Use arm64-v8a on most current phones. The universal APK is larger and runs on every supported ABI; the 32-bit ARM and x86 splits are on the release page.</p>
+      </div>
+      <div class="step">
+        <h3>Allow the install</h3>
+        <p>Android asks once whether the browser or file manager may install unknown apps. That permission can be revoked afterwards.</p>
+      </div>
+      <div class="step">
+        <h3>Add a profile</h3>
+        <p>Open the app, tap +, then paste a share link or scan its QR code. The app does not upload the profile.</p>
+      </div>
+      <div class="step">
+        <h3>Connect</h3>
+        <p>Accept the VPN prompt, which appears once per app. On Android 17, connecting to a node with a local-network address also requests the Nearby devices permission; if refused, the dialog links to the app's settings page for granting it before reconnecting.</p>
+        <p>After installing, the app opens on an empty home screen. After connecting, the status card and notification show the same state. On failure, the status card names the failed step.</p>
+      </div>
+    </div>
+    <p class="note">
+      <strong>Check the file before installing.</strong> Every release publishes
+      <code>SHA256SUMS.txt</code> next to the APKs. In the download directory run
+      <code>sha256sum -c SHA256SUMS.txt --ignore-missing</code> (it skips the splits
+      you did not download), then
+      <code>apksigner verify --print-certs app-arm64-v8a-release.apk</code> and
+      compare the <code>Signer #1 certificate SHA-256 digest</code> with the value
+      below.
+    </p>
+    <p class="note">
+      <strong>Debug and release use different keys.</strong> Android refuses to update one with the other;
+      uninstall the debug copy first. Release signing certificate SHA-256:
+      <span class="mono">af:9c:2f:a9:ac:ff:cd:5a:f4:d0:a2:d7:92:4e:c4:51:85:11:8a:df:37:ee:eb:a3:8e:4d:da:54:7d:d4:bf:9b</span>
+    </p>
+  </div>
+</section>
+
+<section id="specs">
+  <div class="container">
+    <div class="section-head">
+      <h2>Technical details</h2>
+      <p>What the APK contains, which permissions it requests, and how to verify
+        that CI built the file.</p>
+    </div>
+    <dl class="specs">
+      <div><dt>Package</dt><dd class="mono">us.leaf3stones.hy2droid</dd></div>
+      <div><dt>Version</dt><dd><span id="release-version-3">latest</span> — the git tag; the version code is derived from it</dd></div>
+      <div><dt>Requires</dt><dd>Android 11 (API 30) or newer</dd></div>
+      <div><dt>Targets</dt><dd>API 37; the instrumentation tests run on API 30 and 36 emulators, because no API 37 system image exists</dd></div>
+      <div><dt>ABIs</dt><dd>arm64-v8a, armeabi-v7a, x86_64, x86 (+ universal)</dd></div>
+      <div><dt>Core</dt><dd>Official Hysteria 2 Go binary, pinned by version and per-ABI SHA-256</dd></div>
+      <div><dt>Tunnel</dt><dd>Android's <code>VpnService</code>, IPv4 + IPv6, TUN bridged to the core's local SOCKS5 listener (via the split router when that option is on); the loopback listeners require per-session credentials</dd></div>
+      <div><dt>Bridge</dt><dd><code>libtun2socks.so</code>: hev-socks5-tunnel with two patches (blocked-port rules, JNI names), committed and hash-pinned</dd></div>
+      <div><dt>Router</dt><dd><code>libhy2router.so</code>: Go split-routing module (SOCKS5 TCP/UDP, DNS interception, domain + IP direct lists), committed and hash-pinned; source in <code>router/</code></dd></div>
+      <div><dt>Page size</dt><dd>Native libraries LOAD-aligned to 16 KB on the 64-bit ABIs, so Android 15+ on a 16 KB-page device maps them unchanged</dd></div>
+      <div><dt>Data</dt><dd>Profiles and settings in the app's private storage; no account, no analytics, no crash reporting, no update check</dd></div>
+      <div><dt>Languages</dt><dd>7 — English, Arabic, Spanish, French, Russian, Simplified Chinese (the six official UN languages) and Traditional Chinese</dd></div>
+      <div><dt>License</dt><dd>AGPL-3.0 for the app; the bundled core (MIT), bridge (MIT) and domain-list data (MIT) are listed in the app</dd></div>
+    </dl>
+    <p class="note">
+      <strong>Permissions.</strong> <code>INTERNET</code> (the tunnel and the latency
+      test), <code>ACCESS_NETWORK_STATE</code> (network handover), <code>CAMERA</code>
+      (QR scanner, only while it is open), <code>POST_NOTIFICATIONS</code>,
+      <code>FOREGROUND_SERVICE</code> and <code>FOREGROUND_SERVICE_SPECIAL_USE</code>
+      (the notification an active VPN requires), and <code>ACCESS_LOCAL_NETWORK</code>
+      on Android 17+, requested when connecting to a node with a local-network
+      address. Nothing else.
+    </p>
+    <ul class="checks">
+      <li><strong>Checksums.</strong> <code>SHA256SUMS.txt</code> goes out with every release; <code>sha256sum -c SHA256SUMS.txt --ignore-missing</code> covers the splits you actually downloaded.</li>
+      <li><strong>Signature.</strong> <code>apksigner verify --print-certs</code> prints <code>af:9c:2f:…:bf:9b</code> (the full value is under Install). One key signs every APK and the bundle.</li>
+      <li><strong>Provenance.</strong> The workflow attests every APK and the AAB: <code>gh attestation verify &lt;file&gt; --repo noelbennettz/Hy2droid</code>. <code>BUILD-INFO.txt</code> in the release records the commit, the version and version code, the bundled core, the SHA-256 of each <code>libtun2socks.so</code> and <code>libhy2router.so</code>, and the signing certificate.</li>
+      <li><strong>Bill of materials.</strong> Each release carries an SPDX 2.3 SBOM (<code>hy2droid-&lt;version&gt;.spdx.json</code>) built from the APK itself.</li>
+      <li><strong>Build reproducibility.</strong> The core, bridge, router and dependency versions are pinned and hash-checked, but Gradle stamps ZIP entries with the build time, so two builds of one commit differ before signing. Inputs are pinned and builds are attested; APK bytes are not reproducible.</li>
+      <li><strong>Loopback isolation.</strong> The core's local SOCKS5 and HTTP listeners and the split router's SOCKS5 listener are reachable on the device's loopback. Each connection generates fresh credentials and writes them into private, deleted-on-disconnect session configs; other apps cannot connect.</li>
+      <li><strong>Where the detail is.</strong> <a href="https://github.com/noelbennettz/Hy2droid/blob/main/DOCS.md">DOCS.md</a> covers every setting and the internals; <a href="https://github.com/noelbennettz/Hy2droid/blob/main/SECURITY.md">SECURITY.md</a> says what is in scope for a report and what the app does not defend against.</li>
+    </ul>
+  </div>
+</section>
+
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <h2>Questions</h2>
+      <p>Requirements, downloads and known limitations.</p>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Is it free?</summary>
+        <p>Yes. Hy2droid is free software under AGPL-3.0. The source, build scripts and release workflow are in the repository. The only cost is the server you supply.</p>
+      </details>
+      <details>
+        <summary>Does it work with IPv4-only and IPv6-only servers?</summary>
+        <p>Yes, as long as the phone's current network can reach that family. An IPv6 address goes in the server field as it is, and an AAAA-only name works; for a name that publishes both records the client uses IPv4 (see <a href="#ipv6">Server addresses</a>).</p>
+      </details>
+      <details>
+        <summary>Which APK should I take?</summary>
+        <p><strong>arm64-v8a</strong> is for most phones from recent years. <strong>armeabi-v7a</strong> is for 32-bit devices, <strong>x86_64</strong> for emulators and x86 tablets, and the <strong>universal</strong> build works on every supported ABI but is larger.</p>
+      </details>
+      <details>
+        <summary>Android says “App not installed”. Why?</summary>
+        <p>Usually a truncated download or an older copy signed with another key. Download again from the release page; if needed, uninstall the previous build (a debug APK cannot be updated by a release APK).</p>
+      </details>
+      <details>
+        <summary>What does split routing do?</summary>
+        <p>Settings → Network → Split routing puts one router module between the tunnel engine and the Hysteria core. It intercepts DNS on port 53, matches the selected direct list (domain suffixes plus IPv4/IPv6 allocations for China mainland, Iran or Russia) and sends matches direct over the underlying network while everything else goes through Hysteria. Direct-list names are resolved by the underlying network's DNS; other names are resolved through the core, with a fallback to the local resolver if the proxied lookup fails. With system Private DNS active the app asks for confirmation on connect; only IP rules and the final route apply then. The list data comes from v2fly domain-list-community (MIT) and the RIR statistics files.</p>
+      </details>
+      <details>
+        <summary>Does it need root or Google Play Services?</summary>
+        <p>Neither. It uses Android's built-in VPN service (<code>VpnService</code>), so it works on ROMs without Google Play Services. The QR scanner uses CameraX and ZXing locally; no network service is involved.</p>
+      </details>
+      <details>
+        <summary>Is it on Google Play?</summary>
+        <p>No. Every release is a signed APK on GitHub Releases; installing one needs the one-time “install unknown apps” permission for the browser or file manager you download it with.</p>
+      </details>
+      <details>
+        <summary>Hysteria 1 or other protocols?</summary>
+        <p>Hysteria 2 only. A profile contains the values carried by a share link; it is not a general proxy configuration.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="fine">
+      <strong>Hy2droid</strong> is an independent client for the
+      <a href="https://v2.hysteria.network/">Hysteria 2</a> protocol.
+      Not affiliated with the Hysteria project or apernet. Built on the official
+      Go core and <a href="https://github.com/heiher/hev-socks5-tunnel">hev-socks5-tunnel</a>.
+      Desktop sibling: <a href="https://noelbennettz.github.io/hy2desk/">Hy2desk</a>.
+    </p>
+    <nav aria-label="Footer">
+      <a href="https://github.com/noelbennettz/Hy2droid">Source</a>
+      <a href="https://github.com/noelbennettz/Hy2droid/blob/main/LICENSE">License</a>
+      <a href="https://github.com/noelbennettz/Hy2droid/issues">Issues</a>
+      <a href="https://github.com/noelbennettz/Hy2droid/releases">Releases</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Hy2droid",
+  "description": "Open-source Hysteria 2 client for Android, written in Kotlin and licensed AGPL-3.0. Import a link or QR code for a full IPv4/IPv6 tunnel; no root, no Google Play Services.",
+  "operatingSystem": "Android 11+",
+  "applicationCategory": "UtilitiesApplication",
+  "url": "https://noelbennettz.github.io/Hy2droid/",
+  "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+  "codeRepository": "https://github.com/noelbennettz/Hy2droid"
+}
+</script>
+</body>
+</html>
+

@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow Notes — self-hosted заметки Markdown в Docker</title>
+<meta name="description" content="Заметки Markdown для самостоятельного хостинга в одном Docker-контейнере: редактор в браузере, поиск, отдельные аккаунты, корзина и экспорт. Каждая заметка — обычный файл на диске.">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://noelbennettz.github.io/ru/flownotes/">
+<link rel="alternate" hreflang="en" href="https://noelbennettz.github.io/flownotes/">
+<link rel="alternate" hreflang="ru" href="https://noelbennettz.github.io/ru/flownotes/">
+<link rel="alternate" hreflang="zh-Hant" href="https://noelbennettz.github.io/zh-hant/flownotes/">
+<link rel="alternate" hreflang="x-default" href="https://noelbennettz.github.io/flownotes/">
+<link rel="icon" href="../../flownotes/assets/icon.svg" type="image/svg+xml">
+<script src="../../theme.js"></script>
+<script src="../../lang.js" defer></script>
+<link rel="stylesheet" href="../../m3.css">
+<link rel="stylesheet" href="../../flownotes/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="noelbennettz">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Flow Notes — self-hosted заметки Markdown в Docker">
+<meta property="og:description" content="Заметки Markdown для самостоятельного хостинга в одном Docker-контейнере: редактор в браузере, поиск, отдельные аккаунты, корзина и экспорт. Каждая заметка — обычный файл на диске.">
+<meta property="og:url" content="https://noelbennettz.github.io/ru/flownotes/">
+<meta property="og:image" content="https://noelbennettz.github.io/flownotes/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Flow Notes — self-hosted заметки Markdown в Docker">
+<meta name="twitter:description" content="Заметки Markdown для самостоятельного хостинга в одном Docker-контейнере: редактор в браузере, поиск, отдельные аккаунты, корзина и экспорт. Каждая заметка — обычный файл на диске.">
+<meta name="twitter:image" content="https://noelbennettz.github.io/flownotes/assets/og.png">
+<script src="../../flownotes/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+
+<svg class="visually-hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.4"/><path d="m16 16 4.2 4.2"/></symbol>
+  <symbol id="i-command" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.2 2.7-5.5 6-5.5s6 2.3 6 5.5"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17 14.8c2.4.5 4 2.4 4 5.2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.4 2.4 3.7 5.4 3.7 8.6S14.4 18.2 12 20.6c-2.4-2.4-3.7-5.4-3.7-8.6S9.6 5.8 12 3.4Z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 30 9 18l16-9 7 12"/>
+        <path d="M32 21l7-12 16 9-7 12"/>
+        <path d="M16 30 32 21l16 9-16 9Z"/>
+        <path d="M16 30v15l16 9 16-9V30"/>
+      </svg>
+      <span class="brand-name">noelbennettz</span>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <span class="brand-page">Flow Notes</span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a class="hide-sm" href="#features">Возможности</a>
+      <a class="hide-sm" href="#screens">Скриншоты</a>
+      <a class="hide-sm" href="#deploy">Развёртывание</a>
+      <a class="hide-sm" href="#operators">Операторам</a>
+      <a class="nav-github" href="https://github.com/noelbennettz/flownotes" target="_blank" rel="noopener">GitHub ↗</a>
+      <details class="lang-menu">
+        <summary aria-label="Язык: Русский">
+          <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>
+          <span class="lang-code" lang="ru">RU</span>
+          <svg class="lang-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <nav class="lang-list" aria-label="Язык">
+          <a href="/flownotes/" hreflang="en" lang="en">English</a>
+          <a href="/ru/flownotes/" hreflang="ru" lang="ru" aria-current="page">Русский</a>
+          <a href="/zh-hant/flownotes/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+        </nav>
+      </details>
+      <button class="theme-toggle" type="button" aria-pressed="false">Тёмная</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="container">
+    <div>
+      <p class="eyebrow"><span class="dot"></span>Self-hosted · Docker · MIT</p>
+      <h1>Простые заметки Markdown<br><span class="accent">на вашем сервере.</span></h1>
+      <p class="lede">
+        Flow Notes — self-hosted сервер заметок Markdown, работающий в одном
+        Docker-контейнере на вашей машине или сервере. Каждая заметка — файл
+        Markdown в каталоге, который можно открыть, скопировать или сохранить
+        в резервную копию как любой другой файл, а заметки редактируются в
+        браузере из любого места вашей сети. Из интернета ничего не загружается:
+        ни CDN, ни веб-шрифтов, ни удалённых иконок.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#deploy">Развернуть</a>
+        <a class="btn" href="https://github.com/noelbennettz/flownotes" target="_blank" rel="noopener">Исходный код на GitHub ↗</a>
+      </div>
+      <div class="pills">
+        <span class="pill">MIT</span>
+        <span class="pill">Семь языков</span>
+        <span class="pill">Встроенный поиск</span>
+        <span class="pill">Несколько пользователей</span>
+        <span class="pill">Без внешних запросов</span>
+      </div>
+    </div>
+    <div class="sheet">
+      <div class="sheet__bar" aria-hidden="true">
+        <span></span><span></span><span></span>
+        <div class="sheet__path">data/notes/admin/Work/2026/Project plan.md</div>
+      </div>
+      <img class="only-light" src="../../flownotes/assets/main-light.png" width="1440" height="900" alt="Flow Notes с открытыми боковой панелью и оглавлением: папки в дереве, заголовки, список задач и блок кода SQL в редакторе">
+      <img class="only-dark" src="../../flownotes/assets/main-dark.png" width="1440" height="900" alt="Та же заметка и открытое оглавление в тёмной теме">
+    </div>
+  </div>
+</section>
+
+
+<section id="features">
+  <div class="container">
+    <div class="section-head">
+      <h2>Что умеет</h2>
+      <p>Основные функции, работающие с вашего хоста.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-file"/></svg></div>
+        <h3>Обычные файлы Markdown</h3>
+        <p>Один файл Markdown на заметку, одна папка на папку боковой панели. Файлы можно открыть в любом редакторе, синхронизировать любым инструментом или скопировать куда угодно. Файл, изменённый вне приложения, появляется в браузере за несколько секунд.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-search"/></svg></div>
+        <h3>Поиск</h3>
+        <p>Поиск по заголовкам и тексту с подсветкой совпавших слов в результате. Китайский, японский и корейский текст ищется по подстроке, поэтому достаточно короткого фрагмента.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-command"/></svg></div>
+        <h3>Редактор Markdown</h3>
+        <p>Заголовки, списки, таблицы, цитаты и блоки кода, и при этом всё время под ним — Markdown. Оглавление заголовков открывается кнопкой слева от имени заметки; ссылки на другую заметку открываются на месте и отображаются синим, когда заметка существует, и красным, когда её нет. Введите <code>/</code> для меню команд или вставьте скриншот, чтобы загрузить и вставить его. Правки сохраняются автоматически.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-users"/></svg></div>
+        <h3>Отдельные аккаунты</h3>
+        <p>У каждого аккаунта свои заметки и изображения, чужие он не видит. Администратор создаёт аккаунты и может сбросить пароль, ограничить хранилище или завершить сессию, не читая ничьих заметок.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-save"/></svg></div>
+        <h3>Корзина и экспорт</h3>
+        <p>Удалённая заметка попадает в корзину на заданное число дней, а уведомление предлагает отменить действие. Заметки аккаунта в любой момент экспортируются ZIP-архивом файлов Markdown.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-globe"/></svg></div>
+        <h3>Работа офлайн</h3>
+        <p>Страница, редактор, иконки и шрифты отдаются с вашего сервера. Семь языков интерфейса, включая арабский с полноценным макетом справа налево, а также светлая, тёмная и системная темы и шесть акцентных цветов.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="container">
+    <div class="section-head">
+      <h2>Скриншоты</h2>
+      <p>Сняты с работающего экземпляра с демо-аккаунтом.</p>
+    </div>
+    <div class="shots">
+      <figure class="shot">
+        <img src="../../flownotes/assets/main-dark.png" width="1440" height="900" alt="Тёмная тема: боковая панель с папками Personal и Work, открытое оглавление и заметка со списком задач и фрагментом SQL" loading="lazy">
+        <figcaption>Тёмная тема, оглавление открыто, та же заметка</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="../../flownotes/assets/settings-light.png" width="1440" height="900" alt="Страница настроек: аккаунт и пароль, внешний вид с темой, языком и акцентным цветом" loading="lazy">
+        <figcaption>Настройки: аккаунт, внешний вид, акцентный цвет</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="../../flownotes/assets/mobile-light.png" width="390" height="844" alt="Макет шириной с телефон: кнопка-гамбургер, переключатель оглавления, хлебные крошки и холст редактора" loading="lazy">
+        <figcaption>Ширина 390 px, панель закрыта</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+<section id="deploy">
+  <div class="container">
+    <div class="section-head">
+      <h2>Развёртывание</h2>
+      <p>Docker с Compose, один порт и один каталог. Без внешней базы данных, почтового сервера и сертификата.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step__num">01</div>
+        <div>
+          <h3>Запустите контейнер</h3>
+          <p>Соберите из исходников или загрузите опубликованный образ на шаге 2. Docker создаёт <code>./data</code>, если его нет, а entrypoint отдаёт его вашему uid, поэтому файлы Markdown принадлежат этому пользователю.</p>
+          <div class="copy-wrap">
+            <button class="copy" type="button" data-copy>Копировать</button>
+            <pre><code>git clone https://github.com/noelbennettz/flownotes.git
+cd flownotes
+mkdir -p data
+docker compose up -d --build
+docker compose ps</code></pre>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step__num">02</div>
+        <div>
+          <h3>Или загрузите опубликованный образ</h3>
+          <p>Пакет публичный, поэтому <code>docker pull</code> не требует входа, а Compose-файл репозитория сохраняет тот же том и порт.</p>
+          <div class="copy-wrap">
+            <button class="copy" type="button" data-copy>Копировать</button>
+            <pre><code>docker compose -f docker-compose.ghcr.yml up -d
+docker compose -f docker-compose.ghcr.yml logs -f flownotes</code></pre>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step__num">03</div>
+        <div>
+          <h3>Создайте администратора</h3>
+          <p>Откройте <code>http://your-server:8000/</code>. Пока аккаунтов нет, сервис отправляет на <code>/setup</code>; созданный там аккаунт — первый администратор, остальные добавляются в настройках. <code>docker compose ps</code> должен показывать <code>healthy</code> в течение секунд, а <code>/healthz</code> отвечает <code>{"ok": true}</code> без входа.</p>
+        </div>
+      </div>
+    </div>
+    <p class="note">
+      <strong>Rootless Docker:</strong> пользователь контейнера по умолчанию 1000, он отображается в
+      sub-uid и не может писать в <code>./data</code>, принадлежащий вам. Укажите <code>FLOWNOTES_UID=0</code>
+      и <code>FLOWNOTES_GID=0</code> в <code>.env</code>, чтобы контейнер писал файлы как ваш
+      пользователь; в обычной rootful-установке оставьте значения по умолчанию.
+    </p>
+  </div>
+</section>
+
+<section id="operators">
+  <div class="container">
+    <div class="section-head">
+      <h2>Операторам</h2>
+      <p>Среда выполнения, раскладка данных и настройка для обратного прокси.</p>
+    </div>
+    <dl class="specs specs--list">
+      <div><dt>Процесс</dt><dd>Один процесс Python на порту 8000, обслуживающий API и статический клиент. Ограничитель входов, кеш дерева и фоновая синхронизация индекса живут в памяти, поэтому второй процесс не запустится без <code>FLOWNOTES_ALLOW_MULTI=1</code>.</dd></div>
+      <div><dt>Данные</dt><dd><code>data/notes/&lt;account&gt;/</code> в Markdown, <code>data/uploads/&lt;account&gt;/</code> для изображений, <code>index.db</code> для аккаунтов и поискового индекса, <code>settings.json</code> для настроек сервера, <code>.session-secret</code> для ключа cookie и корзина. Всё находится под одним bind mount.</dd></div>
+      <div><dt>Резервные копии</dt><dd>Остановите контейнер и скопируйте <code>data/</code>. Запись заметок атомарна, поэтому <code>data/notes/</code> можно копировать и на ходу; копия, снятая во время загрузки, может содержать одно неполное изображение.</dd></div>
+      <div><dt>Аккаунты</dt><dd>Тот, кто создаёт первого администратора, также забирает заметки и изображения, оставшиеся от одно-пользовательской раскладки. Задайте <code>FLOWNOTES_SETUP_TOKEN</code> заранее, если порт доступен другим.</dd></div>
+      <div><dt>Доступ</dt><dd>Обычный HTTP: cookie сессии <code>HttpOnly</code> и <code>SameSite=Lax</code>, но не <code>Secure</code>, поэтому адрес в LAN работает. Завершайте TLS впереди и задайте <code>FLOWNOTES_TRUSTED_PROXIES</code> адресом прокси; иначе все запросы выглядят приходящими от прокси, и лимит входов считает их вместе.</dd></div>
+      <div><dt>Хранилище</dt><dd><code>FLOWNOTES_UPLOAD_QUOTA_MB</code> ограничивает изображения каждого аккаунта; загрузки сверх лимита отклоняются и не оставляют файла. <code>python -m app.cli gc-uploads --apply</code> удаляет изображения, на которые больше не ссылается ни одна заметка.</dd></div>
+      <div><dt>Индекс</dt><dd>Поисковый индекс выводится из файлов и пересобирается через <code>POST /api/resync</code> или удалением <code>index.db</code>. В этой базе также хранятся аккаунты, поэтому перед удалением экспортируйте заметки.</dd></div>
+      <div><dt>Обновления</dt><dd>Загрузите или пересоберите образ и перезапустите; заметки и изображения не затрагиваются. При изменении схемы сначала пишется <code>data/accounts-backup.json</code>, поэтому копию <code>data/</code> всё равно храните.</dd></div>
+      <div><dt>Удаление</dt><dd><code>./data</code> — bind mount, поэтому <code>docker compose down -v</code> его не трогает. Удаление развёртывания означает удалить контейнер, образ, этот каталог и добавленную конфигурацию прокси. DOCS.md репозитория перечисляет, что удаляет каждая команда.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="container">
+    <div class="section-head">
+      <h2>Ограничения</h2>
+      <p>Чего сервис не делает и ограничения каждой функции.</p>
+    </div>
+    <ul class="checks">
+      <li><strong>Один процесс и ограничитель в памяти.</strong> Неудачные входы считаются в памяти: десять на адрес и аккаунт за пять минут, тридцать на адрес. Перезапуск очищает счётчик, а второй процесс не запустится без <code>FLOWNOTES_ALLOW_MULTI=1</code>.</li>
+      <li><strong>Редактирование с нескольких устройств, а не живой набор.</strong> Несколько устройств одного аккаунта могут держать одну заметку открытой: видимая вкладка каждые несколько секунд проверяет изменения заметки и боковой панели. Сохранения сливают правки в разных местах и построчно конфликтующий блок; только перекрытие одних и тех же символов сохраняет сохранённый текст, а другой — как копию <code>(conflict …)</code>. Нет посимвольного стриминга, присутствия или общего курсора.</li>
+      <li><strong>Доступ администратора.</strong> Администратор не может открыть заметки другого аккаунта. Потерянная заметка восстанавливается из файловой системы или резервной копии.</li>
+      <li><strong>Доступ к изображениям.</strong> <code>/uploads</code> не публичен: изображение отдаётся владельцу или администратору. У изображений, оставшихся от одно-пользовательской раскладки, нет папки владельца, поэтому читать их могут только администраторы.</li>
+    </ul>
+    <p class="note">
+      <strong>HTTPS нет.</strong> Приложение слушает обычный HTTP, а образ не несёт
+      сертификата, ACME-клиента и заголовка HSTS. Поставьте его за TLS-прокси, прежде чем открывать в интернет;
+      другой вариант — оставить опубликованный порт в LAN.
+    </p>
+  </div>
+</section>
+
+
+<section id="specs">
+  <div class="container">
+    <div class="section-head">
+      <h2>Технические детали</h2>
+      <p>Фиксированные значения развёртывания.</p>
+    </div>
+    <dl class="specs">
+      <div><dt>Образ</dt><dd class="mono">ghcr.io/noelbennettz/flownotes</dd></div>
+      <div><dt>Платформы</dt><dd>linux/amd64, linux/arm64</dd></div>
+      <div><dt>Порт</dt><dd>8000</dd></div>
+      <div><dt>Состояние</dt><dd>bind mount <code>./data</code>: заметки, загрузки, index.db, settings.json, <code>.session-secret</code>, корзина</dd></div>
+      <div><dt>Стек</dt><dd>Python 3.11 или новее, FastAPI, SQLite FTS5, клиент на чистом JavaScript, Tiptap для редактора</dd></div>
+      <div><dt>Несохранённая работа</dt><dd>автосохранение через 600 мс плюс копия последнего несохранённого текста в браузере, пока сервер её не получит</dd></div>
+      <div><dt>Языки</dt><dd>7: английский, арабский, испанский, французский, русский, упрощённый и традиционный китайский</dd></div>
+      <div><dt>Лицензия</dt><dd>MIT</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <h2>Вопросы</h2>
+      <p>Частые вопросы о настройке и эксплуатации.</p>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Где хранятся заметки?</summary>
+        <p>В <code>data/notes/&lt;account&gt;/</code>: один файл <code>.md</code> на заметку, настоящие папки для папок. <code>data/index.db</code> хранит аккаунты и поисковый индекс; поисковые таблицы пересобираются из файлов, строки аккаунтов — нет, поэтому скопируйте базу перед удалением. Файлы Markdown — единственная копия содержимого заметок.</p>
+      </details>
+      <details>
+        <summary>Можно ли редактировать файлы вне приложения, пока открыт веб-интерфейс?</summary>
+        <p>Да. Для аккаунтов, использовавшихся последнюю минуту, фоновая задача каждые две секунды сравнивает диск с индексом; после этого поиск сам синхронизирует индекс, если последний обход старше двух секунд. В любом случае внешняя правка появляется без перезапуска. Если файл меняется, пока та же заметка открыта в браузере, видимая вкладка замечает это за несколько секунд: чистый редактор загружает новый текст, а сохранение сливает две версии, как описано в <a href="#limits">Ограничениях</a>.</p>
+      </details>
+      <details>
+        <summary>Работает ли без доступа в интернет?</summary>
+        <p>Страница, стили, пакет редактора и каждая иконка приходят с вашего сервера, а Content-Security-Policy разрешает только этот источник. Ничего не загружается с CDN, шрифтового сервиса или хоста иконок.</p>
+      </details>
+      <details>
+        <summary>Как сбросить пароль администратора?</summary>
+        <p>На сервере: <code>python -m app.cli passwd admin</code> или <code>docker compose exec -it flownotes python -m app.cli passwd admin</code>. Команда пишет в базу напрямую, поэтому перезапуск не нужен, а существующие сессии этого аккаунта завершаются.</p>
+      </details>
+      <details>
+        <summary>Как сделать резервную копию или перенести экземпляр?</summary>
+        <p>Скопируйте <code>data/</code> (заметки, загрузки, <code>index.db</code> и <code>.session-secret</code>) и запустите контейнер на новом хосте с тем же каталогом. Сохранение секрета сессий оставляет всех вошедшими; его удаление лишь разлогинивает их.</p>
+      </details>
+      <details>
+        <summary>Как поставить впереди обратный прокси?</summary>
+        <p>С Caddy это две строки: <code>notes.example.com { reverse_proxy 127.0.0.1:8000 }</code>. С nginx: <code>proxy_pass http://127.0.0.1:8000;</code> плюс <code>proxy_set_header Host $host;</code>, и увеличьте <code>client_max_body_size</code> хотя бы до 21m, чтобы загрузки изображений до 20 МБ не отклонялись. Обновление WebSocket не нужно. Задайте <code>FLOWNOTES_TRUSTED_PROXIES</code> адресом прокси, чтобы лимит входов видел реальных клиентов, и привяжите опубликованный порт к <code>127.0.0.1</code>, чтобы обычный HTTP не выходил в сеть.</p>
+      </details>
+      <details>
+        <summary>Почему лицензия MIT?</summary>
+        <p>Flow Notes использует лицензию MIT, чтобы его можно было использовать, изменять и распространять. Лицензия требует включать уведомление об авторских правах и разрешении в копии.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="fine"><strong>Flow Notes</strong> — self-hosted сервер заметок Markdown, лицензия MIT.
+      Self-hosted инструменты в Docker: <a href="../amneziawg-ui/">AmneziaWG Web UI</a> и
+      <a href="../imail/">iMail</a>.</p>
+    <nav aria-label="Нижняя навигация">
+      <a href="https://github.com/noelbennettz/flownotes">Исходный код</a>
+      <a href="https://github.com/noelbennettz/flownotes/blob/master/README.md">Документация</a>
+      <a href="https://github.com/noelbennettz/flownotes/pkgs/container/flownotes">Контейнер</a>
+      <a href="https://github.com/noelbennettz/flownotes/blob/master/LICENSE">Лицензия</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Flow Notes",
+  "description": "Заметки Markdown для самостоятельного хостинга в одном Docker-контейнере: редактор в браузере, поиск, отдельные аккаунты, корзина и экспорт. Каждая заметка — обычный файл на диске.",
+  "operatingSystem": "Linux (Docker)",
+  "applicationCategory": "ProductivityApplication",
+  "url": "https://noelbennettz.github.io/ru/flownotes/",
+  "license": "https://opensource.org/license/mit",
+  "codeRepository": "https://github.com/noelbennettz/flownotes"
+}
+</script>
+</body>
+</html>
